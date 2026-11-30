@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.3] - 2026-11-30
+
+### Fixed
+- **Repeater `wp_editor` rows lost paragraph formatting after reloading the edit screen** (`2026-11-30`):
+  - **Question/Prompt**: Teamwork task 42107016 (platanospaxos.com, Filox "Sectioned info"): formatting typed in a repeater row's editor is fine on first save but gone in the editor after reload.
+  - **Root cause**: `awm_initialize_repeater_wp_editor()` (`awm-tinymce-module.js`) re-initialised every saved repeater editor and then called `editor.setContent(preservedContent); editor.save();` with the raw textarea value. The WordPress TinyMCE plugin applies `wp.editor.autop()` in `BeforeSetContent` only when `event.load` is set (`wp-includes/js/tinymce/plugins/wordpress/plugin.js`), so blank-line paragraphs (stored by removep) collapsed into one block and `editor.save()` wrote the collapsed text back, so the next post save lost the breaks for real. The stored meta and the PHP save path were intact. The retry `setContent()` had the same defect. Verified by reading core's plugin source and the module; not reproduced in a live browser.
+  - **Fix**: new `awm_set_editor_content()` calls `editor.setContent(content, {format: 'html', load: true})`, i.e. the editor's own load path (autop only when the editor's `wpautop` is on and `wp.editor.autop` exists; core decides, nothing is double-processed). Used in both places.
+  - **Checked, unchanged**: `awm-repeater-module.js` (new, cloned and reordered rows) builds editors with `wp.editor.initialize()` from the textarea, which already loads with `load: true`.
+  - **Files**: `assets/js/modules/awm-tinymce-module.js`, `build/*` (rebuilt), `assets/js/modules/test/awm-tinymce-module.test.js` (new).
+  - **Backwards compatibility**: no hooks, routes or settings changed. Posts already saved with collapsed paragraphs are not repaired.
+
 ## [1.15.2] - 2026-11-10
 
 ### Fixed
