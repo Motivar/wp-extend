@@ -253,6 +253,21 @@ function awm_get_tinymce_args(editorId) {
 }
 
 /**
+ * Put saved textarea content into a TinyMCE editor the way the editor's own
+ * first load does. A plain setContent() skips the WordPress TinyMCE plugin's
+ * wp.editor.autop() (it only runs for `load: true`), so blank-line paragraphs
+ * collapse into one block and the following editor.save() writes that
+ * collapsed text back to the textarea.
+ *
+ * @param {Object} editor  TinyMCE editor instance.
+ * @param {string} content Raw textarea value (wpautop-style text or HTML).
+ * @return {void}
+ */
+function awm_set_editor_content(editor, content) {
+    editor.setContent(content, { format: 'html', load: true });
+}
+
+/**
  * Initialize wp-editor in repeater context
  * Handles TinyMCE editor setup for cloned repeater fields
  * 
@@ -364,7 +379,7 @@ function awm_initialize_repeater_wp_editor(editorId) {
                         textarea.value = preservedContent;
                         // Force TinyMCE to load content from textarea
                         try {
-                            editor.setContent(preservedContent);
+                            awm_set_editor_content(editor, preservedContent);
                             editor.save(); // Sync back to textarea
                             var syncPreview = preservedContent.substring(0, 50) + (preservedContent.length > 50 ? '...' : '');
                             EWPDynamicAssetLoader.log('[AWM Editor Init] Content synced to TinyMCE:', editorId, 'Content:', syncPreview);
@@ -392,7 +407,7 @@ function awm_initialize_repeater_wp_editor(editorId) {
                                 console.warn('[AWM Editor Init] WARNING - Content not visible, retrying...', editorId);
                                 // Retry setting content
                                 try {
-                                    editor.setContent(preservedContent);
+                                    awm_set_editor_content(editor, preservedContent);
                                 } catch (e) { }
                             }
                         };
@@ -470,4 +485,4 @@ function initTinyMCEEditors() {
 }
 
 // Export initialization function
-export { initTinyMCEEditors };
+export { initTinyMCEEditors, awm_set_editor_content };
