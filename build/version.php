@@ -1,1 +1,1 @@
-<?php return '1.15.3';
+<?php return '1.16.0';

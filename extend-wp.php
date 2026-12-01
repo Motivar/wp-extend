@@ -3,10 +3,12 @@
 Plugin Name: Extend WP
 Plugin URI: https://motivar.io
 Description: extend WP in various ways with simple UI
-Version: 1.15.3
-Requires at least: 6.2
+Version: 1.16.0
+Requires at least: 6.8
 Author: Giannopoulos Nikolaos
 Text Domain:       extend-wp
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
 if (!defined('WPINC')) {
@@ -43,5 +45,7 @@ define('AWM_ASSET_VERSION', file_exists($_awm_version_file) ? require $_awm_vers
 unset($_awm_version_file);
 
 require_once(plugin_dir_path(__FILE__) . '/lib/autoload.php');
+/* Not left to the autoloader: see includes/functions/date.php. */
+require_once(plugin_dir_path(__FILE__) . 'includes/functions/date.php');
 
 new \EWP\Setup();

@@ -74,10 +74,10 @@ class EWP_Logger_Viewer
 
 
         $fields = [];
-        $week = date('d-m-Y', strtotime('-1 week'));
-        $today = date('d-m-Y');
-        $maxDate = date('d-m-Y', strtotime('now'));
-        $minDate = date('d-m-Y', strtotime('-' .  $retentions_months . ' months'));
+        $week = awm_date('d-m-Y', strtotime('-1 week'));
+        $today = awm_date('d-m-Y');
+        $maxDate = awm_date('d-m-Y', strtotime('now'));
+        $minDate = awm_date('d-m-Y', strtotime('-' .  $retentions_months . ' months'));
         /* add date restricitons*/
         // Date From filter
         $fields['date_from'] = [
@@ -301,7 +301,7 @@ class EWP_Logger_Viewer
 
         ob_start();
 ?>
-        <div class="ewp-log-viewer-wrap" data-rest-url="<?php echo $rest_url; ?>" data-nonce="<?php echo $nonce; ?>">
+        <div class="ewp-log-viewer-wrap" data-rest-url="<?php echo esc_url($rest_url); ?>" data-nonce="<?php echo esc_attr($nonce); ?>">
 
             <!-- Filter Actions -->
             <div class="ewp-log-filter-actions">

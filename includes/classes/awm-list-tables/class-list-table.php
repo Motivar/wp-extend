@@ -138,7 +138,7 @@ class AWM_List_Table extends WP_List_Table
             echo awm_parse_template(EWP_PLUGIN_DIR . 'templates/admin-view/list-table/top-actions.php', array( // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the template.
                 'views_html'  => self::capture(array($this, 'views')),
                 'search_html' => self::capture(function () {
-                    $this->search_box(sprintf(__('Search %s', 'extend-wp'), $this->_args['plural']), $this->_args['ewp_custom_args']['id'] . '-search-box');
+                    $this->search_box(sprintf(/* translators: %s: item / content type name */ __('Search %s', 'extend-wp'), $this->_args['plural']), $this->_args['ewp_custom_args']['id'] . '-search-box');
                 }),
                 'nonce_html'  => wp_nonce_field('bulk-' . $this->_args['plural'], '_wpnonce', true, false),
             ));
@@ -586,7 +586,7 @@ class AWM_List_Table extends WP_List_Table
             case 'delete':
                 // Verify nonce for delete action using our centralized method with correct type
                 if (!$this->verify_nonce('delete', $nonce_type)) {
-                    wp_die(__('Invalid delete request.', 'extend-wp'));
+                    wp_die(esc_html__('Invalid delete request.', 'extend-wp'));
                 }
 
                 // Ensure IDs are provided and sanitize
@@ -612,22 +612,22 @@ class AWM_List_Table extends WP_List_Table
 
                         // Display success or failure message
                         if (!is_wp_error($result)) {
-                            $this->notice('success', sprintf(__('Items deleted: %d', 'extend-wp'), $result['count']));
+                            $this->notice('success', sprintf(/* translators: %d: number */ __('Items deleted: %d', 'extend-wp'), $result['count']));
                         } else {
                             $this->notice('error', $result->get_error_code() === 'ewp_content_surface_disabled' ? $result->get_error_message() : __('Failed to delete items.', 'extend-wp'));
                         }
                     } else {
-                        wp_die(__('Invalid item IDs for deletion.', 'extend-wp'));
+                        wp_die(esc_html__('Invalid item IDs for deletion.', 'extend-wp'));
                     }
                 } else {
-                    wp_die(__('No items selected for deletion.', 'extend-wp'));
+                    wp_die(esc_html__('No items selected for deletion.', 'extend-wp'));
                 }
                 break;
 
             case 'duplicate':
                 // Verify nonce for duplicate action using our centralized method with correct type
                 if (!$this->verify_nonce('duplicate', $nonce_type)) {
-                    wp_die(__('Invalid duplicate request.', 'extend-wp'));
+                    wp_die(esc_html__('Invalid duplicate request.', 'extend-wp'));
                 }
 
                 // Ensure ID is provided and sanitize
@@ -654,15 +654,15 @@ class AWM_List_Table extends WP_List_Table
 
                         // Display success or failure message
                         if (!is_wp_error($copy)) {
-                            $this->notice('success', sprintf(__('Item duplicated successfully. New ID: %d', 'extend-wp'), $copy['id']));
+                            $this->notice('success', sprintf(/* translators: %d: new item ID */ __('Item duplicated successfully. New ID: %d', 'extend-wp'), $copy['id']));
                         } else {
                             $this->notice('error', $copy->get_error_code() === 'ewp_content_surface_disabled' ? $copy->get_error_message() : __('Failed to duplicate item.', 'extend-wp'));
                         }
                     } else {
-                        wp_die(__('Invalid item ID for duplication.', 'extend-wp'));
+                        wp_die(esc_html__('Invalid item ID for duplication.', 'extend-wp'));
                     }
                 } else {
-                    wp_die(__('No item selected for duplication.', 'extend-wp'));
+                    wp_die(esc_html__('No item selected for duplication.', 'extend-wp'));
                 }
                 break;
         }
