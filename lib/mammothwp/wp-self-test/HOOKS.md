@@ -83,8 +83,10 @@ routes are registered. CLI commands and abilities are not affected.
 
 ### `mmwp_self_test_shim_enabled`
 
-**Filter.** Whether the in-process `WP_CLI` shim (`src/Wp_Cli_Shim.php`) is
-defined on web requests, so the dashboard can exercise CLI commands.
+**Filter.** Whether the in-process `WP_CLI` shim (`src/Wp_Cli_Stub.php`,
+loaded by `Wp_Cli_Shim::load()`) may be declared when a run or cleanup starts
+on a web request, so the dashboard can exercise CLI commands. Nothing is
+declared on ordinary requests, and never when real WP-CLI is present.
 
 | Param | Type | Description |
 |---|---|---|

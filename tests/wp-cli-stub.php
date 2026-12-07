@@ -9,3 +9,6 @@
  */
 
 require_once dirname(__DIR__) . '/lib/mammothwp/wp-self-test/src/Wp_Cli_Shim.php';
+
+/* wp-self-test 2.3.2+: requiring the file no longer declares WP_CLI, load() does. */
+\MammothWP\SelfTest\Wp_Cli_Shim::load();

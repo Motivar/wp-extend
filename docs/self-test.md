@@ -52,7 +52,7 @@ The REST routes live under `mmwp/v1/self-test/{cases,preview,run,cleanup,report}
 
 ## Running the CLI layer outside `wp`
 
-The plugin's CLI classes guard themselves with `class_exists('WP_CLI')`. In a web request or under PHPUnit that class does not exist, so the package's `src/Wp_Cli_Shim.php` defines a minimal recording `WP_CLI` (and `WP_CLI\Utils\format_items`); the package loads it on web requests only where the dashboard is enabled. The command classes that bail without `WP_CLI` are declared again by `EWP_Self_Test::load_cli()`, passed to the package as a `cli_loaders` callable and run once before every run. Under a real `wp` process the runner swaps in WP-CLI's `Execution` logger to capture output instead. `tests/wp-cli-stub.php` just loads the package shim.
+The plugin's CLI classes guard themselves with `class_exists('WP_CLI')`. In a web request or under PHPUnit that class does not exist, so the package's `src/Wp_Cli_Shim.php` defines a minimal recording `WP_CLI` (and `WP_CLI\Utils\format_items`); since wp-self-test 2.3.2 the package loads it (`Wp_Cli_Shim::load()`) only when a self-test run starts, never on ordinary web requests, so plugins that detect WP-CLI with `class_exists('WP_CLI')` (e.g. WooCommerce Subscriptions) are not misled. The command classes that bail without `WP_CLI` are declared again by `EWP_Self_Test::load_cli()`, passed to the package as a `cli_loaders` callable and run once before every run. Under a real `wp` process the runner swaps in WP-CLI's `Execution` logger to capture output instead. `tests/wp-cli-stub.php` requires the package shim and calls `Wp_Cli_Shim::load()`.
 
 ## Cases
 

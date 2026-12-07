@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.16.1] - 2026-12-07
+
+### Fixed
+
+- **wp-self-test updated to 2.3.2 (no global `WP_CLI` class on ordinary requests)**
+  - **Prompt**: Patch release 1.16.1 whose only change is updating the bundled `mammothwp/wp-self-test` to 2.3.2.
+  - **Summary**: before 2.3.2 the package declared a stand-in global `WP_CLI` class at boot on every non-production web request. WooCommerce Subscriptions detects WP-CLI with `class_exists( WP_CLI::class )` and then calls `WP_CLI::get_runner()`, so wp-admin fataled on non-production sites ("Call to undefined method WP_CLI::get_runner()"). 2.3.2 loads the shim only at the start of an actual self-test run (`Wp_Cli_Shim::load()`). `composer update mammothwp/wp-self-test` only; `wp-kit` and the version constraint are untouched.
+  - **Affected Files**: `lib/` (package + Composer autoloader files), `composer.lock`, `tests/wp-cli-stub.php` (now also calls `\MammothWP\SelfTest\Wp_Cli_Shim::load()`, since requiring the file no longer declares `WP_CLI`), `docs/self-test.md`, `CLAUDE.md`.
+  - **New hooks/routes/settings**: none.
+  - **Backwards compatibility**: none broken. A bootstrap that only `require`s `src/Wp_Cli_Shim.php` must now also call `Wp_Cli_Shim::load()`.
+
 ## [1.16.0] - 2026-11-11
 
 WordPress.org preparation (the former `wporg` branch), rebased on `main` 1.15.2. Tested on the 16 test sites (local copies, live vs this build) and in Filox.

@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'motivar/extend-wp',
-        'pretty_version' => '1.7.0',
-        'version' => '1.7.0.0',
-        'reference' => null,
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => 'bd624877952bd055a6848c7b1874e30eb581f80b',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -24,7 +24,7 @@
         'mammothwp/wp-self-test' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '8becc52218bc602d913463a08a583f7af55b1643',
+            'reference' => 'dbd41e3d05973ec2cdf8c6a1a6b60e83272445b9',
             'type' => 'library',
             'install_path' => __DIR__ . '/../mammothwp/wp-self-test',
             'aliases' => array(
@@ -33,9 +33,9 @@
             'dev_requirement' => false,
         ),
         'motivar/extend-wp' => array(
-            'pretty_version' => '1.7.0',
-            'version' => '1.7.0.0',
-            'reference' => null,
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => 'bd624877952bd055a6848c7b1874e30eb581f80b',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
