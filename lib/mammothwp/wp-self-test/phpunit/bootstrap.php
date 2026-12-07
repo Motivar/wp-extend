@@ -12,13 +12,15 @@
  *   WP_PHPUNIT__DIR=/path/to/wp-phpunit                     (default: <cwd>/tests/vendor/wp-phpunit/wp-phpunit)
  *
  * A plugin with its own bootstrap keeps it and only requires
- * src/Wp_Cli_Shim.php before loading WordPress.
+ * src/Wp_Cli_Shim.php and call \MammothWP\SelfTest\Wp_Cli_Shim::load()
+ * before loading WordPress.
  *
  * @package MammothWP\SelfTest
  * @since   0.1.0
  */
 
 require_once dirname(__DIR__) . '/src/Wp_Cli_Shim.php';
+\MammothWP\SelfTest\Wp_Cli_Shim::load();
 
 $mmmwp_tests_dir = getenv('WP_PHPUNIT__DIR') ?: getcwd() . '/tests/vendor/wp-phpunit/wp-phpunit';
 

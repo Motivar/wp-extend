@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.2] - 2026-12-07
+
+### Fixed
+- The WP-CLI shim no longer declares a global `WP_CLI` class outside a self-test run. It was included on every non-production request, so third-party plugins that detect WP-CLI with `class_exists( 'WP_CLI' )` and then call `WP_CLI::get_runner()` fataled in wp-admin. The declarations now live in `src/Wp_Cli_Stub.php`, included only by `Wp_Cli_Shim::load()`, which the runner calls at the start of a run or cleanup (followed by the plugins' `cli_loaders`). `Wp_Cli_Shim` itself is side-effect free and `load()` declares nothing when real WP-CLI is present. Under real WP-CLI nothing changes.
+
+### Changed
+- Consumers: a bootstrap that only required `src/Wp_Cli_Shim.php` no longer gets the shim; it must also call `\MammothWP\SelfTest\Wp_Cli_Shim::load()`. The bundled PHPUnit bootstraps do this.
+
+## [2.3.1] - 2026-11-26
+
+### Changed
+- CI: includes `library.gitlab-ci.yml` + `publish.gitlab-ci.yml` from ci-templates. The `check` job is replaced by the template's `deps`/`lint`/`phpunit`/`phpcs`/`phpstan` jobs, and merging to main now creates the `v2.3.1` tag automatically (`release:tag`).
+
+### Fixed
+- `wp mmwp reference`: the `cli` section was always empty. WP-CLI's `Subcommand` extends `CompositeCommand`, so leaves were walked as groups; only a node with subcommands is a group now.
+- Commands WP-CLI deferred because their parent was never registered (`mmwp-sc list` without `mmwp-sc`) are resolved and reported.
+- `pro` was always `false`: a callback named `…__premium_only` is Pro, and closures from mammothwp/wp-kit adapters are attributed to the service method they run, so the `@fs_premium_only` / `mmwp-free.json` paths apply to the real callable.
+- Items registered by bundled packages under the plugin's `vendor/` (mammothwp/support routes and abilities, wp-kit, wp-self-test) no longer appear in the plugin's reference.
+- `permission.capability` of wp-kit routes and abilities is the capability the operation declared (read from `Operation::capability_resolver()`; no wp-kit change needed).
+- `wp mmwp reference` works on `production` (CI's `check:reference`): when the suite is gated off only this read-only command is registered.
+
+## [2.3.0] - 2026-11-26
+
+### Added
+- `wp mmwp reference --plugin=<slug> [--output=<file>] [--format=json]`: a deterministic JSON developer reference (schema v1) of a plugin's runtime registrations: REST routes per method, WP-CLI commands with parsed synopsis, and Abilities API abilities, each flagged `pro` when its callback lives under a path stripped from the free build (`mmwp-free.json` forbid/strip lists, `@fs_premium_only`).
+- `schema/reference.v1.json`, the JSON Schema of that output, documented in the README.
+- `WP_CLI::line()` and `WP_CLI::get_root_command()` in the in-process shim.
+
 ## [2.2.5] - 2026-10-30
 
 ### Changed

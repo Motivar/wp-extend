@@ -10,4 +10,4 @@ if (!defined('ABSPATH')) {
     return '0.0.0';
 }
 
-return '2.2.5';
+return '2.3.2';

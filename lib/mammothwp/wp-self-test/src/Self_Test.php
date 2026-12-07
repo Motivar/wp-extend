@@ -62,7 +62,7 @@ final class Self_Test
     }
 
     /**
-     * Load the shim where the dashboard needs it and attach every surface.
+     * Attach every surface. The WP_CLI shim is not loaded here; the runner loads it when a run starts.
      *
      * @return void
      *
@@ -77,10 +77,6 @@ final class Self_Test
 
         if (!defined(Loader::class . '::GATES_PRODUCTION') && !Config::enabled()) {
             return;
-        }
-
-        if (Config::shim_enabled() && !class_exists('WP_CLI')) {
-            require_once __DIR__ . '/Wp_Cli_Shim.php';
         }
 
         if (did_action('init')) {

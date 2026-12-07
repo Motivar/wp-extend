@@ -148,7 +148,7 @@ final class Runner
             return $user;
         }
 
-        $this->registry->load_cli();
+        $this->prepare_cli();
 
         $state   = $this->state();
         $started = microtime(true);
@@ -224,7 +224,7 @@ final class Runner
             return $user;
         }
 
-        $this->registry->load_cli();
+        $this->prepare_cli();
         $out = [];
 
         foreach ($cases as $id => $case) {
@@ -418,6 +418,24 @@ final class Runner
         wp_set_current_user((int) $admins[0]);
 
         return true;
+    }
+
+    /**
+     * Declare the WP_CLI shim (never over real WP-CLI) and run the plugins'
+     * CLI loaders. Called only when a run or cleanup starts, so ordinary
+     * requests never see a global WP_CLI class that is not WP-CLI.
+     *
+     * @return void
+     *
+     * @since 2.3.2
+     */
+    private function prepare_cli()
+    {
+        if (Config::shim_enabled()) {
+            Wp_Cli_Shim::load();
+        }
+
+        $this->registry->load_cli();
     }
 
     /** @return bool */
