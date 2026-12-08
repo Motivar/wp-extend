@@ -333,6 +333,7 @@ class AWM_API
    * @param string $view      View type: post|term|user|option|content_meta.
    * @param int    $object_id Object id for post/term/user/content_meta views.
    * @param array  $values    Values to save, keyed by field.
+   * @param \WP_REST_Request|null $request Optional. Originating request, handed to `awm_modal_save_handler`. Default null.
    *
    * @return array|WP_Error `{success, message, values}`; a 403/404 error when the user may not
    *                        edit the object or the key is no modal field; a 500 error when storing fails.
@@ -341,7 +342,7 @@ class AWM_API
    * @since 1.5.0 Takes plain values instead of a WP_REST_Request.
    * @since 1.9.0 Requires a registered definition and object-level permission (403/404).
    */
-  public function save_modal_fields($meta_key, $view = 'post', $object_id = 0, $values = array())
+  public function save_modal_fields($meta_key, $view = 'post', $object_id = 0, $values = array(), $request = null)
   {
     $meta_key = sanitize_key($meta_key);
     $view = sanitize_key($view) ?: 'post';
@@ -367,6 +368,54 @@ class AWM_API
     do_action('awm_modal_before_save', $meta_key, $view, $object_id, $values);
 
     $sanitized_values = $this->sanitize_modal_values($values);
+
+    /**
+     * Short-circuit how modal values are saved.
+     *
+     * Runs after the capability / definition check and the sanitizing, and
+     * after `awm_modal_before_save`. Returning non-null skips the default
+     * post/term/user meta, option or content-meta write. A WP_Error is
+     * returned as the error response; an array is merged into the success
+     * response (e.g. a new record id or rendered HTML) and its `success`,
+     * `message` and `values` keys may be overridden. Any other non-null
+     * value counts as success. `awm_modal_after_save` still fires on success.
+     *
+     * @param null|array|WP_Error $handled          Null to use the default save.
+     * @param string              $modal_id         Modal meta key.
+     * @param array               $sanitized_values Sanitized values, keyed by declared field.
+     * @param array               $context          `object_id` (int), `object_type` (view: post|term|user|option|content_meta),
+     *                            `post_type` (string, post view only, else ''), `modal` (array of field definitions),
+     *                            `request` (WP_REST_Request|null, null when not saved through a REST request).
+     * @since 1.17.0
+     */
+    $handled = apply_filters(
+      'awm_modal_save_handler',
+      null,
+      $meta_key,
+      $sanitized_values,
+      array(
+        'object_id' => $object_id,
+        'object_type' => $view,
+        'post_type' => $view === 'post' ? (string) get_post_type($object_id) : '',
+        'modal' => $fields,
+        'request' => $request,
+      )
+    );
+    if (is_wp_error($handled)) {
+      return $handled;
+    }
+    if ($handled !== null) {
+      do_action('awm_modal_after_save', $meta_key, $view, $object_id, $sanitized_values);
+      return array_merge(
+        array(
+          'success' => true,
+          'message' => __('Data saved successfully', 'extend-wp'),
+          'values' => $sanitized_values,
+        ),
+        is_array($handled) ? $handled : array()
+      );
+    }
+
     $result = $this->save_modal_value($view, $object_id, $meta_key, $sanitized_values);
 
     if (!$result) {
