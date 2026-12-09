@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-09
+
 ### Added
 
 - **`awm_modal_save_handler` filter: let a plugin take over saving an `awm_modal`**
