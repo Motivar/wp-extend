@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`awm_modal_save_handler` filter: let a plugin take over saving an `awm_modal`**
+  - **Prompt**: Let a plugin take over how an awm_modal saves its fields so Filox can create/edit a `flx_transactions` record from a modal (also for bookings in the EWP custom table store) instead of writing post meta or an option.
+  - **Summary**: `AWM_API::save_modal_fields()` (the `modal-save` route) applies `awm_modal_save_handler` with `(null, $modal_id, $sanitized_values, $context)` after the capability/definition check and the sanitizing. Non-null skips the default meta/option/content-meta write: a `WP_Error` is returned as the error, an array is merged into the success response. `awm_modal_before_save` fires in both paths; `awm_modal_after_save` fires on success in both. `$context`: `object_id`, `object_type`, `post_type`, `modal` (definitions), `request` (`WP_REST_Request` or null; the kit route does not pass it yet). Tests in `tests/test-modal-save-security-test.php`.
+  - **Affected Files**: `includes/classes/awm-api/class-awm-api.php`, `tests/test-modal-save-security-test.php`, `HOOKS.md`, `CHANGELOG.md`.
+  - **New hooks/routes/settings**: filter `awm_modal_save_handler`; `save_modal_fields()` gains an optional 5th `$request` argument.
+  - **Backwards compatibility**: unchanged when nothing hooks the filter.
+
 ## [1.16.1] - 2026-12-07
 
 ### Fixed

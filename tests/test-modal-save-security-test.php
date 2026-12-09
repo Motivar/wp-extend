@@ -184,4 +184,106 @@ class Test_Modal_Save_Security extends WP_UnitTestCase
         $this->assertSame(200, $response->get_status());
         $this->assertSame(['note' => 'mine'], get_user_meta($this->contributor, 'ewp_phpunit_user_modal', true));
     }
+
+    /**
+     * Without a handler the default meta write is unchanged.
+     *
+     * @return void
+     */
+    public function test_no_handler_saves_meta_as_before()
+    {
+        $post = self::factory()->post->create();
+        $response = $this->dispatch($this->admin, 'POST', '/extend-wp/v1/modal-save', [
+            'meta_key' => self::OPTION, 'view' => 'post', 'object_id' => $post, 'values' => ['note' => 'a'],
+        ]);
+
+        $this->assertSame(200, $response->get_status());
+        $this->assertSame(['note' => 'a'], get_post_meta($post, self::OPTION, true));
+        $this->assertSame(['success', 'message', 'values'], array_keys($response->get_data()));
+    }
+
+    /**
+     * An array from the handler skips the write and is merged into the response.
+     *
+     * @return void
+     */
+    public function test_handler_array_skips_meta_and_merges_into_response()
+    {
+        $post = self::factory()->post->create();
+        $seen = [];
+        $after = 0;
+        add_filter('awm_modal_save_handler', function ($handled, $id, $values, $context) use (&$seen) {
+            $seen = [$handled, $id, $values, $context];
+            return ['transaction_id' => 42];
+        }, 10, 4);
+        add_action('awm_modal_after_save', function () use (&$after) {
+            $after++;
+        });
+
+        $response = $this->dispatch($this->admin, 'POST', '/extend-wp/v1/modal-save', [
+            'meta_key' => self::OPTION, 'view' => 'post', 'object_id' => $post, 'values' => ['note' => '<b>a</b>', 'injected' => 'x'],
+        ]);
+
+        $data = $response->get_data();
+        $this->assertSame(200, $response->get_status());
+        $this->assertSame(42, $data['transaction_id']);
+        $this->assertTrue($data['success']);
+        $this->assertSame('', get_post_meta($post, self::OPTION, true));
+        $this->assertNull($seen[0]);
+        $this->assertSame(self::OPTION, $seen[1]);
+        $this->assertSame(['note' => 'a'], $seen[2]);
+        $this->assertSame($post, $seen[3]['object_id']);
+        $this->assertSame('post', $seen[3]['object_type']);
+        $this->assertSame('post', $seen[3]['post_type']);
+        $this->assertArrayHasKey('note', $seen[3]['modal']);
+        $this->assertSame(1, $after);
+    }
+
+    /**
+     * A WP_Error from the handler is the response and nothing is written.
+     *
+     * @return void
+     */
+    public function test_handler_wp_error_is_returned_and_nothing_written()
+    {
+        $post = self::factory()->post->create();
+        $after = 0;
+        add_filter('awm_modal_save_handler', function () {
+            return new WP_Error('flx_bad', 'Nope', ['status' => 422]);
+        });
+        add_action('awm_modal_after_save', function () use (&$after) {
+            $after++;
+        });
+
+        $response = $this->dispatch($this->admin, 'POST', '/extend-wp/v1/modal-save', [
+            'meta_key' => self::OPTION, 'view' => 'post', 'object_id' => $post, 'values' => ['note' => 'a'],
+        ]);
+
+        $this->assertSame(422, $response->get_status());
+        $this->assertSame('flx_bad', $response->get_data()['code']);
+        $this->assertSame('', get_post_meta($post, self::OPTION, true));
+        $this->assertSame(0, $after);
+    }
+
+    /**
+     * An unauthorised request never reaches the handler.
+     *
+     * @return void
+     */
+    public function test_unauthorised_request_never_reaches_handler()
+    {
+        $post = self::factory()->post->create(['post_author' => $this->admin, 'post_status' => 'publish']);
+        $calls = 0;
+        add_filter('awm_modal_save_handler', function () use (&$calls) {
+            $calls++;
+            return ['x' => 1];
+        });
+
+        $response = $this->dispatch($this->contributor, 'POST', '/extend-wp/v1/modal-save', [
+            'meta_key' => self::OPTION, 'view' => 'post', 'object_id' => $post, 'values' => ['note' => 'a'],
+        ]);
+
+        $this->assertSame(403, $response->get_status());
+        $this->assertSame(0, $calls);
+    }
 }
