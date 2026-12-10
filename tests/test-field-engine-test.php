@@ -109,6 +109,10 @@ class Test_Field_Engine extends WP_UnitTestCase
     public function test_input_normalise_value()
     {
         $this->assertSame(42, Input_Field::normalise_value('number', '42abc'));
+        $this->assertSame(553.82, Input_Field::normalise_value('number', '553.82'), 'A decimal stays a decimal.');
+        $this->assertSame(-12.5, Input_Field::normalise_value('number', -12.5));
+        $this->assertSame(5, Input_Field::normalise_value('number', '5'));
+        $this->assertSame(0, Input_Field::normalise_value('number', ''));
         $this->assertSame(1, Input_Field::normalise_value('checkbox', ''));
         $this->assertSame('00:00', Input_Field::normalise_value('time', '2026-10-29'));
         $this->assertSame('2026-10-29 14:35:00', Input_Field::normalise_value('time', '2026-10-29 14:35:00'), 'Values containing ":" pass through (legacy behaviour).');

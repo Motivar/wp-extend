@@ -78,7 +78,8 @@ final class Input_Field implements Field_Type
     }
 
     /**
-     * Normalise a value for an input type: number → int, checkbox → 1
+     * Normalise a value for an input type: number → int or float (decimals are kept since 1.17.1;
+     * an `(int)` cast showed and re-saved 553.82 as 553), checkbox → 1
      * (checked state is separate), time → `H:i` when stored as a date.
      *
      * @param string $type  Input type.
@@ -89,7 +90,7 @@ final class Input_Field implements Field_Type
     {
         switch ($type) {
             case 'number':
-                return (int) $value;
+                return is_numeric($value) ? $value + 0 : (int) $value;
             case 'checkbox':
                 return 1;
             case 'time':
