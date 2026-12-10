@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.17.1] - 2026-12-10
+
 ### Fixed
 
 - **A `number` input showed and re-saved decimals as whole numbers**
