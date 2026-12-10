@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`awm_modal` modals rendered unstyled at the bottom of the page**
+  - **Prompt**: Filox's Payments box buttons (`awm-modal-trigger`) did nothing.
+  - **Summary**: the modal template uses the `ewp-ai-modal-*` classes, whose base styles (fixed overlay, dialog, header, body, footer, scroll lock) lived in `ewp-ai-content.css`, removed with the AI content module in 1.15.0. The modal still loaded, but as static blocks below the admin page, so a click looked dead. Those rules now live in `awm-modal-field.css`; its asset version goes to 1.1.0 to bust caches.
+  - **Affected Files**: `assets/css/admin/awm-modal-field.css`, `includes/classes/class-extend-wp.php`, `CHANGELOG.md`.
+  - **Backwards compatibility**: style only; same classes and markup.
+
 ## [1.17.0] - 2026-12-09
 
 ### Added

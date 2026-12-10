@@ -512,7 +512,7 @@ class AWM_Meta
      */
     public function register_modal_field_assets($assets)
     {
-        $version = '1.0.0';
+        $version = '1.1.0';
 
         // AWM Modal Field — JavaScript
         $assets[] = array(

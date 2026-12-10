@@ -2,11 +2,108 @@
  * AWM Modal Field — Styles
  * 
  * Minimal styles for modal field trigger button and wrapper.
- * Reuses ewp-ai-modal-overlay classes for consistent modal UI.
+ * Carries the ewp-ai-modal-* base styles the modal template uses (they lived in the
+ * ewp-ai-content.css removed in 1.15.0; without them the modal rendered unstyled
+ * at the bottom of the page).
  * 
  * @package ExtendWP
  * @since   1.2.0
  */
+
+/* ── Body scroll lock ──────────────────────────────────────────── */
+body.ewp-ai-modal-open {
+	overflow: hidden;
+}
+
+
+/* ── Modal overlay ─────────────────────────────────────────────── */
+.ewp-ai-modal-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	background: rgba(0, 0, 0, 0.55);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.ewp-ai-modal-overlay.ewp-ai-modal--visible {
+	opacity: 1;
+}
+
+/* ── Modal container ───────────────────────────────────────────── */
+.ewp-ai-modal {
+	background: #fff;
+	border-radius: 6px;
+	box-shadow: 0 8px 40px rgba(0, 0, 0, 0.22);
+	width: 100%;
+	max-width: 680px;
+	max-height: 90vh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	transform: translateY(16px);
+	transition: transform 0.2s ease;
+}
+
+.ewp-ai-modal-overlay.ewp-ai-modal--visible .ewp-ai-modal {
+	transform: translateY(0);
+}
+
+
+/* ── Modal header ──────────────────────────────────────────────── */
+.ewp-ai-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px;
+	border-bottom: 1px solid #dcdcde;
+	flex-shrink: 0;
+}
+
+.ewp-ai-modal-header h2 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.ewp-ai-modal-close {
+	background: none;
+	border: none;
+	cursor: pointer;
+	font-size: 18px;
+	color: #787c82;
+	padding: 4px 6px;
+	line-height: 1;
+	border-radius: 3px;
+}
+
+.ewp-ai-modal-close:hover {
+	background: #f0f0f1;
+	color: #1d2327;
+}
+
+/* ── Modal body ────────────────────────────────────────────────── */
+.ewp-ai-modal-body {
+	padding: 20px;
+	overflow-y: auto;
+	flex: 1;
+}
+
+/* ── Modal footer ──────────────────────────────────────────────── */
+.ewp-ai-modal-footer {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 14px 20px;
+	border-top: 1px solid #dcdcde;
+	background: #f9f9f9;
+	flex-shrink: 0;
+}
 
 /* ── Modal field wrapper ───────────────────────────────────────── */
 .awm-modal-field-wrap {
