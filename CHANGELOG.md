@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Edit links of a content type with `show_new` false answered "not allowed"**
+  - **Prompt**: Filox's Transactions screen and the booking Payments box "Transaction" link opened a "Sorry, you are not allowed to access this page" screen.
+  - **Summary**: a type registered with `show_new => false` gets its form page without a parent (hidden), which WordPress serves only through `admin.php?page={id}_form`. The edit links (DataViews `editUrl` / `newUrl`, the legacy row Edit action) and the redirect after saving the form built `{parent}&page={id}_form` instead. `awm_edit_screen_link()` now returns the `admin.php` URL for such types, and the legacy row action and the save redirect use it.
+  - **Affected Files**: `includes/classes/awm-list-tables/functions.php`, `includes/classes/awm-list-tables/class-list-table.php`, `includes/classes/awm-list-tables/class-list-form.php`, `CHANGELOG.md`.
+  - **Backwards compatibility**: types with a visible form page (`show_new` true, the default) keep their URLs.
+
 - **`awm_modal` modals rendered unstyled at the bottom of the page**
   - **Prompt**: Filox's Payments box buttons (`awm-modal-trigger`) did nothing.
   - **Summary**: the modal template uses the `ewp-ai-modal-*` classes, whose base styles (fixed overlay, dialog, header, body, footer, scroll lock) lived in `ewp-ai-content.css`, removed with the AI content module in 1.15.0. The modal still loaded, but as static blocks below the admin page, so a click looked dead. Those rules now live in `awm-modal-field.css`; its asset version goes to 1.1.0 to bust caches.

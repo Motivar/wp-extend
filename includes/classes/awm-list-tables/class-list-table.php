@@ -358,7 +358,7 @@ class AWM_List_Table extends WP_List_Table
         $item_id = $item[$this->db_search_key];
 
         $actions = array(
-            'edit' => sprintf('<a href="' . $this->page_link . '_form&id=%d">%s</a>', $item_id, __('Edit', 'extend-wp')),
+            'edit' => sprintf('<a href="%s">%s</a>', esc_url(awm_edit_screen_link($this->_args['ewp_custom_args']) . '&id=' . (int) $item_id), __('Edit', 'extend-wp')),
         );
         if ($this->surface('duplicate') !== false) {
             $actions['duplicate'] = sprintf(

@@ -141,6 +141,11 @@ function awm_edit_screen_link($args)
     if (!empty($args['parent']) && strpos($args['parent'], '?') === false) {
         $args['parent'] = false;
     }
+    /* a type with show_new false registers its form page without a parent (hidden), which WordPress
+       only serves through admin.php: a link under the parent answers "not allowed" (since 1.17.1) */
+    if (isset($args['show_new']) && $args['show_new'] === false) {
+        $args['parent'] = false;
+    }
 
     return get_admin_url(get_current_blog_id(), (!$args['parent'] ? 'admin.php?page=' : $args['parent'] . '&page=') . $args['id'] . '_form');
 }

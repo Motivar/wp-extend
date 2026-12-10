@@ -51,6 +51,9 @@ class AWM_Add_Custom_List
    * @var string
    */
   private $page_link;
+
+  /** @var array List arguments (the edit link of a saved item is built from them, see awm_edit_screen_link()). */
+  private $list_args = array();
   
   /**
    * Custom ID
@@ -238,6 +241,7 @@ class AWM_Add_Custom_List
       
       // Ensure we're not passing null to str_replace (used in admin_url)
       $this->page_link = !empty($pre) ? $pre . '&page=' . $args['id'] : 'admin.php?page=' . $args['id'];
+      $this->list_args = $args;
     }
   }
 
@@ -285,7 +289,7 @@ class AWM_Add_Custom_List
         echo esc_html($id->get_error_message());
         exit;
       }
-      wp_redirect($this->page_link . '_form&id=' . $id . '&ewp_updated=1');
+      wp_redirect(awm_edit_screen_link($this->list_args) . '&id=' . (int) $id . '&ewp_updated=1');
       exit;
     }
     if (isset($_REQUEST['_wpnonce']) && wp_verify_nonce($_REQUEST['_wpnonce'], $this->page_id . '_delete') && isset($_REQUEST['id'])) {
