@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A `number` input showed and re-saved decimals as whole numbers**
+  - **Prompt**: saving a Filox transaction (amount 553.82) on its edit screen stored 553.
+  - **Summary**: `Input_Field::normalise_value()` cast a `number` value with `(int)`, so the field rendered `value="553"` and the next save wrote it back. A numeric value now keeps its decimals (`'553.82'` → 553.82, `'5'` → 5); anything else still casts to int (`'42abc'` → 42, `''` → 0). Tests in `tests/test-field-engine-test.php`.
+  - **Affected Files**: `includes/classes/ewp-field-engine/types/class-input-field.php`, `tests/test-field-engine-test.php`, `CHANGELOG.md`.
+  - **Backwards compatibility**: integer values render as before.
+
 - **Edit links of a content type with `show_new` false answered "not allowed"**
   - **Prompt**: Filox's Transactions screen and the booking Payments box "Transaction" link opened a "Sorry, you are not allowed to access this page" screen.
   - **Summary**: a type registered with `show_new => false` gets its form page without a parent (hidden), which WordPress serves only through `admin.php?page={id}_form`. The edit links (DataViews `editUrl` / `newUrl`, the legacy row Edit action) and the redirect after saving the form built `{parent}&page={id}_form` instead. `awm_edit_screen_link()` now returns the `admin.php` URL for such types, and the legacy row action and the save redirect use it.
