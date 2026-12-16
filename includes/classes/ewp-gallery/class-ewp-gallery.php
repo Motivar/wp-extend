@@ -208,6 +208,46 @@ class EWP_Gallery_Meta_Box
         return $post_id;
     }
 
+    /**
+     * The image to use as featured image for a gallery: its first photo, or the poster of a
+     * video (the video's own featured image), whichever comes first in gallery order.
+     * WordPress refuses a video as featured image and deletes the current one when given it.
+     *
+     * @param int[] $ids     Required. Attachment IDs in gallery order.
+     * @param int   $post_id Required. The post the gallery belongs to.
+     * @return int Image attachment ID, 0 when the gallery has no photo and no video with a poster.
+     */
+    public function featured_image_id($ids, $post_id)
+    {
+        $featured_id = 0;
+        foreach ((array) $ids as $id) {
+            $id = absint($id);
+            if (!$id) {
+                continue;
+            }
+            if (wp_attachment_is_image($id)) {
+                $featured_id = $id;
+                break;
+            }
+            if (wp_attachment_is('video', $id)) {
+                $poster = absint(get_post_thumbnail_id($id));
+                if ($poster && wp_attachment_is_image($poster)) {
+                    $featured_id = $poster;
+                    break;
+                }
+            }
+        }
+
+        /**
+         * Filters the featured image set from a gallery.
+         *
+         * @param int   $featured_id Image attachment ID, 0 to leave the featured image alone.
+         * @param int[] $ids         Attachment IDs in gallery order.
+         * @param int   $post_id     The post the gallery belongs to.
+         */
+        return absint(apply_filters('ewp_gallery_featured_image_id', $featured_id, (array) $ids, $post_id));
+    }
+
     /* ----------------------------------------------------------
      * Admin columns (Thumb)
      * ---------------------------------------------------------- */
