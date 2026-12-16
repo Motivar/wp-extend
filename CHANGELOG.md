@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.17.2] - 2026-12-16
+
+### Fixed
+
+- **Gallery meta box dropped the featured image when the first item was a video**
+  - **Prompt**: Filox galleries can now hold mp4/webm videos; with a video first, what becomes the featured image and the share image?
+  - **Summary**: `EWP_Gallery::save()` set the first gallery item as featured image. `set_post_thumbnail()` refuses a video and deletes the current featured image instead. The new `EWP_Gallery::featured_image_id()` picks the first photo, or the poster (featured image) of a video, whichever comes first, filterable via `ewp_gallery_featured_image_id`; with neither, the featured image is left alone. Galleries that start with a photo behave as before.
+  - **Affected Files**: `includes/classes/ewp-gallery/class-ewp-gallery.php`, `extend-wp.php`, `package.json`, `build/version.php`, `CHANGELOG.md`.
+
 ## [1.17.1] - 2026-12-10
 
 ### Fixed

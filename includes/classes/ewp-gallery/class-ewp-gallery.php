@@ -187,9 +187,10 @@ class EWP_Gallery_Meta_Box
             $value = array_map('absint', $_POST[$meta_key]);
             update_post_meta($post_id, $meta_key, $value);
 
-            /* Set featured image from first gallery image */
-            if (!empty($value[0])) {
-                set_post_thumbnail($post_id, $value[0]);
+            /* Set featured image from the first gallery photo (a gallery may start with a video) */
+            $featured_id = $this->featured_image_id($value, $post_id);
+            if ($featured_id) {
+                set_post_thumbnail($post_id, $featured_id);
             }
         } else {
             delete_post_meta($post_id, $meta_key);
