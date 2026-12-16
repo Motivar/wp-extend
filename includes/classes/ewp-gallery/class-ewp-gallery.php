@@ -187,9 +187,10 @@ class EWP_Gallery_Meta_Box
             $value = array_map('absint', $_POST[$meta_key]);
             update_post_meta($post_id, $meta_key, $value);
 
-            /* Set featured image from first gallery image */
-            if (!empty($value[0])) {
-                set_post_thumbnail($post_id, $value[0]);
+            /* Set featured image from the first gallery photo (a gallery may start with a video) */
+            $featured_id = $this->featured_image_id($value, $post_id);
+            if ($featured_id) {
+                set_post_thumbnail($post_id, $featured_id);
             }
         } else {
             delete_post_meta($post_id, $meta_key);
@@ -205,6 +206,46 @@ class EWP_Gallery_Meta_Box
         do_action('gallery_meta_box_save', $post_id, $post, $update);
 
         return $post_id;
+    }
+
+    /**
+     * The image to use as featured image for a gallery: its first photo, or the poster of a
+     * video (the video's own featured image), whichever comes first in gallery order.
+     * WordPress refuses a video as featured image and deletes the current one when given it.
+     *
+     * @param int[] $ids     Required. Attachment IDs in gallery order.
+     * @param int   $post_id Required. The post the gallery belongs to.
+     * @return int Image attachment ID, 0 when the gallery has no photo and no video with a poster.
+     */
+    public function featured_image_id($ids, $post_id)
+    {
+        $featured_id = 0;
+        foreach ((array) $ids as $id) {
+            $id = absint($id);
+            if (!$id) {
+                continue;
+            }
+            if (wp_attachment_is_image($id)) {
+                $featured_id = $id;
+                break;
+            }
+            if (wp_attachment_is('video', $id)) {
+                $poster = absint(get_post_thumbnail_id($id));
+                if ($poster && wp_attachment_is_image($poster)) {
+                    $featured_id = $poster;
+                    break;
+                }
+            }
+        }
+
+        /**
+         * Filters the featured image set from a gallery.
+         *
+         * @param int   $featured_id Image attachment ID, 0 to leave the featured image alone.
+         * @param int[] $ids         Attachment IDs in gallery order.
+         * @param int   $post_id     The post the gallery belongs to.
+         */
+        return absint(apply_filters('ewp_gallery_featured_image_id', $featured_id, (array) $ids, $post_id));
     }
 
     /* ----------------------------------------------------------
