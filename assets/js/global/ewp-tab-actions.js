@@ -28,7 +28,7 @@ function openTab(evt, div) {
 
     Array.prototype.forEach.call(contents, (content) => {
         content.hidden = true;
-        content.style.display = '';
+        content.style.display = 'none';
     });
     Array.prototype.forEach.call(links, (item) => {
         item.classList.remove('active');
@@ -38,6 +38,7 @@ function openTab(evt, div) {
     const panel = wrapper ? findPanel(contents, id) : document.getElementById(id + '_content_tab');
     if (panel) {
         panel.hidden = false;
+        panel.style.display = 'block';
     }
     link.classList.add('active');
     link.setAttribute('aria-selected', 'true');
