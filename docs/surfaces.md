@@ -35,7 +35,7 @@ output schema therefore have exactly one definition.
 | Resource | Service | REST | CLI | Abilities |
 |---|---|---|---|---|
 | `content` | `EWP\Content\Content_Service` | (per type, below) | `wp ewp content types\|list\|query\|get\|create\|update\|set-status\|delete` | `ewp-content/list-content-types`, `list-items`, `query-items`, `get-item`, `create-item`, `update-item`, `set-status`, `delete-item` |
-| per content type (`Content_Type_Rest_Resource`) | `Content_Service` | `{prefix}/{type}`, `/query` (DataViews view, since 1.7.0), `/{id}`, `/create/`, `/update/{id}`, `/status` (since 1.7.0), `/delete/` | — | — |
+| per content type (`Content_Type_Rest_Resource`) | `Content_Service` | `{prefix}/{type}`, `/query` (DataViews view, since 1.7.0), `/{id}`, `/create/`, `/update/{id}`, `/status` (since 1.7.0), `/delete/`, `/section/{id}` (since 1.18.0, REST only: the tabbed layout's per-card save, `docs/tabbed-layout.md`) | — | — |
 | `fields` | `Content_Service` + `Field_Vocabulary` | — | — | `ewp-fields/*` (6) |
 | `wp-content` | `Content_Service` | — | — | `ewp-wp-content/*` (10) |
 | `search` | `Content_Service` | — | — | `ewp-search/list-filters`, `get-filter` |

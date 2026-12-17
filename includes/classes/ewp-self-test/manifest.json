@@ -426,6 +426,25 @@
             "requires": [],
             "args": {},
             "covers": {}
+        },
+        {
+            "id": "tabbed-layout",
+            "label": "Tabbed edit layout: awm_tab markup, grouping, REST section save",
+            "category": "content",
+            "layers": [
+                "core",
+                "rest"
+            ],
+            "class": "EWP\\SelfTest\\Cases\\Tabbed_Layout_Case",
+            "requires": [],
+            "args": {
+                "namespace": "ewp"
+            },
+            "covers": {
+                "rest": [
+                    "{prefix}/{type}/section/{id}"
+                ]
+            }
         }
     ]
 }

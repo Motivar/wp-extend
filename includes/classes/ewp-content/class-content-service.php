@@ -751,6 +751,99 @@ class Content_Service
     }
 
     /**
+     * Library of one metabox ("section") of a content type.
+     *
+     * @param string $content_type Content type id.
+     * @param string $section      Metabox key.
+     *
+     * @return array|null Field library keyed by meta key; null when the type has no such metabox.
+     *
+     * @since 1.18.0
+     */
+    public function section_library($content_type, $section)
+    {
+        $config = $this->get_config($content_type);
+        if (!isset($config['metaboxes'][$section]) || !function_exists('awm_callback_library_options')) {
+            return null;
+        }
+        $options = awm_callback_library_options($config['metaboxes'][$section]);
+        $library = empty($options) || !is_array($options) ? array() : awm_callback_library($options, $section);
+
+        return is_array($library) ? $library : array();
+    }
+
+    /**
+     * Save the fields of one section (metabox) of a row: the REST save of the tabbed layout (docs/tabbed-layout.md).
+     *
+     * Only keys of the section's own library are accepted (anything else is rejected, nothing is saved), values
+     * are cleaned by field case/type (Section_Sanitizer) and written through the same save as the classic form
+     * (awm_custom_content_save()), and the other fields of the row are untouched. Not subject to `surfaces.generic_write`:
+     * like the admin form it is the type's own screen saving.
+     *
+     * @param string $content_type Content type id.
+     * @param int    $id           Row id.
+     * @param string $section      Metabox key.
+     * @param array  $meta         Submitted values keyed by meta key.
+     *
+     * @return array|\WP_Error `{ id, section, values (saved values of the submitted keys), message }`; 404 for an unknown section or row, 400 for keys outside the section.
+     *
+     * @since 1.18.0
+     */
+    public function save_section($content_type, $id, $section, array $meta)
+    {
+        $library = $this->section_library($content_type, (string) $section);
+        if (null === $library) {
+            return new \WP_Error('ewp_content_unknown_section', sprintf(
+                /* translators: 1: section key, 2: content type id. */
+                __('Unknown section "%1$s" for %2$s.', 'extend-wp'),
+                $section,
+                $content_type
+            ), ['status' => 404]);
+        }
+        $unknown = array_diff(array_keys($meta), array_keys($library));
+        if (!empty($unknown)) {
+            return new \WP_Error('ewp_content_unknown_section_field', sprintf(
+                /* translators: 1: comma separated unknown keys, 2: section key. */
+                __('These fields do not belong to the section "%2$s": %1$s.', 'extend-wp'),
+                implode(', ', $unknown),
+                $section
+            ), ['status' => 400]);
+        }
+
+        $meta  = Section_Sanitizer::sanitize($library, $meta);
+        $saved = $this->patch_item($content_type, $id, ['meta' => $meta]);
+        if (is_wp_error($saved)) {
+            return $saved;
+        }
+
+        $stored = isset($saved['meta']) ? (array) $saved['meta'] : [];
+        $values = [];
+        foreach (array_keys($meta) as $key) {
+            $values[$key] = array_key_exists($key, $stored) ? $stored[$key] : '';
+        }
+
+        /**
+         * Fires after one section (metabox) of a content row was saved through the tabbed layout's REST route.
+         *
+         * @since 1.18.0
+         *
+         * @param string $content_type Content type id.
+         * @param int    $id           Row id.
+         * @param string $section      Metabox key.
+         * @param array  $values       Saved values of the submitted keys.
+         * @param array  $meta         Values as submitted.
+         */
+        do_action('ewp_content_section_saved', $content_type, (int) $id, (string) $section, $values, $meta);
+
+        return [
+            'id'      => (int) $id,
+            'section' => (string) $section,
+            'values'  => $values,
+            'message' => __('Saved.', 'extend-wp'),
+        ];
+    }
+
+    /**
      * Merge a patch over a stored row and save it (update_item() without the generic_write check;
      * set_status() uses it, since a status change is governed by `surfaces.set_status`).
      *

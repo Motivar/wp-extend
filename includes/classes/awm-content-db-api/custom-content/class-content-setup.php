@@ -194,6 +194,9 @@ class AWM_Add_Content_DB_Setup
       'is_data_encrypted' => false,
       'capability' => isset($this->data_content['capability']) ? $this->data_content['capability'] : 'edit_posts',
       'metaboxes' => $this->get_metaboxes(),
+      /*since 1.18.0: edit screen layout, `default` (WordPress meta boxes) or `tabs` (tabbed cards saved through REST, docs/tabbed-layout.md), and its optional tab definitions (id => { label, order })*/
+      'layout' => \EWP\Layout\Tabbed_Layout::layout_of($this->data_content),
+      'tabs' => isset($this->data_content['tabs']) && is_array($this->data_content['tabs']) ? $this->data_content['tabs'] : array(),
       'save_columns' => $this->main_table_columns(),
       /*whether create/update/delete REST routes and abilities are registered for this content type; read-only types (e.g. ewp_search) set this to false*/
       'writable' => isset($this->data_content['writable']) ? (bool) $this->data_content['writable'] : true,

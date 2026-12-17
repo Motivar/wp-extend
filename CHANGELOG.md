@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-17
+
+### Added
+
+- **Tabbed edit layout ("Modern" admin look) for custom content types and any admin page**
+  - **Prompt**: give Extend WP a reusable tabbed edit layout in the WordPress 7.0 Modern look, built on the existing `awm_tab` field component, that any custom content type (and any screen using `awm_tab`) can opt into, saving through REST. First consumer: Filox's booking edit screen (separate MR).
+  - **Summary**: a content type sets `layout => 'tabs'` (default `'default'`), optional `tabs` (`id => { label, order }`) and per-metabox `tab` / `area` (`main`\|`side`\|`header`) / `order` / `action`. A saved row then opens as a page header (title, status pill, ONE primary action, "More actions" menu, summary cards), the `awm_tab` tab bar and section cards in a main and a side column; metaboxes without `tab` go to the first tab, boxes other code registered with `add_meta_box()` for the screen collect in an "Add-ons" tab. Every card saves itself through REST (Save button only while the card is dirty, snackbar message, no page post). A new row keeps the classic form (it needs an id to save a section against) and lands on the tabbed screen after the first save. `ewp_render_tabbed_layout($args)` renders the same layout on any admin page. Spec and developer docs: `docs/tabbed-layout.md`.
+  - **REST**: `POST {prefix}/{type}/section/{id}` (`Content_Service::save_section()`, declared on `Content_Type_Rest_Resource`, REST only) with `section` and `meta`. Capability of the content type, cookie + `X-WP-Nonce`. Only keys of that metabox are accepted (400), an unknown section is 404, values are cleaned per field case/type (`Section_Sanitizer`) and written through the classic save; the answer is `{ id, section, values, message }`.
+  - **New hooks**: `ewp_content_section_saved` (action), `ewp_content_layout_header`, `ewp_content_layout_args`, `ewp_tabbed_layout_args` (filters); declared in `HOOKS.md`.
+  - **Affected Files**: `includes/classes/ewp-tabbed-layout/` (new), `includes/classes/ewp-content/class-section-sanitizer.php` (new), `includes/classes/ewp-content/class-content-service.php`, `includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php`, `includes/classes/awm-list-tables/class-list-form.php`, `includes/classes/awm-content-db-api/custom-content/class-content-setup.php`, `includes/classes/class-extend-wp.php`, `includes/classes/Setup.php`, `templates/admin-view/tabbed-layout*.php` (new), `assets/js/modules/ewp-tabbed-layout.js` (new), `assets/css/admin/ewp-tabbed-layout.scss` (+ `.min.css`), `assets/css/global/sass/_wp-tokens.scss`, `includes/classes/ewp-self-test/` (case `tabbed-layout`, manifest), `tests/test-tabbed-layout-test.php`, `tests/test-tabbed-form-test.php`, `docs/`, `HOOKS.md`, `package.json`, `extend-wp.php`, `build/`.
+  - **Backwards compatibility**: `layout` defaults to `default`: existing content types, the classic form save and every screen that does not opt in are unchanged. The new REST route is additive.
+
+### Changed
+
+- **`awm_tab` restyled and made accessible (same field API)**
+  - **Summary**: `awm_tabs`, `include`, `callback`, `callback_variables` and the stored value shape (`{meta}[{tab}][{key}]`) are unchanged. The markup is now `role=tablist` / `tab` / `tabpanel` with `aria-selected`, `aria-controls`, `aria-labelledby`, roving `tabindex`, `<button>` tabs and `hidden` panels (no inline `style`); arrow keys, Home and End move between tabs, and the open tab is remembered in the URL hash (`#tab-{id}`, opened again on load). Look: underlined active tab, 48px bar, theme accent (`--wp-admin-theme-color`), no boxed nav-tabs, `prefers-reduced-motion` respected. `awm-global-style.min.css` is now compiled from the Sass (`npm run build:css`).
+  - **Affected Files**: `templates/fields/tabs.php`, `includes/classes/ewp-field-engine/types/class-tab-field.php` (new `render_panels()`), `assets/js/global/ewp-tab-actions.js` (+ tests), `assets/js/global/awm-global-script.js`, `assets/css/global/sass/_tab.scss`, `tests/fixtures/field-snapshots/tabs.*.html`.
+  - **Backwards compatibility**: tab and panel ids (`{id}_tab`, `{id}_content_tab`) and the `awm_tablinks` / `awm_tabcontent` / `awm-tab-wrapper` classes stay. Scripts that read `style.display` of a panel must read `hidden` now; themes overriding `fields/tabs.php` keep working but miss the new classes.
+
 ## [1.17.2] - 2026-12-16
 
 ### Fixed

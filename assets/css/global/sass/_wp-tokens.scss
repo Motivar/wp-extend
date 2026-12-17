@@ -1,0 +1,29 @@
+// WordPress 7.0 design-system tokens (wordpress-develop src/wp-admin/css/colors/_tokens.scss).
+// Core compiles them to static values; only --wp-admin-theme-color(-darker-10/-20) and
+// --wp-admin-border-width-focus exist as custom properties. Mirrored here as Sass variables so
+// the tab bar and the tabbed layout share one copy; the theme colour keeps following the admin scheme.
+
+$grid-unit-05: 4px;
+$grid-unit-10: 8px;
+$grid-unit-15: 12px;
+$grid-unit-20: 16px;
+$grid-unit-30: 24px;
+$grid-unit-50: 40px;
+$grid-unit-60: 48px;
+
+$radius-s: 2px;
+$radius-m: 4px;
+$radius-l: 8px;
+$radius-full: 9999px;
+
+$gray-100: #f0f0f0;
+$gray-200: #e0e0e0;
+$gray-700: #757575;
+$gray-900: #1e1e1e;
+$text-secondary: #5e5e5e;
+$white: #fff;
+
+$theme: var(--wp-admin-theme-color, #3858e9);
+$theme-darker-10: var(--wp-admin-theme-color-darker-10, #2145e6);
+$focus-width: var(--wp-admin-border-width-focus, 2px);
+$breakpoint-single: 782px;

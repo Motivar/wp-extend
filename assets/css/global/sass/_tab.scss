@@ -1,76 +1,94 @@
-/* Style the awm-tab */
+@import "wp-tokens";
+
+/* awm_tab: the tab bar of the field and of the tabbed edit layout (modern look, docs/tabbed-layout.md).
+   Underlined active tab, no boxed nav-tabs. The `awm-tab-wrapper` / `awm_tablinks` / `awm_tabcontent` classes stay for external scripts. */
 .awm-tab-wrapper {
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
-  transition: 0.3s;
+  width: 100%;
+  position: relative;
 
-  * {
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
-    transition: 0.3s;
   }
-
-  .awm-tab {
-    overflow: hidden;
-    background-color: #f1f1f1;
-  }
-
-  width:100%;
-  position:relative;
 
   .awm-tab-wrapper-title {
-    font-weight: bold;
-    margin-bottom: 10px;
+    font-weight: 600;
+    color: $gray-900;
+    margin-bottom: $grid-unit-10;
   }
 
   .awm-tab {
-    display: table !important;
-    width: 100% !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $grid-unit-05;
+    width: 100%;
+    border-bottom: 1px solid $gray-200;
+    background: transparent;
+    overflow-x: auto;
   }
 
-  /* Style the buttons inside the awm-tab */
   .awm_tablinks {
-    float: left;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    padding: 10px 15px;
-    font-size: 100%;
-    width: auto;
-    display: table-cell;
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: $grid-unit-60;
+    margin: 0;
+    padding: 0 $grid-unit-20;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: $text-secondary;
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.15s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: transparent;
+      transition: background-color 0.15s ease;
+    }
 
     &:hover {
-      &:before {
-        content: '';
-        width: 100%;
-        border-bottom: solid 2px rgba(0, 0, 0, 0.4);
-        position: absolute;
-        bottom: 0px;
-        left: 0px;
-      }
+      color: $theme;
+    }
+
+    &:focus-visible {
+      outline: $focus-width solid $theme;
+      outline-offset: -$focus-width;
     }
 
     &.active {
-      &:before {
-        content: '';
-        width: 100%;
-        border-bottom: solid 2px rgba(0, 0, 0, 1);
-        position: absolute;
-        bottom: 0px;
-        left: 0px;
+      color: $gray-900;
+      font-weight: 600;
+
+      &::after {
+        background: $theme;
       }
     }
   }
 
-  /* Style the awm-tab content */
   .awm_tabcontent {
-    display: none;
-    padding: 6px 12px;
     width: 100%;
-    background: #f9f9f9;
+    padding: $grid-unit-20 0;
+    background: transparent;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .tab-explanation {
+    margin-bottom: $grid-unit-15;
+    color: $text-secondary;
   }
 }
 
@@ -81,5 +99,12 @@
     >label {
       display: none;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awm-tab-wrapper .awm_tablinks,
+  .awm-tab-wrapper .awm_tablinks::after {
+    transition: none;
   }
 }
