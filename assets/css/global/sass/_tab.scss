@@ -81,6 +81,12 @@
     padding: $grid-unit-20 0;
     background: transparent;
 
+    // Open panels are never hidden by CSS (old copies of the stylesheet may still say
+    // `.awm_tabcontent{display:none}`; the template/JS set an inline display too).
+    &:not([hidden]) {
+      display: block;
+    }
+
     &[hidden] {
       display: none;
     }
