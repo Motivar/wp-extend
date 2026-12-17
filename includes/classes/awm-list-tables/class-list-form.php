@@ -378,51 +378,26 @@ class AWM_Add_Custom_List
     if (!empty($metaboxes)) {
 
       foreach ($metaboxes as $metaBoxKey => $metaBoxData) {
-        if ($metaBoxKey != 'basics') {
-          $metaBoxData['library'] = awm_callback_library(awm_callback_library_options($metaBoxData), $metaBoxKey);
-
-          if (!empty($metaBoxData['library'])) {
-
-            if (isset($item_data['meta'])) {
-
-              foreach ($metaBoxData['library'] as $key => &$meta) {
-                /*get the value from meta item*/
-                $value = isset($item_data['meta'][$key]) ? $item_data['meta'][$key] : '';
-                if (isset($meta['sql_key'])) {
-                  /*check if value is stored in the main table*/
-                  $value = isset($item_data['item'][$meta['sql_key']]) ? $item_data['item'][$meta['sql_key']] : '';
-                }
-                $meta['attributes']['value'] = $value;
-              }
-            }
-            $metaBoxData['post'] = isset($_REQUEST['id']) ? $_REQUEST['id'] : '';;
-            $metaBoxData['id'] = $metaBoxKey;
-            add_meta_box(
-              $metaBoxKey,
-              $metaBoxData['title'], // $title
-              function () use ($metaBoxData) {
-
-                $view = isset($metaBoxData['view']) ? $metaBoxData['view'] : 'post';
-                $metaBoxData['library']['awm-id'] = $metaBoxData['id'];
-                /**
-                 * Filters the rendered HTML of a meta box on a custom content form page.
-                 *
-                 * @since 1.0.0
-                 *
-                 * @param string $content Rendered meta box fields HTML.
-                 * @param string $box_id  Meta box key.
-                 */
-                $content = apply_filters('awm_add_meta_boxes_filter_content', awm_show_content($metaBoxData['library'], $metaBoxData['post'], $view), $metaBoxData['id']);
-                if (!empty($content)) {
-                  echo AWM_Meta::meta_box_html('content', $metaBoxData, $content, 'post'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the template.
-                }
-              },
-              $this->page_hook, // $page
-              $metaBoxData['context'], // $context
-              $metaBoxData['priority'] // $priority
-            );
-          }
+        if ($metaBoxKey == 'basics') {
+          continue;
         }
+        $metaBoxData = $this->prepare_box($metaBoxKey, $metaBoxData, $item_data);
+        if (empty($metaBoxData['library'])) {
+          continue;
+        }
+        add_meta_box(
+          $metaBoxKey,
+          $metaBoxData['title'], // $title
+          function () use ($metaBoxData) {
+            $content = $this->box_content($metaBoxData);
+            if (!empty($content)) {
+              echo AWM_Meta::meta_box_html('content', $metaBoxData, $content, 'post'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the template.
+            }
+          },
+          $this->page_hook, // $page
+          $metaBoxData['context'], // $context
+          $metaBoxData['priority'] // $priority
+        );
       }
     }
     add_meta_box(
@@ -435,6 +410,194 @@ class AWM_Add_Custom_List
       'side', // $context
       'high'
     ); // $priority
+  }
+
+  /**
+   * Resolve a box's library and fill the values of the row being edited.
+   *
+   * @param string $box_key   Box key.
+   * @param array  $box       Box definition (`library`, `title`, `context`, `priority`, …).
+   * @param array  $item_data Current row, from get_current_view_data() (`item`, `meta`).
+   * @return array The box with `library` (values in `attributes.value`), `post` (row id) and `id`; `library` is empty when the box has no fields.
+   * @since 1.18.0
+   */
+  private function prepare_box($box_key, array $box, array $item_data)
+  {
+    $box['library'] = awm_callback_library(awm_callback_library_options($box), $box_key);
+    if (!empty($box['library']) && isset($item_data['meta'])) {
+      foreach ($box['library'] as $key => &$meta) {
+        /*get the value from meta item*/
+        $value = isset($item_data['meta'][$key]) ? $item_data['meta'][$key] : '';
+        if (isset($meta['sql_key'])) {
+          /*check if value is stored in the main table*/
+          $value = isset($item_data['item'][$meta['sql_key']]) ? $item_data['item'][$meta['sql_key']] : '';
+        }
+        $meta['attributes']['value'] = $value;
+      }
+      unset($meta);
+    }
+    $box['post'] = isset($_REQUEST['id']) ? $_REQUEST['id'] : '';
+    $box['id'] = $box_key;
+    $box['context'] = isset($box['context']) ? $box['context'] : 'normal';
+    $box['priority'] = isset($box['priority']) ? $box['priority'] : 'default';
+    return $box;
+  }
+
+  /**
+   * Rendered fields of a prepared box (the `awm_add_meta_boxes_filter_content` filter applies).
+   *
+   * @param array $box Box from prepare_box().
+   * @return string Fields HTML.
+   * @since 1.18.0
+   */
+  private function box_content(array $box)
+  {
+    $view = isset($box['view']) ? $box['view'] : 'post';
+    $box['library']['awm-id'] = $box['id'];
+    /**
+     * Filters the rendered HTML of a meta box on a custom content form page.
+     *
+     * @since 1.0.0
+     *
+     * @param string $content Rendered meta box fields HTML.
+     * @param string $box_id  Meta box key.
+     */
+    return apply_filters('awm_add_meta_boxes_filter_content', awm_show_content($box['library'], $box['post'], $view), $box['id']);
+  }
+
+  /**
+   * Whether this form renders the tabbed layout: the type opted in with `layout` = `tabs` and a saved row is open (a new row
+   * has no id to save a section against, so it uses the classic form and lands on the tabbed screen after the first save).
+   *
+   * @return bool
+   * @since 1.18.0
+   */
+  public function uses_tabbed_layout()
+  {
+    $layout = isset($this->list_args['layout']) ? $this->list_args['layout'] : 'default';
+    return \EWP\Layout\Tabbed_Layout::LAYOUT_TABS === $layout && !empty($_REQUEST['id']) && absint($_REQUEST['id']) > 0;
+  }
+
+  /**
+   * Boxes of the tabbed layout: the type's metaboxes as cards (keys `tab`, `area`, `order`, `action`).
+   *
+   * @return array Box id => `{ title, html, tab, area, order, action }`.
+   * @since 1.18.0
+   */
+  private function layout_boxes()
+  {
+    $item_data = $this->get_current_view_data();
+    $boxes = array();
+    foreach ((array) $this->meta_boxes as $key => $box) {
+      if ('basics' == $key) {
+        continue;
+      }
+      $box = $this->prepare_box($key, $box, $item_data);
+      if (empty($box['library'])) {
+        continue;
+      }
+      $boxes[$key] = array(
+        'title' => isset($box['title']) ? $box['title'] : $key,
+        'html' => $this->box_content($box),
+        'tab' => isset($box['tab']) ? (string) $box['tab'] : '',
+        'area' => isset($box['area']) ? (string) $box['area'] : 'main',
+        'order' => isset($box['order']) ? (int) $box['order'] : 10,
+        'action' => isset($box['action']) ? $box['action'] : array(),
+      );
+    }
+    return $boxes;
+  }
+
+  /**
+   * Meta boxes registered for this screen by other code (add_meta_box() with the page hook), rendered as cards.
+   * The type's own boxes and the update actions box are skipped; their cards never save through REST (`section` false).
+   *
+   * @return array Box id => `{ title, html, section }`.
+   * @since 1.18.0
+   */
+  private function addon_boxes()
+  {
+    global $wp_meta_boxes;
+    $addons = array();
+    $own = array_merge(array_keys((array) $this->meta_boxes), array('flx_list_custom_submit_' . $this->page_hook));
+    $registered = isset($wp_meta_boxes[$this->page_hook]) ? (array) $wp_meta_boxes[$this->page_hook] : array();
+    foreach ($registered as $priorities) {
+      foreach ((array) $priorities as $boxes) {
+        foreach ((array) $boxes as $id => $box) {
+          if (empty($box) || !is_array($box) || in_array($id, $own, true) || !is_callable($box['callback'])) {
+            continue;
+          }
+          ob_start();
+          call_user_func($box['callback'], null, $box);
+          $addons[$id] = array('title' => (string) $box['title'], 'html' => (string) ob_get_clean(), 'section' => false);
+        }
+      }
+    }
+    return $addons;
+  }
+
+  /**
+   * Header of the tabbed layout (title, status pill, primary action, "More actions"), filterable per content type.
+   *
+   * @return array Arguments for EWP\Layout\Tabbed_Layout::render(): `title`, `status`, `primary_action`, `more_actions`, `summary`.
+   * @since 1.18.0
+   */
+  private function layout_header()
+  {
+    $item = (array) $this->get_current_view_data()['item'];
+    $status = isset($item['status']) ? (string) $item['status'] : '';
+    $statuses = isset($this->list_args['status']) ? (array) $this->list_args['status'] : array();
+    $more = array(array('label' => __('See all', 'extend-wp'), 'url' => admin_url($this->page_link)));
+    if (!empty($item['content_id']) && $this->show_delete && self::user_can($this->capability)) {
+      $more[] = array('label' => __('Delete', 'extend-wp'), 'danger' => true, 'url' => wp_nonce_url(admin_url($this->page_link . '&id=' . absint($item['content_id']) . '&action=delete'), $this->page_id . '_delete'));
+    }
+    $header = array(
+      'title' => isset($item['content_title']) && '' !== (string) $item['content_title'] ? (string) $item['content_title'] : (string) $this->list_args['list_name_singular'],
+      'status' => array('label' => isset($statuses[$status]['label']) ? (string) $statuses[$status]['label'] : $status, 'tone' => 'neutral'),
+      'primary_action' => array(),
+      'more_actions' => $more,
+      'summary' => array(),
+    );
+    /**
+     * Filters the header of the tabbed edit layout of a content type (the type supplies its own primary action, more actions, status slot and summary cards).
+     *
+     * @since 1.18.0
+     *
+     * @param array  $header       `title`, `status` (`label`, `tone`), `status_html` (optional markup replacing the pill), `primary_action` (`label`, `url` | `id`), `more_actions` (list of `label`, `url`, `danger`), `summary` (list of `label`, `value`, `hint`).
+     * @param string $content_type Content type id.
+     * @param array  $item         Row being edited (`content_id`, `content_title`, `status`, …).
+     */
+    return apply_filters('ewp_content_layout_header', $header, $this->custom_id, $item);
+  }
+
+  /**
+   * HTML of the tabbed layout for the row being edited (cards per tab, REST section saves).
+   *
+   * @return string HTML.
+   * @since 1.18.0
+   */
+  private function render_tabbed_layout()
+  {
+    $id = absint($_REQUEST['id']);
+    $prefix = isset($this->list_args['rest_prefix']) ? $this->list_args['rest_prefix'] : 'ewp';
+    $base = isset($this->list_args['rest_base']) ? $this->list_args['rest_base'] : $this->custom_id;
+    $args = $this->layout_header() + array(
+      'id' => 'ewp-layout',
+      'tabs' => isset($this->list_args['tabs']) ? (array) $this->list_args['tabs'] : array(),
+      'boxes' => $this->layout_boxes(),
+      'addons' => $this->addon_boxes(),
+      'rest' => self::user_can($this->capability) ? array('url' => rest_url($prefix . '/' . $base . '/section/' . $id), 'nonce' => wp_create_nonce('wp_rest')) : array(),
+    );
+    /**
+     * Filters the arguments of a content type's tabbed edit layout before it is rendered.
+     *
+     * @since 1.18.0
+     *
+     * @param array  $args         Layout arguments (EWP\Layout\Tabbed_Layout::render()).
+     * @param string $content_type Content type id.
+     */
+    $args = apply_filters('ewp_content_layout_args', $args, $this->custom_id);
+    return ewp_render_tabbed_layout($args);
   }
 
   /**
@@ -548,6 +711,10 @@ class AWM_Add_Custom_List
     global $ewp_args;
     $args['page_hook'] = $this->page_hook;
     $ewp_args = $args + $this->get_current_view_data();
+    if ($this->uses_tabbed_layout()) {
+      echo '<div class="wrap ' . esc_attr($ewp_args['id']) . ' ewp-layout-wrap">' . $this->render_tabbed_layout() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the layout templates escape their own values.
+      return;
+    }
     echo awm_parse_template(EWP_PLUGIN_DIR . 'templates/admin-view/edit-post.php'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Extend WP template output; the templates escape their own values.
   }
 }

@@ -165,6 +165,21 @@ final class Content_Type_Rest_Resource extends Resource
             })
             ->rest('POST', 'update/(?P<id>\d+)');
 
+        $ops['section'] = Operation::write('save_section')
+            ->annotations(['idempotent' => true])
+            ->label(sprintf(/* translators: %s: item / content type name */ __('Save one section of a %s item', 'extend-wp'), $type))
+            ->description(sprintf(/* translators: %s: item / content type name */ __('Save the fields of one metabox ("section") of a row of %s, as the tabbed edit layout does. Only keys of that metabox are accepted; the other fields are untouched.', 'extend-wp'), $type))
+            ->input([
+                Field::int('id')->required()->min(1)->describe(__('The item id.', 'extend-wp')),
+                Field::string('section')->required()->describe(__('Key of the metabox (section) being saved.', 'extend-wp')),
+                Field::object('meta')->required()->describe(__('Values keyed by field key; only fields of the section. Sanitised by the field engine like the classic form.', 'extend-wp')),
+            ])
+            ->args(function (array $input) use ($type) {
+                return [$type, (int) $input['id'], (string) $input['section'], isset($input['meta']) ? (array) $input['meta'] : []];
+            })
+            ->surfaces(['rest'], __('Bound to the tabbed edit screen; WP-CLI and abilities use update for field patches.', 'extend-wp'))
+            ->rest('POST', 'section/(?P<id>\d+)');
+
         $ops['set-status'] = Operation::write('set_status')
             ->annotations(['idempotent' => true])
             ->label(sprintf(/* translators: %s: item / content type name */ __('Set the status of %s items', 'extend-wp'), $type))

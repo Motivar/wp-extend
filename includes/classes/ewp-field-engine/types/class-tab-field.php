@@ -68,10 +68,24 @@ final class Tab_Field implements Field_Type
             );
         }
 
-        return new Field_Output($this->templates->render('fields/tabs', array(
-            'context' => $context,
-            'panels'  => $panels,
-        )));
+        return new Field_Output($this->render_panels($panels, array('context' => $context)));
+    }
+
+    /**
+     * Render a tab bar with ready-made panels (used by render() and by the
+     * tabbed edit layout, EWP\Layout\Tabbed_Layout).
+     *
+     * @param array $panels Per tab: `id`, `label`, `inner` (HTML).
+     * @param array $args   Optional template variables: `context` (Field_Context|null), `label`, `explanation`, `variant` (`field`|`layout`), `active` (open tab id).
+     * @return string HTML; '' without panels.
+     * @since 1.18.0
+     */
+    public function render_panels(array $panels, array $args = array())
+    {
+        if (empty($panels)) {
+            return '';
+        }
+        return $this->templates->render('fields/tabs', array_merge($args, array('panels' => $panels)));
     }
 
     /**

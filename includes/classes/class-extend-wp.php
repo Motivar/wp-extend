@@ -375,6 +375,24 @@ class AWM_Meta
             'dependencies' => array('postbox'),
             'in_footer'    => true,
         );
+        // Tabbed edit layout (docs/tabbed-layout.md): section cards saved through REST, and their stylesheet.
+        $assets[] = array(
+            'handle'    => 'ewp-tabbed-layout',
+            'selector'  => '.ewp-layout',
+            'type'      => 'script',
+            'src'       => EWP_PLUGIN_URL . 'build/modules/ewp-tabbed-layout.js',
+            'version'   => defined('AWM_ASSET_VERSION') ? AWM_ASSET_VERSION : '1.0.0',
+            'context'   => 'admin',
+            'in_footer' => true,
+        );
+        $assets[] = array(
+            'handle'   => 'ewp-tabbed-layout-style',
+            'selector' => '.ewp-layout',
+            'type'     => 'style',
+            'src'      => EWP_PLUGIN_URL . 'assets/css/admin/ewp-tabbed-layout.min.css',
+            'version'  => defined('AWM_ASSET_VERSION') ? AWM_ASSET_VERSION : '1.0.0',
+            'context'  => 'admin',
+        );
         // Legacy list table: the restrict filters inline with the Filter button.
         $assets[] = array(
             'handle'   => 'ewp-list-table',

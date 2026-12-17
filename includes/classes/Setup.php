@@ -60,9 +60,14 @@ class Setup
    require_once 'awm-api/class-awm-api.php';
   }
   require_once 'awm-api/class-awm-dynamic-api.php';
+  /*tabbed edit layout (EWP\Layout\Tabbed_Layout, ewp_render_tabbed_layout()); its layout_of() is read by the content setup, so before the content DB api*/
+  require_once 'ewp-tabbed-layout/class-tabbed-layout.php';
+  require_once 'ewp-tabbed-layout/functions.php';
   require_once 'awm-content-db-api/init.php';
   /*shared read/write implementation behind the content REST routes, `wp ewp content` and the content abilities; must follow the content DB api*/
   require_once 'ewp-content/class-content-service.php';
+  /*cleans the values of a REST section save (tabbed layout) by field case/type*/
+  require_once 'ewp-content/class-section-sanitizer.php';
   require_once 'class-meta-save-guard.php';
   require_once 'class-extend-wp.php';
   /*prepared-statement layer (EWP\Db) used by AWM_DB_Creator's row CRUD*/

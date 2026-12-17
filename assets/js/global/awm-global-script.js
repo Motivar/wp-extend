@@ -4,7 +4,7 @@
  * Optimized for performance with lazy-loading of non-essential features
  */
 
-import { openTab, handleTabClick } from './ewp-tab-actions.js';
+import { openTab, handleTabClick, handleTabKeydown, openTabFromHash } from './ewp-tab-actions.js';
 
 /**
  * Set webpack public path dynamically based on the script's location
@@ -512,6 +512,15 @@ function awm_open_tab(evt, div) {
 
 // Delegated listener for [data-ewp-action="open-tab"] (templates/fields/tabs.php).
 document.addEventListener('click', (event) => handleTabClick(event, (evt, id) => window.awm_open_tab(evt, id)));
+// Arrow keys / Home / End between tabs, and the open tab remembered in the URL hash (#tab-<id>).
+document.addEventListener('keydown', (event) => handleTabKeydown(event, (evt, id) => window.awm_open_tab(evt, id)));
+const openHashTab = () => openTabFromHash((evt, id) => window.awm_open_tab(evt, id), window.location.hash);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', openHashTab);
+} else {
+    openHashTab();
+}
+window.addEventListener('hashchange', openHashTab);
 
 /**
  * Legacy AJAX GET call - redirects to awm_ajax_call
