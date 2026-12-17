@@ -72,6 +72,7 @@ final class Meta_Saver
             }
 
             list($k, $val) = $this->resolve_value($k, $metaa, $arr);
+            $val = \EWP\Fields\Map_Polygon::sanitize_map_value($val);
 
             /*encrypt flagged values here: the update_{$type}_meta hooks are actions, their return value never reached the database*/
             list($encryption, $val) = awm_meta_save_encryption($k, $val, $this->encryption_markers($metaa));

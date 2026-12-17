@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-17
+
+### Added
+
+- **`map` field polygon mode**
+  - **Prompt**: add a `polygon` mode to the `map` field so admins can draw one or more areas on the Google map, with other areas of the same type shown faintly.
+  - **Summary**: `'map_mode' => 'polygon'` (default `marker`, existing fields unchanged) adds a toolbar (Draw, Undo last point, Finish, Clear; WP admin buttons, 40px, `#3858e9`) and an own click-to-add-vertex editor on an editable `google.maps.Polygon`. The deprecated Drawing library is not loaded. The value is a GeoJSON Polygon/MultiPolygon string under the `polygon` key of the map value, cleaned on save and render by `EWP\Fields\Map_Polygon::sanitize()` (valid JSON, type, closed rings, lng/lat range, max 500 vertices; invalid values are dropped). `'show_others' => 'post_type'` draws that type's areas read-only and faint (max 200). The Places search box still jumps to a location. Docs: `docs/map-polygon.md`.
+  - **Affected Files**: `includes/classes/ewp-field-engine/class-map-polygon.php` (new), `includes/classes/ewp-field-engine/init.php`, `includes/classes/ewp-field-engine/types/class-map-field.php`, `includes/classes/ewp-field-engine/save/class-meta-saver.php`, `templates/fields/map.php`, `assets/js/modules/awm-maps-module.js`, `assets/js/modules/ewp-map-polygon.js` (new), `assets/css/admin/sass/types/_map.scss` + `awm-admin-style.min.css`, `tests/test-map-polygon-test.php`, `assets/js/modules/test/ewp-map-polygon.test.js`, `docs/map-polygon.md`, `extend-wp.php`, `package.json`, `package-lock.json`, `build/version.php`, `readme.txt`.
+  - **New hooks/routes/settings**: field options `map_mode`, `show_others`; no new hooks or routes.
+  - **Backwards compatibility**: marker mode markup and values are identical; `Map_Field::normalise()` is unchanged. `Meta_Saver` only touches arrays shaped like a map value that carry a `polygon` key.
+  - **Note**: `build/modules/*` was not regenerated in this change (no node_modules on the task host); run `npm run build` before release.
+
 ## [1.18.0] - 2026-12-17
 
 ### Added

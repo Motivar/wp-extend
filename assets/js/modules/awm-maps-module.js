@@ -4,6 +4,11 @@
  * Lazy-loaded only when map fields are present
  */
 
+import { buildGeoJson, parseGeoJson, sanitizeGeoJson } from './ewp-map-polygon';
+
+const POLYGON_STYLE = { fillColor: '#3858e9', fillOpacity: 0.25, strokeColor: '#3858e9', strokeWeight: 2 };
+const OTHER_STYLE = { fillColor: '#3858e9', fillOpacity: 0.08, strokeColor: '#3858e9', strokeOpacity: 0.3, strokeWeight: 1, clickable: false };
+
 let markers = [];
 let awm_map_options = [];
 let awm_call_map = false;
@@ -58,6 +63,10 @@ function awmInitMap() {
             zoom: 10,
             center: myLatlng,
         });
+        if (maps[i].dataset.ewpMapMode === 'polygon') {
+            initPolygonMap(map, map_id, maps[i]);
+            continue;
+        }
         const marker = new google.maps.Marker({
             position: myLatlng,
             map: map
@@ -93,6 +102,142 @@ function awmInitMap() {
                 placeMarker(map, place.geometry.location, map_id);
                 map.fitBounds(bounds);
             });
+        });
+    }
+}
+
+/**
+ * Wire the Places search box of a map to a callback with the chosen location.
+ *
+ * @param {Object} map Google Maps instance.
+ * @param {string} map_id Map element ID.
+ * @param {Function} onPlace Called with the first place that has a geometry.
+ */
+function bindSearchBox(map, map_id, onPlace) {
+    const input = document.getElementById(map_id + '_search_box');
+    const searchBox = new google.maps.places.SearchBox(input);
+    map.addListener('bounds_changed', function () {
+        searchBox.setBounds(map.getBounds());
+    });
+    searchBox.addListener('places_changed', function () {
+        const place = searchBox.getPlaces().find(function (item) {
+            return item.geometry;
+        });
+        if (place) {
+            onPlace(place);
+        }
+    });
+}
+
+/**
+ * Polygon mode: own click-to-add-vertex editor on google.maps.Polygon (the
+ * deprecated Drawing library is not used). Value: GeoJSON in `{map_id}_polygon`.
+ *
+ * @param {Object} map Google Maps instance.
+ * @param {string} map_id Map element ID.
+ * @param {HTMLElement} canvas Map element (data-ewp-map-others holds other areas).
+ */
+function initPolygonMap(map, map_id, canvas) {
+    const field = document.getElementById(map_id + '_polygon');
+    const toolbar = canvas.previousElementSibling;
+    const polygons = [];
+    let active = null;
+    const bounds = new google.maps.LatLngBounds();
+
+    const toPath = (ring) => ring.map((p) => new google.maps.LatLng(p.lat, p.lng));
+    const ringOf = (polygon) => polygon.getPath().getArray().map((p) => ({ lat: p.lat(), lng: p.lng() }));
+    const sync = () => {
+        field.value = buildGeoJson(polygons.filter((p) => p !== active).map(ringOf));
+    };
+    const track = (polygon) => {
+        const path = polygon.getPath();
+        ['set_at', 'insert_at', 'remove_at'].forEach((name) => path.addListener(name, sync));
+        polygons.push(polygon);
+    };
+    const newPolygon = (path) => new google.maps.Polygon(Object.assign({ map, paths: path, editable: true }, POLYGON_STYLE));
+
+    parseGeoJson(field.value).forEach((ring) => {
+        ring.forEach((p) => bounds.extend(p));
+        track(newPolygon(toPath(ring)));
+    });
+    try {
+        JSON.parse(canvas.dataset.ewpMapOthers || '[]').forEach((json) => {
+            parseGeoJson(json).forEach((ring) => {
+                new google.maps.Polygon(Object.assign({ map, paths: toPath(ring) }, OTHER_STYLE));
+            });
+        });
+    } catch (e) {
+        // Malformed context data only costs the faint layer.
+    }
+    if (!bounds.isEmpty()) {
+        map.fitBounds(bounds);
+    }
+
+    map.addListener('click', (event) => {
+        if (!active) {
+            return;
+        }
+        active.getPath().push(event.latLng);
+    });
+    bindSearchBox(map, map_id, (place) => {
+        if (place.geometry.viewport) {
+            map.fitBounds(place.geometry.viewport);
+            return;
+        }
+        map.setCenter(place.geometry.location);
+        map.setZoom(15);
+    });
+
+    const actions = {
+        draw: () => {
+            if (active) {
+                return;
+            }
+            active = newPolygon([]);
+            map.setOptions({ draggableCursor: 'crosshair' });
+        },
+        undo: () => {
+            if (active && active.getPath().getLength() > 0) {
+                active.getPath().pop();
+            }
+        },
+        finish: () => {
+            if (!active) {
+                return;
+            }
+            if (active.getPath().getLength() < 3) {
+                active.setMap(null);
+            } else {
+                const done = active;
+                active = null;
+                track(done);
+            }
+            active = null;
+            map.setOptions({ draggableCursor: null });
+            sync();
+        },
+        clear: () => {
+            polygons.splice(0).forEach((p) => p.setMap(null));
+            if (active) {
+                active.setMap(null);
+                active = null;
+            }
+            map.setOptions({ draggableCursor: null });
+            sync();
+        },
+    };
+    toolbar.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-ewp-map-action]');
+        if (button && actions[button.dataset.ewpMapAction]) {
+            actions[button.dataset.ewpMapAction]();
+        }
+    });
+    // An unfinished shape is finished on submit so it is not silently lost.
+    const form = canvas.closest('form');
+    if (form) {
+        form.addEventListener('submit', () => {
+            actions.finish();
+            field.value = sanitizeGeoJson(field.value);
         });
     }
 }
