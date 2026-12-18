@@ -16,3 +16,28 @@
     width: 100%;
     margin-bottom: 10px;
 }
+
+// Polygon mode toolbar: WP admin buttons at the 40px control height.
+.ewp-map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+
+    .button {
+        min-height: 40px;
+        line-height: 38px;
+        padding: 0 16px;
+    }
+
+    .button-primary {
+        background: #3858e9;
+        border-color: #3858e9;
+
+        &:hover,
+        &:focus {
+            background: #2145e6;
+            border-color: #2145e6;
+        }
+    }
+}

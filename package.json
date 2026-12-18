@@ -1,6 +1,6 @@
 {
   "name": "wp-extend",
-  "version": "1.18.1",
+  "version": "1.19.0",
   "description": "library to include for wordpress developers with easy meta handling",
   "main": "index.js",
   "directories": {
@@ -18,6 +18,9 @@
   "dependencies": {
     "@wordpress/dataviews": "4.15.4",
     "@wordpress/icons": "10.32.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "sass": "^1.109.0",
     "slim-select": "^2.4.0"
   },
   "devDependencies": {

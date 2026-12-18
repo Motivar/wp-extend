@@ -22,6 +22,7 @@ require_once __DIR__ . '/interface-field-type.php';
 require_once __DIR__ . '/class-field-attributes.php';
 require_once __DIR__ . '/class-template-loader.php';
 require_once __DIR__ . '/class-media-field-renderer.php';
+require_once __DIR__ . '/class-map-polygon.php';
 require_once __DIR__ . '/types/class-input-field.php';
 require_once __DIR__ . '/types/class-textarea-field.php';
 require_once __DIR__ . '/types/class-select-field.php';
