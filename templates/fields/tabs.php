@@ -21,6 +21,8 @@
  * }
  *
  * @since 1.14.0
+ * @since 1.18.1 The open panel carries `style="display: block;"` (closed: `hidden` + `display: none`) so an old
+ *              stylesheet with `.awm_tabcontent{display:none}` cannot hide it.
  * @since 1.18.0 Modern look: role=tablist/tab/tabpanel, buttons, `hidden` panels, `ewp-tabs` classes.
  */
 
@@ -47,7 +49,7 @@ endforeach;
 ?></div><?php
 foreach ($variables['panels'] as $panel) :
     $is_open = $panel['id'] === $active;
-?><div id="<?php echo esc_attr($panel['id']); ?>_content_tab" class="awm_tabcontent ewp-tabs__panel" role="tabpanel" aria-labelledby="<?php echo esc_attr($panel['id']); ?>_tab"<?php echo $is_open ? '' : ' hidden'; ?>><?php
+?><div id="<?php echo esc_attr($panel['id']); ?>_content_tab" class="awm_tabcontent ewp-tabs__panel" role="tabpanel" aria-labelledby="<?php echo esc_attr($panel['id']); ?>_tab"<?php echo $is_open ? ' style="display: block;"' : ' hidden style="display: none;"'; ?>><?php
     if ($explanation) :
 ?><div class="tab-explanation"><?php echo wp_kses_post($explanation); ?></div><?php
     endif;
