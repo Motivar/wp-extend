@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.19.1] - 2026-12-18
+
+### Fixed
+
+- **Rebuild assets for the polygon map mode**
+  - **Prompt**: the polygon map mode (1.19.0) did not regenerate the committed webpack output; rebuild `build/` and bump to 1.19.1.
+  - **Summary**: ran `npm ci` and `npm run build`. `build/modules/ewp-map-polygon.js` (+ `.asset.php`) is new, the maps module chunk and `build/admin/awm-admin-script.*` are regenerated, and `build/version.php` reads 1.19.1.
+  - **Styles**: `awm-admin-style.min.css` was not recompiled, because its SCSS no longer reproduces the committed file (see earlier entries). It was checked instead: it contains the `.ewp-map-toolbar` polygon rules and the `.awm_tabcontent` rule from 1.18.1 without `display:none`.
+  - **Affected Files**: `build/**`, `extend-wp.php`, `package.json`, `package-lock.json`, `readme.txt`, `CHANGELOG.md`.
+  - **New hooks/routes/settings**: none.
+  - **Backwards compatibility**: no behaviour change beyond shipping the 1.19.0 JS.
+
 ## [1.19.0] - 2026-12-17
 
 ### Added
