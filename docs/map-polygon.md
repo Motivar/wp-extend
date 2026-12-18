@@ -18,7 +18,7 @@ The `map` field picks one marker by default. With `'map_mode' => 'polygon'` it l
 
 ## Editing
 
-Own click-to-add-vertex editor on `google.maps.Polygon` with `editable: true`; the deprecated Google Drawing library is **not** loaded (the maps URL keeps `libraries=places`). Buttons: **Draw** (click the map to add points), **Undo last point**, **Finish** (needs 3 points; an unfinished shape is finished on submit), **Clear**. Drag vertices to edit finished shapes. The search box (Places) still jumps to a location. Holes are not editable: an existing hole is dropped when the area is edited.
+Own click-to-add-vertex editor on `google.maps.Polygon` with `editable: true`; the deprecated Google Drawing library is **not** loaded (the maps URL keeps `libraries=places`). Buttons: **Draw** (click the map to add points), **Undo last point**, **Finish** (needs 3 points; an unfinished shape is finished on submit), **Clear**. Drag vertices to edit finished shapes. The same map also holds the point marker (since 1.19.2): while **not** drawing, a map click or a Places search result moves the marker and fills the hidden lat/lng/address inputs, exactly as in marker mode (same `placeMarker()` code); while drawing, clicks add vertices instead and a search result only moves the view. Holes are not editable: an existing hole is dropped when the area is edited.
 
 ## Stored value
 

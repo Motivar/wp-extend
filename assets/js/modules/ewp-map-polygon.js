@@ -159,3 +159,60 @@ function cleanRingPositions(ring) {
     const last = out[out.length - 1];
     return first[0] === last[0] && first[1] === last[1] ? out : null;
 }
+
+export const MIN_VERTICES = 3;
+
+/**
+ * Whether a finished shape has enough vertices to be kept.
+ *
+ * @param {number} count Vertex count of the shape.
+ * @return {boolean} True when the shape can be finished.
+ */
+export function canFinish(count) {
+    return Number(count) >= MIN_VERTICES;
+}
+
+/**
+ * What a map click does: add a polygon vertex while drawing, else move the marker.
+ *
+ * @param {boolean} drawing Whether a polygon is being drawn.
+ * @return {string} 'vertex' or 'marker'.
+ */
+export function clickTarget(drawing) {
+    return drawing ? 'vertex' : 'marker';
+}
+
+/**
+ * Whether the lat/lng input values describe a stored marker position.
+ *
+ * @param {*} lat Latitude input value.
+ * @param {*} lng Longitude input value.
+ * @return {boolean} True when both are finite numbers.
+ */
+export function hasPoint(lat, lng) {
+    return inRange(lat, 90) && inRange(lng, 180);
+}
+
+/**
+ * Convert Google LatLng-like points (`lat()` / `lng()` methods) into a ring.
+ *
+ * @param {Array<{lat:Function,lng:Function}>} points Path points.
+ * @return {Array<{lat:number,lng:number}>} Ring of plain coordinates.
+ */
+export function pointsToRing(points) {
+    return (points || []).map((p) => ({ lat: p.lat(), lng: p.lng() }));
+}
+
+/**
+ * Polygon constructor options. A new in-progress shape gets an explicit empty MVCArray
+ * path: `paths: []` would leave `getPath()` undefined.
+ *
+ * @param {Object}        map   Google Maps instance.
+ * @param {Array|Object} path  Path (array or MVCArray) of LatLng, or null for a new shape.
+ * @param {Object}        style Style options merged in.
+ * @param {Function}      MVC   MVCArray constructor (google.maps.MVCArray).
+ * @return {Object} Options for `new google.maps.Polygon()`.
+ */
+export function polygonOptions(map, path, style, MVC) {
+    return Object.assign({ map, paths: [path || new MVC()], editable: true }, style);
+}
