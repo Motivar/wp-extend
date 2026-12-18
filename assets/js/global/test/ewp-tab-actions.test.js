@@ -19,6 +19,8 @@ describe('openTab', () => {
         openTab({ currentTarget: document.getElementById('two_tab') }, 'two');
         expect(document.getElementById('two_content_tab').hidden).toBe(false);
         expect(document.getElementById('one_content_tab').hidden).toBe(true);
+        expect(document.getElementById('one_content_tab').style.display).toBe('none');
+        expect(document.getElementById('two_content_tab').style.display).toBe('block');
         expect(document.getElementById('one_tab').className).not.toContain('active');
         expect(document.getElementById('one_tab').getAttribute('aria-selected')).toBe('false');
         expect(document.getElementById('two_tab').className).toContain('active');
@@ -35,6 +37,24 @@ describe('openTab', () => {
         openTab({ currentTarget: document.getElementById('x_tab') }, ' x ');
         expect(document.getElementById('x_content_tab').hidden).toBe(false);
         expect(document.getElementById('y_content_tab').hidden).toBe(true);
+    });
+});
+
+describe('openTab with an old stylesheet (.awm_tabcontent{display:none})', () => {
+    it('shows the open panel through an inline display:block', () => {
+        document.head.innerHTML = '<style>.awm_tabcontent{display:none}</style>';
+        document.body.innerHTML = tabSet('one', 'two');
+        openTab({ currentTarget: document.getElementById('two_tab') }, 'two');
+        const open = document.getElementById('two_content_tab');
+        const closed = document.getElementById('one_content_tab');
+        expect(open.hidden).toBe(false);
+        expect(open.style.display).toBe('block');
+        expect(closed.hidden).toBe(true);
+        expect(closed.style.display).toBe('none');
+        // inline style beats the class rule
+        expect(window.getComputedStyle(open).display).toBe('block');
+        expect(window.getComputedStyle(closed).display).toBe('none');
+        document.head.innerHTML = '';
     });
 });
 

@@ -19,6 +19,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Backwards compatibility**: marker mode markup and values are identical; `Map_Field::normalise()` is unchanged. `Meta_Saver` only touches arrays shaped like a map value that carry a `polygon` key.
   - **Note**: `build/modules/*` was not regenerated in this change (no node_modules on the task host); run `npm run build` before release.
 
+## [1.18.1] - 2026-12-17
+
+### Fixed
+
+- **Fix: awm_tab panels hidden on settings pages (1.18.0 regression)**
+  - **Prompt**: after 1.18.0 (MR !23) the `awm_tab` tab bar shows on settings/options pages (e.g. Filox) but no panel content is visible, even for the active tab.
+  - **Summary**: 1.18.0 dropped the inline `display: block` on the open panel and relied on `hidden`, but older stylesheets (and copies bundled by consumer plugins) still carry `.awm_tabcontent{display:none}`. `templates/fields/tabs.php` now prints `style="display: block;"` on the open panel (closed: `hidden` + `style="display: none;"`), and `openTab()` sets `hidden` and an inline `display` (`none`/`block`) on every panel, so the result no longer depends on which stylesheet is loaded. `.awm_tabcontent:not([hidden])` is `display:block` in `_tab.scss`, and the legacy `display:none` default for `.awm_tabcontent` in `_main.scss` was removed. `openTabFromHash` goes through `openTab`; the tabbed-layout module does not toggle panels itself.
+  - **Affected Files**: `templates/fields/tabs.php`, `assets/js/global/ewp-tab-actions.js` (+ test), `assets/css/global/sass/_tab.scss`, `assets/css/admin/sass/_main.scss`, `tests/fixtures/field-snapshots/tabs.*.html`, `build/`, `package.json`, `extend-wp.php`.
+  - **Backwards compatibility**: markup ids/classes/aria unchanged; only inline styles were added. No new hooks.
+
 ## [1.18.0] - 2026-12-17
 
 ### Added
