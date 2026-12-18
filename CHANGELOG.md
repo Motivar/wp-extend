@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.19.2] - 2026-12-18
+
+### Fixed
+
+- **Polygon map: Draw adds vertices; marker and polygon on one map**
+  - **Prompt**: nikos reported on single.motivar.dev (two map fields on one screen) that Draw added no vertices, and asked for the same polygon-mode map to also hold the point marker.
+  - **Summary**: `new google.maps.Polygon({paths: []})` made `getPath()` undefined, so the click handler failed. A new shape now gets an explicit `MVCArray` path and its sync listeners are attached on creation (the value updates while drawing, not only after Finish). In polygon mode the map also shows the marker: when not drawing, a map click or Places result calls the existing `placeMarker()` (lat/lng/address inputs); while drawing, clicks add vertices. Marker and polygon stay in the same `{lat,lng,address,polygon}` value; marker mode is unchanged. `removeMarkers()` now takes an optional map, so placing a marker no longer removes the marker of another map on the page. A missing toolbar or polygon field logs `console.warn` and skips the editor.
+  - **Affected Files**: `assets/js/modules/awm-maps-module.js`, `assets/js/modules/ewp-map-polygon.js` (new pure helpers `canFinish`, `clickTarget`, `hasPoint`, `pointsToRing`, `polygonOptions`), `assets/js/modules/test/ewp-map-polygon.test.js`, `docs/map-polygon.md`, `build/**`, version files.
+  - **New hooks/routes/settings**: none. No new CSS (existing `.ewp-map-toolbar` rules).
+  - **Backwards compatibility**: stored values unchanged; `removeMarkers()` without arguments behaves as before.
+
 ## [1.19.1] - 2026-12-18
 
 ### Fixed

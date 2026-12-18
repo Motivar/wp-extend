@@ -83,3 +83,45 @@ describe('sanitizeGeoJson', () => {
         expect(sanitizeGeoJson(JSON.stringify({ type: 'MultiPolygon', coordinates: [] }))).toBe('');
     });
 });
+
+describe('polygon editor helpers', () => {
+    const {
+        canFinish, clickTarget, hasPoint, pointsToRing, polygonOptions,
+    } = require('../ewp-map-polygon');
+
+    test('canFinish needs three vertices', () => {
+        expect(canFinish(2)).toBe(false);
+        expect(canFinish(3)).toBe(true);
+    });
+
+    test('clickTarget routes clicks by drawing state', () => {
+        expect(clickTarget(true)).toBe('vertex');
+        expect(clickTarget(false)).toBe('marker');
+    });
+
+    test('hasPoint accepts only real coordinates', () => {
+        expect(hasPoint('37.9', '23.7')).toBe(true);
+        expect(hasPoint('', '')).toBe(false);
+        expect(hasPoint('95', '10')).toBe(false);
+        expect(hasPoint(undefined, '10')).toBe(false);
+    });
+
+    test('pointsToRing reads LatLng-like points', () => {
+        const point = (lat, lng) => ({ lat: () => lat, lng: () => lng });
+        expect(pointsToRing([point(1, 2), point(3, 4)])).toEqual([{ lat: 1, lng: 2 }, { lat: 3, lng: 4 }]);
+        expect(pointsToRing(null)).toEqual([]);
+    });
+
+    test('polygonOptions gives a new shape an explicit MVCArray path', () => {
+        class MVC {}
+        const options = polygonOptions('map', null, { strokeWeight: 2 }, MVC);
+        expect(options.paths).toHaveLength(1);
+        expect(options.paths[0]).toBeInstanceOf(MVC);
+        expect(options).toMatchObject({ map: 'map', editable: true, strokeWeight: 2 });
+    });
+
+    test('polygonOptions keeps a given path', () => {
+        const path = [{}];
+        expect(polygonOptions('m', path, {}, class {}).paths[0]).toBe(path);
+    });
+});

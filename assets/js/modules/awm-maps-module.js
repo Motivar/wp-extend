@@ -4,7 +4,7 @@
  * Lazy-loaded only when map fields are present
  */
 
-import { buildGeoJson, parseGeoJson, sanitizeGeoJson } from './ewp-map-polygon';
+import { buildGeoJson, parseGeoJson, sanitizeGeoJson, canFinish, clickTarget, hasPoint, pointsToRing, polygonOptions } from './ewp-map-polygon';
 
 const POLYGON_STYLE = { fillColor: '#3858e9', fillOpacity: 0.25, strokeColor: '#3858e9', strokeWeight: 2 };
 const OTHER_STYLE = { fillColor: '#3858e9', fillOpacity: 0.08, strokeColor: '#3858e9', strokeOpacity: 0.3, strokeWeight: 1, clickable: false };
@@ -63,18 +63,29 @@ function awmInitMap() {
             zoom: 10,
             center: myLatlng,
         });
-        if (maps[i].dataset.ewpMapMode === 'polygon') {
-            initPolygonMap(map, map_id, maps[i]);
+        const polygonMode = maps[i].dataset.ewpMapMode === 'polygon';
+        const editor = polygonMode ? initPolygonMap(map, map_id, maps[i]) : null;
+        const drawing = () => !!editor && editor.isDrawing();
+        if (!polygonMode || hasPoint(document.getElementById(map_id + '_lat').value, document.getElementById(map_id + '_lng').value)) {
+            markers.push(new google.maps.Marker({
+                position: myLatlng,
+                map: map
+            }));
+        }
+        google.maps.event.addListener(map, 'click', function (event) {
+            if (clickTarget(drawing()) === 'marker') {
+                placeMarker(map, event.latLng, map_id);
+            }
+        });
+        if (polygonMode) {
+            bindSearchBox(map, map_id, function (place) {
+                if (clickTarget(drawing()) === 'marker') {
+                    placeMarker(map, place.geometry.location, map_id);
+                }
+                fitPlace(map, place);
+            });
             continue;
         }
-        const marker = new google.maps.Marker({
-            position: myLatlng,
-            map: map
-        });
-        markers.push(marker);
-        google.maps.event.addListener(map, 'click', function (event) {
-            placeMarker(map, event.latLng, map_id);
-        });
 
         // Search box initialization
         const input = document.getElementById(map_id + '_search_box');
@@ -136,29 +147,34 @@ function bindSearchBox(map, map_id, onPlace) {
  * @param {Object} map Google Maps instance.
  * @param {string} map_id Map element ID.
  * @param {HTMLElement} canvas Map element (data-ewp-map-others holds other areas).
+ * @return {?{isDrawing: Function}} Editor handle, or null when the toolbar/field is missing.
  */
 function initPolygonMap(map, map_id, canvas) {
     const field = document.getElementById(map_id + '_polygon');
     const toolbar = canvas.previousElementSibling;
+    if (!field || !toolbar || !toolbar.classList.contains('ewp-map-toolbar')) {
+        console.warn('Extend WP: polygon toolbar or field missing for ' + map_id);
+        return null;
+    }
     const polygons = [];
     let active = null;
     const bounds = new google.maps.LatLngBounds();
 
     const toPath = (ring) => ring.map((p) => new google.maps.LatLng(p.lat, p.lng));
-    const ringOf = (polygon) => polygon.getPath().getArray().map((p) => ({ lat: p.lat(), lng: p.lng() }));
     const sync = () => {
-        field.value = buildGeoJson(polygons.filter((p) => p !== active).map(ringOf));
+        field.value = buildGeoJson(polygons.map((p) => pointsToRing(p.getPath().getArray())));
     };
-    const track = (polygon) => {
-        const path = polygon.getPath();
-        ['set_at', 'insert_at', 'remove_at'].forEach((name) => path.addListener(name, sync));
+    const newPolygon = (path) => {
+        const polygon = new google.maps.Polygon(polygonOptions(map, path, POLYGON_STYLE, google.maps.MVCArray));
+        const mvc = polygon.getPath();
+        ['set_at', 'insert_at', 'remove_at'].forEach((name) => mvc.addListener(name, sync));
         polygons.push(polygon);
+        return polygon;
     };
-    const newPolygon = (path) => new google.maps.Polygon(Object.assign({ map, paths: path, editable: true }, POLYGON_STYLE));
 
     parseGeoJson(field.value).forEach((ring) => {
         ring.forEach((p) => bounds.extend(p));
-        track(newPolygon(toPath(ring)));
+        newPolygon(toPath(ring));
     });
     try {
         JSON.parse(canvas.dataset.ewpMapOthers || '[]').forEach((json) => {
@@ -174,26 +190,22 @@ function initPolygonMap(map, map_id, canvas) {
     }
 
     map.addListener('click', (event) => {
-        if (!active) {
-            return;
+        if (active) {
+            active.getPath().push(event.latLng);
         }
-        active.getPath().push(event.latLng);
-    });
-    bindSearchBox(map, map_id, (place) => {
-        if (place.geometry.viewport) {
-            map.fitBounds(place.geometry.viewport);
-            return;
-        }
-        map.setCenter(place.geometry.location);
-        map.setZoom(15);
     });
 
+    const stopDrawing = () => {
+        active = null;
+        map.setOptions({ draggableCursor: null });
+        sync();
+    };
     const actions = {
         draw: () => {
             if (active) {
                 return;
             }
-            active = newPolygon([]);
+            active = newPolygon(null);
             map.setOptions({ draggableCursor: 'crosshair' });
         },
         undo: () => {
@@ -205,25 +217,16 @@ function initPolygonMap(map, map_id, canvas) {
             if (!active) {
                 return;
             }
-            if (active.getPath().getLength() < 3) {
+            if (!canFinish(active.getPath().getLength())) {
                 active.setMap(null);
-            } else {
-                const done = active;
-                active = null;
-                track(done);
+                polygons.splice(polygons.indexOf(active), 1);
             }
-            active = null;
-            map.setOptions({ draggableCursor: null });
-            sync();
+            stopDrawing();
         },
         clear: () => {
             polygons.splice(0).forEach((p) => p.setMap(null));
-            if (active) {
-                active.setMap(null);
-                active = null;
-            }
-            map.setOptions({ draggableCursor: null });
-            sync();
+            active = null;
+            stopDrawing();
         },
     };
     toolbar.addEventListener('click', (event) => {
@@ -240,15 +243,36 @@ function initPolygonMap(map, map_id, canvas) {
             field.value = sanitizeGeoJson(field.value);
         });
     }
+    return { isDrawing: () => active !== null };
 }
 
 /**
- * Remove all markers from the map
+ * Move the view to a Places result (viewport when given, else centre + zoom).
+ *
+ * @param {Object} map Google Maps instance.
+ * @param {Object} place Places result with geometry.
  */
-function removeMarkers() {
-    for (let i = 0; i < markers.length; i++) {
-        markers[i].setMap(null);
+function fitPlace(map, place) {
+    if (place.geometry.viewport) {
+        map.fitBounds(place.geometry.viewport);
+        return;
     }
+    map.setCenter(place.geometry.location);
+    map.setZoom(15);
+}
+
+/**
+ * Remove markers from the map (all maps when none is given)
+ * @param {Object} [map] Google Maps instance whose markers are removed
+ */
+function removeMarkers(map) {
+    markers = markers.filter(function (marker) {
+        if (map && marker.getMap() !== map) {
+            return true;
+        }
+        marker.setMap(null);
+        return false;
+    });
 }
 
 /**
@@ -258,8 +282,8 @@ function removeMarkers() {
  * @param {string} map_id Map element ID
  */
 function placeMarker(map, location, map_id) {
-    removeMarkers();
-    
+    removeMarkers(map);
+
     // Publish coordinates to hidden fields
     document.getElementById(map_id + '_lat').value = location.lat();
     document.getElementById(map_id + '_lng').value = location.lng();
