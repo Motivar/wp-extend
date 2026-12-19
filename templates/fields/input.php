@@ -22,19 +22,21 @@ if (!defined('ABSPATH')) {
 
 $context = $variables['context'];
 $id      = $context->id();
+$attributes = $context->attributes();
+$type       = isset($attributes['type']) ? (string) $attributes['type'] : $variables['type'];
 ?>
-<div class="input-wrapper"><input type="<?php echo esc_attr($variables['type']); ?>"
+<div class="input-wrapper"><input type="<?php echo esc_attr($type); ?>"
     name="<?php echo esc_attr($context->name()); ?>"
     id="<?php echo esc_attr($id); ?>"
     value="<?php echo esc_attr($context->value()); ?>"
-    <?php echo \EWP\Fields\Field_Attributes::render($context->attributes()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Field_Attributes::render(), escaped per pair. ?>
+    <?php echo \EWP\Fields\Field_Attributes::render($attributes, array('type', 'name', 'id', 'value', 'class')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Field_Attributes::render(), escaped per pair. ?>
     <?php echo $variables['checked'] ? 'checked' : ''; ?>
-    class="<?php echo esc_attr($context->classes()); ?>"
+    class="<?php echo esc_attr(\EWP\Fields\Field_Attributes::merge_classes($context->classes(), $attributes)); ?>"
     <?php echo $context->required() ? 'required="true"' : ''; ?>/><?php
 if ($variables['after_message']) :
 ?><span class="awm-after-message"><label for="<?php echo esc_attr($id); ?>"><?php echo wp_kses_post($variables['after_message']); ?></label></span><?php
 endif;
-if ('password' === $variables['type']) :
+if ('password' === $type) :
 ?><div class="eye" data-toggle="password" data-id="<?php echo esc_attr($id); ?>"></div><?php
 endif;
 ?></div><?php

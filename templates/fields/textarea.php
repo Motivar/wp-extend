@@ -22,10 +22,11 @@ if (null !== $variables['editor_html']) :
     echo $variables['editor_html']; // phpcs:ignore WordPress.Security.EscapeOutput -- WordPress core editor markup.
     return;
 endif;
+$attributes = \EWP\Fields\Field_Attributes::with_defaults(array('rows' => '5'), $context->attributes());
 ?>
-<textarea rows="5" name="<?php echo esc_attr($context->name()); ?>"
+<textarea name="<?php echo esc_attr($context->name()); ?>"
     id="<?php echo esc_attr($context->id()); ?>"
-    class="<?php echo esc_attr($context->classes()); ?>"
+    class="<?php echo esc_attr(\EWP\Fields\Field_Attributes::merge_classes($context->classes(), $attributes)); ?>"
     <?php echo $context->required() ? 'required="true"' : ''; ?>
-    <?php echo \EWP\Fields\Field_Attributes::render($context->attributes()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Field_Attributes::render(), escaped per pair. ?>
+    <?php echo \EWP\Fields\Field_Attributes::render($attributes, array('name', 'id', 'class')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Field_Attributes::render(), escaped per pair. ?>
     ><?php echo esc_textarea($context->value()); ?></textarea><?php
