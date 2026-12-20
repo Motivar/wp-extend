@@ -60,7 +60,7 @@ final class Select_Field implements Field_Type
         $html = $this->templates->render('fields/select', array(
             'context'     => $context,
             'name'        => self::select_name($context),
-            'attributes'  => Field_Attributes::render($context->attributes()),
+            'attributes'  => Field_Attributes::render($context->attributes(), array('name', 'id', 'class')),
             'placeholder' => empty($options) || $context->field('removeEmpty') ? null : self::placeholder($context),
             'entries'     => self::entries($options, $selected, $optgroups, !$context->field('no_style')),
         ));

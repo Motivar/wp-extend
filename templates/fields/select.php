@@ -24,7 +24,7 @@ $context = $variables['context'];
 ?>
 <select name="<?php echo esc_attr($variables['name']); ?>"
     id="<?php echo esc_attr($context->id()); ?>"
-    class="<?php echo esc_attr($context->classes()); ?>"
+    class="<?php echo esc_attr(\EWP\Fields\Field_Attributes::merge_classes($context->classes(), $context->attributes())); ?>"
     <?php echo $variables['attributes']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Field_Attributes::render(), escaped per pair. ?>
     <?php echo $context->required() ? 'required="true"' : ''; ?>><?php
 if ($variables['placeholder']) :

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.19.3] - 2026-12-19
+
+### Fixed
+
+- **Field templates print each attribute once (textarea `rows`)**
+  - **Prompt**: the textarea renderer printed a hardcoded `rows="5"` and then the field's `attributes`, so `'attributes' => ['rows' => 3]` gave a duplicate `rows` and browsers ignored the field's value; check the other field types for the same pattern.
+  - **Summary**: `textarea.php` now defaults `rows` to 5 only when `attributes` has no `rows` (new `Field_Attributes::with_defaults()`), so the attributes array wins. Same pattern fixed elsewhere: `input.php` (`type` from `attributes` wins; `name`/`id`/`value` stay authoritative and are no longer repeated), `input-hidden.php`, `select.php` and `textarea.php` (a `class` in `attributes` is merged into the computed classes by new `Field_Attributes::merge_classes()` instead of a second `class` attribute, so the classes the scripts rely on are kept). `Field_Attributes::render()` takes an optional list of keys to skip.
+  - **Affected Files**: `templates/fields/{textarea,input,input-hidden,select}.php`, `includes/classes/ewp-field-engine/class-field-attributes.php`, `types/class-select-field.php`, `tests/test-field-attribute-duplicates-test.php`, version files.
+  - **New hooks/routes/settings**: none.
+  - **Backwards compatibility**: fields without conflicting attributes render identically. Fields whose `attributes` set `rows`/`type` now take effect (previously ignored); `name`/`id`/`value` in `attributes` are still ignored, as browsers did before.
+
 ## [1.19.2] - 2026-12-18
 
 ### Fixed
