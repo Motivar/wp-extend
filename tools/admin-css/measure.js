@@ -19,7 +19,11 @@ const FILES = {
   'awm-global-style': [G + 'awm-global-style.min.css', G + 'awm-global-style.min.css'],
   'jquery-ui-awm': [G + 'jquery-ui.min.css', G + 'jquery-ui.min.css'],
   'awm-admin-style': [A + 'awm-admin-style.min.css', 'build/css/awm-admin-style.css'],
-  'ewp-admin-tailwind': [null, 'build/css/ewp-admin-tailwind.css'],
+  // Registered only since the conversion: loads nowhere until a screen depends on it (it is 0 bytes on every screen type below).
+  'ewp-admin-tailwind': [null, null],
+  'ewp-list-table': [A + 'ewp-list-table.min.css', 'build/css/ewp-list-table.css'],
+  'extend-wp-import-export-style': [A + 'ewp-import-export.min.css', 'build/css/ewp-import-export.css'],
+  'ewp-log-viewer-style': [A + 'ewp-log-viewer.min.css', 'build/css/ewp-log-viewer.css'],
   'ewp-admin-ui': [A + 'ewp-admin-ui.min.css', 'build/css/ewp-admin-ui.css'],
   'awm-modal-field-style': [A + 'awm-modal-field.css', 'build/css/awm-modal-field.css'],
   'awm-media-field-style': [A + 'awm-media-field.css', 'build/css/awm-media-field.css'],
@@ -28,10 +32,12 @@ const FILES = {
 };
 const SCREENS = {
   'Plain admin page (Dashboard)': [],
-  'Options page (Extend WP settings)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-tailwind', 'ewp-admin-ui'],
-  'Post edit screen': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-tailwind', 'ewp-admin-ui'],
-  'Filox booking edit (post edit + modal, media, object filter)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-tailwind', 'ewp-admin-ui', 'awm-modal-field-style', 'awm-media-field-style', 'awm-object-id-filter-style'],
-  'Tabbed edit layout (field groups form)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-tailwind', 'ewp-admin-ui', 'ewp-tabbed-layout-style'],
+  'Options page (Extend WP settings)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui'],
+  'Post edit screen': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui'],
+  'Filox booking edit (post edit + modal, media, object filter)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'awm-modal-field-style', 'awm-media-field-style', 'awm-object-id-filter-style'],
+  'Log viewer page': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'ewp-log-viewer-style'],
+  'Import / export page': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'extend-wp-import-export-style'],
+  'Tabbed edit layout (field groups form)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'ewp-tabbed-layout-style'],
 };
 
 /**
@@ -43,8 +49,19 @@ const SCREENS = {
  */
 function size(file, before) {
   if (!file) return [0, 0];
+  if (before && file.endsWith('.min.css') && !tracked(file)) file = file.replace('.min.css', '.css');
   const buf = before ? execFileSync('git', ['show', ref + ':' + file], { cwd: ROOT, maxBuffer: 1 << 26 }) : fs.readFileSync(ROOT + '/' + file);
   return [buf.length, zlib.gzipSync(buf, { level: 9 }).length];
+}
+
+/**
+ * Whether the reference revision has the file.
+ *
+ * @param {string} file Path.
+ * @return {boolean}
+ */
+function tracked(file) {
+  try { execFileSync('git', ['cat-file', '-e', ref + ':' + file], { cwd: ROOT, stdio: 'ignore' }); return true; } catch (e) { return false; }
 }
 
 const fmt = (n) => n.toLocaleString('en-US');

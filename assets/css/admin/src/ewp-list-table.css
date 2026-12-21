@@ -1,0 +1,6 @@
+/*
+ * Extend WP admin: list table filters (1.21.0 source, built into build/css/ewp-list-table.css).
+ */
+.ewp-list-filters {
+  display: inline-block;
+}

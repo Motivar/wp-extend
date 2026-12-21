@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Pixel-identity proof at the CSS level: compares every declaration (at-rule chain, selector with the
- * `.ewp-admin` scope stripped, property, value) of build/css/*.css with the stylesheet the reference
- * revision shipped. Prints one line per file and exits 1 on any difference.
+ * Rendering-identity proof at the CSS level: for every (at-rule chain, selector) of the stylesheet the reference revision
+ * shipped, the effective declarations (last one per property wins; vendor-prefixed twins of a standard property and IE hacks
+ * ignored) must equal those of build/css/*.css. The only allowed differences are the selectors listed as dead in optimize.js
+ * (reported as REMOVED). Prints one line per file and exits 1 on any other difference.
  *
  *   node tools/admin-css/compare-with-ref.js <ref>     (default HEAD, e.g. the commit before the migration)
  *
@@ -14,6 +15,7 @@ const path = require('path');
 const postcss = require('postcss');
 const { execFileSync } = require('child_process');
 const { ROOT, OUT_DIR } = require('./entries');
+const { DEAD } = require('./optimize-lib');
 
 const ref = process.argv[2] || 'HEAD';
 const A = 'assets/css/admin/';
@@ -25,42 +27,47 @@ const SHIPPED = {
 };
 
 const norm = (v) => v.replace(/\s+/g, ' ').replace(/\s*([,:;>+~()])\s*/g, '$1').trim();
+const VENDOR = /^-(webkit|moz|ms|o)-(.+)$/;
 
 /**
- * Selector without the scope (`:where(.ewp-admin)` prefix / suffix, `.ewp-admin` standing in for `:root`).
- *
- * @param {string} selector Scoped selector list.
- * @return {string}
- */
-function unscope(selector) {
-  return selector.replace(/(^|,):where\(\.ewp-admin\) /g, '$1').replace(/:where\(\.ewp-admin\)/g, '').replace(/(^|,)\.ewp-admin(?![\w-])/g, '$1:root');
-}
-
-/**
- * Flatten a stylesheet to comparable declaration strings (in source order).
+ * Effective declarations per (at-rule chain | selector).
  *
  * @param {string} css CSS text.
- * @param {boolean} scoped Strip the scope from selectors.
- * @return {string[]}
+ * @return {Map<string, Object>} key => property => value.
  */
-function flatten(css, scoped) {
-  const out = [];
-  postcss.parse(css).walkDecls((d) => {
+function effective(css) {
+  const map = new Map();
+  postcss.parse(css).walkRules((rule) => {
     const chain = [];
-    for (let p = d.parent; p && p.type !== 'root'; p = p.parent) {
-      chain.unshift(p.type === 'atrule' ? '@' + p.name + p.params : (scoped ? unscope(p.selector) : p.selector));
-    }
-    out.push(chain.map(norm).join('|') + '{' + d.prop + ':' + norm(d.value) + (d.important ? '!important' : ''));
+    for (let p = rule.parent; p && p.type !== 'root'; p = p.parent) chain.unshift('@' + p.name + p.params);
+    rule.selectors.forEach((sel) => {
+      const key = chain.concat(norm(sel)).join('|');
+      const props = map.get(key) || {};
+      rule.walkDecls((d) => { props[d.prop] = norm(d.value) + (d.important ? '!important' : ''); });
+      map.set(key, props);
+    });
   });
-  return out;
+  map.forEach((props) => Object.keys(props).forEach((k) => {
+    const m = VENDOR.exec(k);
+    if ((m && props[m[2]] !== undefined) || /^(\*|_)|^-ms-filter$/.test(k) || (k === 'filter' && /progid/i.test(props[k]))) delete props[k];
+  }));
+  return map;
 }
 
 let failed = false;
 Object.entries(SHIPPED).forEach(([name, file]) => {
-  const before = flatten(execFileSync('git', ['show', ref + ':' + file], { cwd: ROOT, maxBuffer: 1 << 26 }).toString(), false);
-  const after = flatten(fs.readFileSync(path.join(OUT_DIR, name + '.css'), 'utf8'), true);
-  const same = before.length === after.length && before.every((line, i) => line === after[i]);
+  const before = effective(execFileSync('git', ['show', ref + ':' + file], { cwd: ROOT, maxBuffer: 1 << 26 }).toString());
+  const after = effective(fs.readFileSync(path.join(OUT_DIR, name + '.css'), 'utf8'));
+  const removed = []; const changed = [];
+  before.forEach((props, key) => {
+    const selector = key.split('|').pop();
+    if (!after.has(key)) return (DEAD.has(selector) ? removed : changed).push(key);
+    if (JSON.stringify(Object.entries(props).sort()) !== JSON.stringify(Object.entries(after.get(key)).sort())) changed.push(key);
+  });
+  const added = [...after.keys()].filter((k) => !before.has(k));
+  const same = !changed.length && !added.length;
   failed = failed || !same;
-  process.stdout.write(`${same ? 'IDENTICAL' : 'DIFFERENT'}  ${name}.css  (${before.length} declarations, same order)\n`);
+  process.stdout.write(`${same ? 'IDENTICAL' : 'DIFFERENT'}  ${name}.css  (${before.size} selectors, ${removed.length} dead removed)\n`);
+  changed.concat(added).forEach((k) => process.stdout.write('   ' + k + '\n'));
 });
 process.exit(failed ? 1 : 0);

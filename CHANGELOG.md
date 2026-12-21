@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Admin CSS conversion, phase 3 (supersedes MR !34)**
+  - **Prompt**: continue phase 3 of the Extend WP admin Tailwind work: scope only the new Tailwind output, make the CSS smaller than 1.20.0 at the same rendering, visual pass, tests.
+  - **Summary**: the `:where(.ewp-admin)` rewrite of the legacy stylesheets is gone (they are plain minified CSS again; `:root` stays `:root`). Body class `ewp-admin` is added only on the screens in `Core_Assets::admin_screens()`. `awm-admin-style`, tabs, list table, import/export, log viewer and modal are now readable sources in `assets/css/admin/src/` (frozen copies and SCSS deleted) with dead rules, duplicate declarations, vendor twins and IE hacks removed. `ewp-admin-tailwind` is registered (`load => register`) instead of enqueued, since nothing consumes it yet. Tokens were not substituted for literals: they read the Filox Design overrides, which would change colours under custom Design settings.
+  - **Affected files**: `includes/classes/ewp-assets/class-admin-scope.php`, `class-core-assets.php` (`Core_Assets::screens_match()`), `tools/admin-css/{build,entries,compare-with-ref,measure}.js`, new `tools/admin-css/{optimize,optimize-lib,audit-dead}.js`, `assets/css/admin/src/*.css`, `build/css/*`, `docs/admin-tailwind.md`, Jest + PHPUnit scope tests.
+  - **Removed selectors** (no markup anywhere in EWP, Filox, add-ons): `.ewp-log-filters`, `.ewp-log-filter-row*`, `#awm_maplocation_search_box`, `#awm-php-wrapper(>div)`, `.awm-modal-loading(.spinner)`.
+  - **Compatibility**: no new hooks/routes; handles, dependencies, screens and markup classes unchanged. `ewp-admin-tailwind` is no longer enqueued automatically: depend on it (or `wp_enqueue_style`) when markup uses `ewp-ui-*`.
+
 ## [1.21.0] - 2026-12-21
 
 ### Added

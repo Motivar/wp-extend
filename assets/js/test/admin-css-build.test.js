@@ -52,9 +52,28 @@ describe('build guard', () => {
 });
 
 describe('scope guard', () => {
-  test.each(NAMES)('every rule of %s.css sits under .ewp-admin', (name) => {
-    const outside = rulesOf(name).filter((rule) => rule.selectors.some((selector) => !/\.ewp-admin(?![\w-])/.test(selector)));
+  test('every rule of the Tailwind bundle sits under .ewp-admin', () => {
+    const outside = rulesOf(TAILWIND_ENTRY).filter((rule) => rule.selectors.some((selector) => !/\.ewp-admin(?![\w-])/.test(selector)));
     expect(outside.map((rule) => rule.selector)).toEqual([]);
+  });
+
+  test.each(Object.keys(LEGACY_ENTRIES))('the legacy stylesheet %s.css is not rewritten with the scope', (name) => {
+    const scoped = rulesOf(name).filter((rule) => /:where\(\.ewp-admin\)/.test(rule.selector));
+    expect(scoped.map((rule) => rule.selector)).toEqual([]);
+  });
+
+  test.each(['awm-admin-style', 'ewp-tabbed-layout', 'ewp-list-table', 'ewp-import-export', 'ewp-log-viewer', 'awm-modal-field'])('%s.css has no vendor-prefixed twin, IE hack or dead selector', (name) => {
+    const { DEAD } = require('../../../tools/admin-css/optimize-lib');
+    const offenders = [];
+    rulesOf(name).forEach((rule) => {
+      rule.selectors.forEach((selector) => DEAD.has(selector) && offenders.push(selector));
+      const props = new Set(rule.nodes.filter((n) => n.type === 'decl').map((n) => n.prop));
+      rule.walkDecls((d) => {
+        const m = /^-(webkit|moz|ms|o)-(.+)$/.exec(d.prop);
+        if ((m && props.has(m[2])) || /^(\*|_)/.test(d.prop)) offenders.push(rule.selector + '{' + d.prop);
+      });
+    });
+    expect(offenders).toEqual([]);
   });
 
   test('no Tailwind utility reuses a class name the legacy stylesheets already style', () => {

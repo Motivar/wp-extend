@@ -10,28 +10,39 @@ writes one file per asset handle into `build/css/` (committed):
 
 | Output | Source | Handle(s) |
 | --- | --- | --- |
-| `ewp-admin-tailwind.css` | `assets/css/admin/tailwind/{tokens,components,ewp-admin-tailwind}.css` through Tailwind 3.4 (`tailwind.admin.config.js`) | `ewp-admin-tailwind` (new, same screens as `awm-admin-style`) |
-| `awm-admin-style.css` | `assets/css/admin/legacy/awm-admin-style.css` (the 1.20.0 file, frozen: the SCSS had drifted from it) | `awm-admin-style` |
-| `ewp-admin-ui.css`, `ewp-tabbed-layout.css`, `ewp-list-table.css`, `ewp-import-export.css` | the SCSS next to them | `ewp-admin-ui`, `ewp-tabbed-layout-style`, `ewp-list-table`, `extend-wp-import-export-style` |
-| `awm-modal-field.css`, `awm-media-field.css`, `awm-object-id-filter.css`, `ewp-options-portability.css` | the CSS of the same name | `awm-modal-field-style`, `awm-media-field-style`, `awm-object-id-filter-style`, `ewp-options-portability-css` |
-| `ewp-log-viewer.css` | `assets/css/admin/legacy/ewp-log-viewer.css` (frozen 1.20.0 file) | `ewp-log-viewer-style` |
+| `ewp-admin-tailwind.css` | `assets/css/admin/tailwind/{tokens,components,ewp-admin-tailwind}.css` through Tailwind 3.4 (`tailwind.admin.config.js`) | `ewp-admin-tailwind` (new; **registered, not enqueued**: nothing uses it yet, so it costs no bytes until a screen depends on it) |
+| `awm-admin-style.css`, `ewp-tabbed-layout.css`, `ewp-list-table.css`, `extend-wp-import-export-style` -> `ewp-import-export.css`, `awm-modal-field.css`, `ewp-log-viewer.css` | `assets/css/admin/src/<name>.css` (readable CSS; the frozen 1.20.0 copies and the SCSS they replace are deleted) | `awm-admin-style`, `ewp-tabbed-layout-style`, `ewp-list-table`, `extend-wp-import-export-style`, `awm-modal-field-style`, `ewp-log-viewer-style` |
+| `ewp-admin-ui.css` | `assets/css/admin/ewp-admin-ui.scss` (untouched, rewritten in the options-pages MR) | `ewp-admin-ui` |
+| `awm-media-field.css`, `awm-object-id-filter.css`, `ewp-options-portability.css` | the CSS of the same name | `awm-media-field-style`, `awm-object-id-filter-style`, `ewp-options-portability-css` |
 
 All handles, dependencies, screens and head rules are unchanged (`EWP\Assets\Core_Assets` and the existing
 declarations only got new `src` paths). The build fails when an output is empty.
 
 ## Scope: `.ewp-admin`
 
-`EWP\Assets\Admin_Scope` adds the class `ewp-admin` to every admin `<body>` (it carries no styles). Everything in
-`build/css/` sits under it:
+`EWP\Assets\Admin_Scope` adds the body class `ewp-admin` only on the screens the EWP admin assets load on
+(`Core_Assets::admin_screens()`, filter `ewp_admin_asset_screens`), not on every admin body.
 
-* Tailwind: `prefix: 'ewp-'`, `important: '.ewp-admin'`, Preflight off, no `@tailwind base`.
-* Legacy rules: `tools/admin-css/scope-selectors.js` rewrites each selector with a **zero-specificity** scope, so the
-  cascade is exactly today's: `.x` -> `:where(.ewp-admin) .x`, `body.y .x` / `.wp-admin .x` -> `body.y:where(.ewp-admin) .x`, `:root` -> `.ewp-admin`.
+* **Only the new Tailwind output is scoped**: `prefix: 'ewp-'`, `important: '.ewp-admin'`, Preflight off, tokens on `.ewp-admin`,
+  components behind a zero-specificity `:where(.ewp-admin)` (`tools/admin-css/scope-selectors.js`).
+* **Legacy rules are not rewritten any more** (they always worked unscoped; the rewrite cost ~16% raw / 1.5 KB gzip). `:root` custom properties
+  of the log viewer / import-export stay on `:root`.
 * Markup class names are untouched (`.awm-meta-field`, `.awm_tab*`, `.awm-repeater-row`, `hasDatepicker`, ...).
 
 Utilities are generated only from `templates/admin-ui/**/*.php` (opt in by putting markup there). Scanning the whole
 plugin would turn existing class names such as `ewp-block` into utilities; a Jest test fails if a utility reuses a
 class the legacy stylesheets style.
+
+## What the conversion removed (same rendering)
+
+`tools/admin-css/optimize.js` produced `assets/css/admin/src/*.css` from the 1.20.0 output; it only removes things that cannot change the cascade result:
+
+* **dead rules**: selectors whose own-prefix class/id (`awm`, `ewp`, `flx`, `filox`) appears in no EWP, Filox `feat/booking-ewp` or add-on source
+  (`tools/admin-css/audit-dead.js <corpus> <css>` lists candidates; string-built names such as `ewp-pill--<tone>`, `ewp-level-<level>` were checked by hand and kept). The list is `optimize-lib.js`
+  (`.ewp-log-filters*`, `#awm_maplocation_search_box`, `#awm-php-wrapper`, `.awm-modal-loading`);
+* duplicate declarations, an earlier identical rule, `display:-webkit-box` fallbacks, `-webkit-/-moz-/-ms-` twins of a standard property, `*zoom` / `_prop` / `filter:progid` hacks.
+
+Values were **not** replaced by `var(--ewp-*)`: the tokens read the Filox Design overrides, so a literal that always rendered `#1f2340` would start following the Design colours (a visible change). Tokens and `ewp-ui-*` components are what new markup uses; converting literals to them belongs with the restyle.
 
 ## Tokens and components
 
@@ -42,7 +53,7 @@ the accent defaults to `var(--wp-admin-theme-color)` (user's profile colour sche
 
 `components.css` ships `ewp-ui-btn` (`--primary|--secondary|--tertiary|--danger|--sm`), `ewp-ui-field`, `ewp-ui-label`,
 `ewp-ui-help`, `ewp-ui-card`, `ewp-ui-tag` (`--success|--warning|--danger|--info|--neutral`), `ewp-ui-notice`, `ewp-ui-toggle`,
-`ewp-ui-repeater`, `ewp-ui-table`, `ewp-ui-filter-bar`, `ewp-ui-modal`. They are opt-in and used by no existing markup yet.
+`ewp-ui-repeater`, `ewp-ui-table`, `ewp-ui-filter-bar`, `ewp-ui-modal`. They are opt-in and used by no existing markup yet, which is why the handle is not enqueued.
 
 `tailwind.admin.preset.js` maps Tailwind names to the `--ewp-*` variables so a plugin can use
 `presets: [require('.../wp-extend/tailwind.admin.preset.js')]` with `prefix: 'ewp-'` and `important: '.ewp-admin'`.
@@ -50,12 +61,10 @@ No npm package is published yet.
 
 ## Verification
 
-* `node tools/admin-css/compare-with-ref.js <ref>`: every declaration of every built file, in order, equals the file
-  `<ref>` shipped (selector scope stripped). Prints IDENTICAL / DIFFERENT per file.
-* `node tools/admin-css/measure.js <ref>`: raw and gzip bytes per screen type.
-* Jest `assets/js/test/admin-css-build.test.js`: build guard (outputs non-empty, components present), scope guard (every
-  rule under `.ewp-admin`, no unprefixed utility, no clash with legacy classes), scope plugin unit tests.
-* PHPUnit `tests/test-admin-scope-test.php`: body class, handles/dependencies, `build/css` sources.
+* `node tools/admin-css/compare-with-ref.js <ref>`: for every (at-rule chain, selector) of the file `<ref>` shipped, the effective declarations of the built file are equal (prefixed twins / IE hacks ignored); only selectors in `optimize-lib.js` may be missing (reported as "dead removed").
+* `node tools/admin-css/measure.js <ref>`: raw and gzip bytes per screen type (table in the changelog / MR).
+* Jest `assets/js/test/admin-css-build.test.js`: build guard, Tailwind scope guard, legacy files unscoped / free of dead selectors and vendor twins, scope plugin unit tests.
+* PHPUnit `tests/test-admin-scope-test.php`: body class only on EWP screens, handles/dependencies, `build/css` sources.
 * Screenshots: see [visual-check-phase3/report.md](visual-check-phase3/report.md).
 
 ## Not in this release

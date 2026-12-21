@@ -11,19 +11,19 @@ const OUT_DIR = path.join(ROOT, 'build', 'css');
 const SRC = 'assets/css/admin/';
 
 /**
- * Output name => source (relative to the plugin root). `legacy/*` are the stylesheets exactly as 1.20.0 shipped them
- * (the SCSS they came from had drifted: vendor prefixes, rule order), frozen so the output stays identical.
+ * Output name => source (relative to the plugin root). `src/*` are the readable CSS sources of the converted stylesheets
+ * (1.21.0: dead rules, duplicate declarations, vendor prefixes and IE hacks removed, see optimize.js); the SCSS they replace is gone.
  */
 const LEGACY_ENTRIES = {
-  'awm-admin-style': SRC + 'legacy/awm-admin-style.css',
+  'awm-admin-style': SRC + 'src/awm-admin-style.css',
   'ewp-admin-ui': SRC + 'ewp-admin-ui.scss',
-  'ewp-tabbed-layout': SRC + 'ewp-tabbed-layout.scss',
-  'ewp-list-table': SRC + 'ewp-list-table.scss',
-  'ewp-import-export': SRC + 'ewp-import-export.scss',
-  'awm-modal-field': SRC + 'awm-modal-field.css',
+  'ewp-tabbed-layout': SRC + 'src/ewp-tabbed-layout.css',
+  'ewp-list-table': SRC + 'src/ewp-list-table.css',
+  'ewp-import-export': SRC + 'src/ewp-import-export.css',
+  'awm-modal-field': SRC + 'src/awm-modal-field.css',
   'awm-media-field': SRC + 'awm-media-field.css',
   'awm-object-id-filter': SRC + 'awm-object-id-filter.css',
-  'ewp-log-viewer': SRC + 'legacy/ewp-log-viewer.css',
+  'ewp-log-viewer': SRC + 'src/ewp-log-viewer.css',
   'ewp-options-portability': SRC + 'ewp-options-portability.css',
 };
 
