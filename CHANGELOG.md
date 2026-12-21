@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.19.5] - 2026-12-21
+
+### Fixed
+
+- **Modal field save: inline errors and client-side validation**
+  - **Prompt**: in Filox a modal with a required "Reason" textarea was saved empty; the REST `modal-save` returned a `WP_Error` 400 and the user got a browser `alert()` with the raw JSON body while the Save button stayed on "Saving…".
+  - **Summary**: `AWMModalField::saveModal()` now validates the fields in `.awm-modal-body` (`checkValidity()`, plus whitespace-only `required` values) before disabling the button; when invalid nothing is sent, the button stays enabled, an inline notice is shown and the first invalid field is focused/`reportValidity()`-ed. `handleSaveError()` resets the button first, parses `awm_ajax_call`'s error (`message` = raw response text, i.e. the `WP_Error` JSON) via `parseErrorMessage()` and shows its `message` in a single reused `.awm-modal-error.notice.notice-error[role=alert]` element at the top of the modal body (cleared on the next save and on close). `alert()` remains only as a fallback when no modal is open.
+  - **Affected Files**: `assets/js/admin/class-awm-modal-field.js`, `assets/css/admin/awm-modal-field.css`, `build/` output, version files.
+  - **New hooks/routes/settings**: none. Optional string `required` in the modal strings config (default text provided).
+  - **Backwards compatibility**: the `awm_modal_fields_saved` event and REST contract are unchanged. Note: `awm_ajax_call` only invokes `errorCallback` for 4xx responses, so a 5xx still leaves the button on "Saving…" (not changed here; shared helper).
+
 ## [1.19.4] - 2026-12-21
 
 ### Changed

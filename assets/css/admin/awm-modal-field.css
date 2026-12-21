@@ -220,3 +220,18 @@ body.ewp-ai-modal-open {
 	padding-bottom: 8px;
 	border-bottom: 1px solid #dcdcde;
 }
+
+
+/* ── Inline save error ─────────────────────────────────────────── */
+.awm-modal-error {
+	margin: 0 0 12px;
+	padding: 8px 12px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #d63638;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.awm-modal-error[hidden] {
+	display: none;
+}
