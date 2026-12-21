@@ -43,7 +43,7 @@ class Test_Calendar_Assets extends WP_UnitTestCase
     public function test_front_end_no_longer_enqueues_the_datepicker()
     {
         wp_dequeue_script('jquery-ui-datepicker');
-        (new AWM_Meta())->enqueue_styles_script();
+        \EWP\DynamicAssets\Dynamic_Asset_Loader::get_instance()->enqueue_server_assets();
 
         $this->assertFalse(wp_script_is('jquery-ui-datepicker', 'enqueued'));
     }

@@ -358,7 +358,7 @@ if (!function_exists('ewp_debug')) {
     {
         /*styled by assets/css/global/ewp-debug.min.css; enqueued this late, WordPress prints it in the footer*/
         if (function_exists('wp_enqueue_style') && did_action('init')) {
-            wp_enqueue_style('ewp-debug', EWP_PLUGIN_URL . 'assets/css/global/ewp-debug.min.css', array(), defined('AWM_ASSET_VERSION') ? AWM_ASSET_VERSION : false);
+            wp_enqueue_style('ewp-debug'); // registered by EWP\Assets\Core_Assets (load => register)
         }
         echo '<pre class="ewp-debug">';
         echo esc_html(print_r($data, true));

@@ -1,0 +1,17 @@
+// Front-end stylesheet split (docs/admin-styles-inventory.md): the same partials build three files.
+//   awm-global-style.scss      $ewp-part: 'all'        (the original file, same bytes, same order)
+//   awm-global-functional.scss $ewp-part: 'functional' (show/hide, required asterisk, spinner: always loaded)
+//   awm-global-look.scss       $ewp-part: 'look'       (appearance: switched by the "Front-end styles" setting)
+$ewp-part: 'all' !default;
+
+@mixin ewp-look {
+  @if $ewp-part != 'functional' {
+    @content;
+  }
+}
+
+@mixin ewp-functional {
+  @if $ewp-part != 'look' {
+    @content;
+  }
+}

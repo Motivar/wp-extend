@@ -69,6 +69,10 @@ class Setup
   /*cleans the values of a REST section save (tabbed layout) by field case/type*/
   require_once 'ewp-content/class-section-sanitizer.php';
   require_once 'class-meta-save-guard.php';
+  /*asset declarations: AWM_Meta::init() registers them, so they load first*/
+  require_once 'class-asset-screen-matcher.php';
+  require_once 'ewp-assets/class-frontend-styles.php';
+  require_once 'ewp-assets/class-core-assets.php';
   require_once 'class-extend-wp.php';
   /*prepared-statement layer (EWP\Db) used by AWM_DB_Creator's row CRUD*/
   require_once 'ewp-db/init.php';

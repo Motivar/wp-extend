@@ -385,6 +385,16 @@ class Extend_WP_Default_Content
               'type' => 'text',
               'label' => __('Google Maps API key', 'extend-wp'),
             ),
+            'frontend_styles' => array(
+              'case' => 'select',
+              'label' => __('Front-end styles', 'extend-wp'),
+              'default' => 'load',
+              'options' => array(
+                'load' => array('label' => __('Load the Extend WP front-end styles (default)', 'extend-wp')),
+                'none' => array('label' => __('Do not load the look styles (keep only the functional rules)', 'extend-wp')),
+              ),
+              'explanation' => __('The functional rules (show/hide, tab panels, required asterisk, loading spinner) always load. A plugin can also decide with the ewp_frontend_styles filter.', 'extend-wp'),
+            ),
             'recently_seen' => array(
               'case' => 'post_types',
               'label' => __('Enable recenlty seen functionality for', 'extend-wp'),

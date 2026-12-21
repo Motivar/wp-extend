@@ -189,6 +189,28 @@ add_filter('ewp_register_dynamic_assets', function($assets) {
 | `objectName` | string | JavaScript global object name |
 | `data` | array | Data to pass to JavaScript |
 
+## Server-side assets (1.20.0): `load`, `screens`, `head`, `strategy`, core and alias handles
+
+Besides the selector-driven (`'load' => 'dynamic'`, default) assets, the loader also owns the plugin's own
+stylesheets and scripts, so nothing calls `wp_enqueue_*` by hand:
+
+| Key | Meaning |
+| --- | --- |
+| `load` | `dynamic` (default: injected client-side when `selector` matches), `enqueue` (enqueued by the loader on matching requests; no `selector` needed) or `register` (only registered, so others can enqueue it or list it as a dependency). |
+| `screens` | Admin only. Screen ids, bases or hook suffixes (`post`, `edit-tags`, `post.php`, `toplevel_page_x`); `*` wildcards (`*_page_*`). Empty = every admin screen. Matched by `EWP\DynamicAssets\Asset_Screen_Matcher`. |
+| `head` | `true` (default): styles print in the head (no flash of unstyled content), scripts with `in_footer` false. `false`: enqueued from the footer hooks. |
+| `strategy` | Scripts, WordPress 6.3+: `defer` or `async` (ignored before 6.3). |
+| `core` | A WordPress core handle (`jquery-ui-datepicker`, `jquery-ui-sortable`, …): only enqueued, never registered; no `src` needed. |
+| `alias` | Registered without a source: a handle that only pulls in its dependencies (back-compat names). |
+| `condition` | Callable run at enqueue time; falsy skips the asset. An uncallable condition disables the asset. |
+| `localize_callback` | Callable returning `array('objectName' => …, 'data' => …)` at enqueue time (data that is not known at `init`). With `localize_early` true it is attached right after registration, so an add-on enqueuing the handle itself still gets it (`awmGlobals`). |
+
+All of them are registered on `init` priority 5 whatever the request, so external code can still
+`wp_enqueue_*` or depend on `awm-global-style`, `awm-global-script`, `awm-admin-style`, `awm-admin-script`,
+`jquery-ui-awm`, `awm-slim-lib-style`, `awm-slim-lib-script` (source-less aliases since Slim Select is bundled) and
+`awm-dynamic-block-events`. Server-side assets are never sent to the browser loader. The plugin's declarations are in
+`EWP\Assets\Core_Assets`; the inventory is in `docs/admin-styles-inventory.md`.
+
 ## JavaScript Events
 
 The loader dispatches custom events you can listen to:

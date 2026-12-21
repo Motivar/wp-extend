@@ -1,3 +1,5 @@
+@import "parts";
+
 /* AWM AJAX Loading Spinner */
 
 // Variables
@@ -9,6 +11,7 @@ $spinner-duration: 1.4s;
 $bounce1-delay: -0.32s;
 $bounce2-delay: -0.16s;
 
+@include ewp-functional {
 .awm-ajax-spinner {
     margin: $spinner-margin-top auto 0;
     width: $spinner-width;
@@ -54,4 +57,5 @@ $bounce2-delay: -0.16s;
         -webkit-transform: scale(1.0);
         transform: scale(1.0);
     }
+}
 }

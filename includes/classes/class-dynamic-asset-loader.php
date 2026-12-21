@@ -52,7 +52,7 @@ class Dynamic_Asset_Loader
      * 
      * @var string
      */
-    private const VERSION = '1.0.9';
+    private const VERSION = '1.1.0';
 
     /**
      * Get singleton instance
@@ -93,11 +93,17 @@ class Dynamic_Asset_Loader
         }
 
         add_action('init', array($this, 'register_scripts'), 5);
+        add_action('init', array($this, 'localize_early'), 11);
         add_action('wp_enqueue_scripts', array($this, 'enqueue_loader'), 999);
         add_action('wp_head', array($this, 'add_resource_hints'), 1);
         add_action('wp_head', array($this, 'add_preload_links'), 2);
         add_action('wp_head', array($this, 'add_critical_css'), 3);
         add_action('admin_enqueue_scripts', array($this, 'enqueue_loader'), 1);
+        // Server-side (`load` => 'enqueue') assets: head styles/scripts at the usual enqueue priority, `head` => false ones in the footer.
+        add_action('wp_enqueue_scripts', array($this, 'enqueue_server_assets'), 10);
+        add_action('admin_enqueue_scripts', array($this, 'enqueue_server_assets'), 10);
+        add_action('wp_footer', array($this, 'enqueue_footer_assets'), 1);
+        add_action('admin_footer', array($this, 'enqueue_footer_assets'), 1);
     }
 
 
@@ -127,23 +133,179 @@ class Dynamic_Asset_Loader
         }
 
         foreach ($assets as $asset) {
-            if ($asset['type'] === 'script') {
-                wp_register_script(
-                    $asset['handle'],
-                    $asset['src'],
-                    $asset['dependencies'],
-                    $asset['version'],
-                    $asset['in_footer']
-                );
-            } elseif ($asset['type'] === 'style') {
-                wp_register_style(
-                    $asset['handle'],
-                    $asset['src'],
-                    $asset['dependencies'],
-                    $asset['version'],
-                    $asset['media']
-                );
+            $this->register_asset($asset);
+        }
+    }
+
+    /**
+     * Attach the data of `localize_early` assets to their registered handle, so an add-on that enqueues
+     * the handle itself (Filox with awm-global-script) still gets the object (`awmGlobals`).
+     *
+     * @since 1.20.0
+     *
+     * @return void
+     */
+    public function localize_early()
+    {
+        foreach ($this->get_registered_assets() as $asset) {
+            if ($asset['type'] !== 'script' || empty($asset['localize_early']) || empty($asset['localize_callback'])) {
+                continue;
             }
+            $localize = call_user_func($asset['localize_callback']);
+            if (is_array($localize) && isset($localize['objectName'], $localize['data'])) {
+                wp_localize_script($asset['handle'], $localize['objectName'], $localize['data']);
+            }
+        }
+    }
+
+    /**
+     * Register one asset with WordPress under its handle.
+     *
+     * WordPress core handles (`core` => true) are never re-registered, and an `alias` handle is registered
+     * without a source so it only pulls in its dependencies.
+     *
+     * @since 1.20.0
+     *
+     * @param array $asset Sanitized asset.
+     * @return void
+     */
+    private function register_asset($asset)
+    {
+        if (!empty($asset['core']) || wp_script_is($asset['handle'], 'registered') && $asset['type'] === 'script' || wp_style_is($asset['handle'], 'registered') && $asset['type'] === 'style') {
+            return;
+        }
+        $src = !empty($asset['alias']) ? false : $asset['src'];
+        if ($asset['type'] === 'script') {
+            wp_register_script($asset['handle'], $src, $asset['dependencies'], $asset['version'], self::script_args($asset));
+            return;
+        }
+        wp_register_style($asset['handle'], $src, $asset['dependencies'], $asset['version'], $asset['media']);
+    }
+
+    /**
+     * Script registration arguments: WordPress 6.3+ takes `strategy` and `in_footer` in an array.
+     *
+     * @since 1.20.0
+     *
+     * @param array $asset Sanitized script asset.
+     * @return bool|array `in_footer` bool, or the 6.3+ args array when a strategy is set.
+     */
+    public static function script_args($asset)
+    {
+        $in_footer = !empty($asset['in_footer']);
+        if (empty($asset['strategy']) || version_compare(get_bloginfo('version'), '6.3', '<')) {
+            return $in_footer;
+        }
+        return array('strategy' => $asset['strategy'], 'in_footer' => $in_footer);
+    }
+
+    /**
+     * Enqueue the server-side assets (`load` => 'enqueue') that match this request, in the document head
+     * (styles; scripts with `in_footer` false) or footer queue as WordPress prints them.
+     *
+     * Hooked to `wp_enqueue_scripts` and `admin_enqueue_scripts` (which passes the hook suffix).
+     *
+     * @since 1.20.0
+     *
+     * @param string $hook_suffix Admin page hook suffix (empty on the front end).
+     * @return void
+     */
+    public function enqueue_server_assets($hook_suffix = '')
+    {
+        $this->enqueue_matching($hook_suffix, true);
+    }
+
+    /**
+     * Enqueue the server-side assets flagged `head` => false, from the footer hooks.
+     *
+     * @since 1.20.0
+     *
+     * @return void
+     */
+    public function enqueue_footer_assets()
+    {
+        $this->enqueue_matching('', false);
+    }
+
+    /**
+     * Enqueue the matching server-side assets of one stage.
+     *
+     * @param string $hook_suffix Admin page hook suffix.
+     * @param bool   $head        True for assets with `head` (default), false for `head` => false ones.
+     * @return void
+     */
+    private function enqueue_matching($hook_suffix, $head)
+    {
+        $context = is_admin() ? 'admin' : 'frontend';
+        $screen = $context === 'admin' ? $this->current_screen_candidates($hook_suffix) : array();
+        foreach ($this->get_registered_assets() as $asset) {
+            if (($asset['load'] ?? 'dynamic') !== 'enqueue' || $asset['head'] !== $head) {
+                continue;
+            }
+            if (!self::asset_applies($asset, $context, $screen)) {
+                continue;
+            }
+            $this->enqueue_asset($asset);
+        }
+    }
+
+    /**
+     * Whether a server-side asset applies to a request: context, admin screen and `condition` callback.
+     *
+     * @since 1.20.0
+     *
+     * @param array  $asset   Sanitized asset.
+     * @param string $context 'admin' or 'frontend'.
+     * @param array  $screen  Candidates for the admin screen (id, base, hook suffix).
+     * @return bool
+     */
+    public static function asset_applies($asset, $context, $screen = array())
+    {
+        if ($asset['context'] !== 'both' && $asset['context'] !== $context) {
+            return false;
+        }
+        if ($context === 'admin' && !Asset_Screen_Matcher::matches($asset['screens'] ?? array(), $screen)) {
+            return false;
+        }
+        return empty($asset['condition']) || (bool) call_user_func($asset['condition']);
+    }
+
+    /**
+     * The identifiers the current admin screen answers to: screen id, base and the hook suffix.
+     *
+     * @param string $hook_suffix Admin page hook suffix.
+     * @return array
+     */
+    private function current_screen_candidates($hook_suffix)
+    {
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        $candidates = array((string) $hook_suffix);
+        if ($screen) {
+            $candidates[] = (string) $screen->id;
+            $candidates[] = (string) $screen->base;
+        }
+        return array_values(array_filter(array_unique($candidates)));
+    }
+
+    /**
+     * Enqueue one asset (and run its `localize_callback`).
+     *
+     * @param array $asset Sanitized asset.
+     * @return void
+     */
+    private function enqueue_asset($asset)
+    {
+        if ($asset['type'] === 'style') {
+            wp_enqueue_style($asset['handle']);
+            return;
+        }
+        wp_enqueue_script($asset['handle']);
+        if (empty($asset['localize_callback']) || !empty($asset['localize_early'])) {
+            return;
+        }
+        $localize = call_user_func($asset['localize_callback']);
+        if (is_array($localize) && isset($localize['objectName'], $localize['data'])) {
+            wp_localize_script($asset['handle'], $localize['objectName'], $localize['data']);
         }
     }
 
@@ -264,6 +426,18 @@ class Dynamic_Asset_Loader
          * - minify_critical (bool, optional): Minify critical CSS (styles only, default: true)
          * - inline_css (string, optional): Inline CSS to inject dynamically (styles only)
          * - resource_hints (array, optional): Array of resource hints (preconnect, dns-prefetch)
+         * - load (string, optional): 'dynamic' (default, injected client-side when `selector` matches), 'enqueue'
+         *   (enqueued server-side by the loader on matching requests; `selector` not needed) or 'register'
+         *   (only registered, so others can enqueue or depend on the handle)
+         * - screens (array, optional): admin only. Screen ids, bases or hook suffixes the asset loads on; `*` wildcards
+         *   (`*_page_*`) allowed; empty = every admin screen
+         * - head (bool, optional): server-side assets. True (default) enqueues in the head (styles at first paint,
+         *   scripts with in_footer false); false enqueues from the footer hooks
+         * - strategy (string, optional): scripts, WordPress 6.3+ loading strategy 'defer' or 'async'
+         * - core (bool, optional): a WordPress core handle (e.g. jquery-ui-datepicker); only enqueued, never registered, no `src`
+         * - alias (bool, optional): register the handle without a source, so it only pulls in its dependencies
+         * - condition (callable, optional): server-side check run at enqueue time; falsy skips the asset
+         * - localize_callback (callable, optional): scripts, returns array('objectName' => string, 'data' => mixed) at enqueue time
          */
         $assets = apply_filters('ewp_register_dynamic_assets', array());
 
@@ -308,7 +482,14 @@ class Dynamic_Asset_Loader
             return false;
         }
 
-        $required_keys = array('handle', 'selector', 'type', 'src');
+        // Server-side (enqueue/register) assets need no DOM selector, core/alias handles need no source.
+        $required_keys = array('handle', 'type');
+        if (($asset['load'] ?? 'dynamic') === 'dynamic') {
+            $required_keys[] = 'selector';
+        }
+        if (empty($asset['core']) && empty($asset['alias'])) {
+            $required_keys[] = 'src';
+        }
 
         foreach ($required_keys as $key) {
             if (!isset($asset[$key]) || empty($asset[$key])) {
@@ -332,7 +513,7 @@ class Dynamic_Asset_Loader
     private function sanitize_asset($asset)
     {
         // Handle selector - can be string or array of strings
-        $selector = $asset['selector'];
+        $selector = $asset['selector'] ?? '';
         if (is_array($selector)) {
             $selector = array_map('sanitize_text_field', $selector);
         } else {
@@ -343,7 +524,7 @@ class Dynamic_Asset_Loader
             'handle' => sanitize_key($asset['handle']),
             'selector' => $selector,
             'type' => sanitize_key($asset['type']),
-            'src' => esc_url($asset['src']),
+            'src' => isset($asset['src']) ? esc_url($asset['src']) : '',
             'version' => isset($asset['version']) ? sanitize_text_field($asset['version']) : self::VERSION,
             'context' => isset($asset['context']) ? sanitize_key($asset['context']) : 'both',
         );
@@ -351,6 +532,8 @@ class Dynamic_Asset_Loader
         if (!in_array($sanitized['context'], array('frontend', 'admin', 'both'), true)) {
             $sanitized['context'] = 'both';
         }
+
+        $sanitized = array_merge($sanitized, $this->sanitize_server_keys($asset));
 
         if ($asset['type'] === 'script') {
             $sanitized['dependencies'] = isset($asset['dependencies']) && is_array($asset['dependencies'])
@@ -361,6 +544,7 @@ class Dynamic_Asset_Loader
             $sanitized['module'] = isset($asset['module']) ? (bool) $asset['module'] : false;
             $sanitized['async'] = isset($asset['async']) ? (bool) $asset['async'] : false;
             $sanitized['defer'] = isset($asset['defer']) ? (bool) $asset['defer'] : false;
+            $sanitized['strategy'] = isset($asset['strategy']) && in_array($asset['strategy'], array('defer', 'async'), true) ? $asset['strategy'] : '';
 
             if (isset($asset['localize']) && is_array($asset['localize'])) {
                 $sanitized['localize'] = $this->sanitize_localize_data($asset['localize']);
@@ -415,6 +599,30 @@ class Dynamic_Asset_Loader
         }
 
         return $sanitized;
+    }
+
+    /**
+     * Sanitize the keys of server-side assets: `load`, `screens`, `head`, `core`, `alias`, `condition`, `localize_callback`.
+     *
+     * @since 1.20.0
+     *
+     * @param array $asset Raw asset configuration.
+     * @return array Sanitized keys.
+     */
+    private function sanitize_server_keys($asset)
+    {
+        $load = isset($asset['load']) ? sanitize_key($asset['load']) : 'dynamic';
+        return array(
+            'load' => in_array($load, array('dynamic', 'enqueue', 'register'), true) ? $load : 'dynamic',
+            'screens' => isset($asset['screens']) ? array_values(array_filter(array_map('sanitize_text_field', (array) $asset['screens']))) : array(),
+            'head' => isset($asset['head']) ? (bool) $asset['head'] : true,
+            'core' => !empty($asset['core']),
+            'alias' => !empty($asset['alias']),
+            // A condition that cannot be called (its class is not loaded) disables the asset instead of loading it everywhere.
+            'condition' => !isset($asset['condition']) ? null : (is_callable($asset['condition']) ? $asset['condition'] : '__return_false'),
+            'localize_early' => !empty($asset['localize_early']),
+            'localize_callback' => isset($asset['localize_callback']) && is_callable($asset['localize_callback']) ? $asset['localize_callback'] : null,
+        );
     }
 
     /**
@@ -819,10 +1027,13 @@ class Dynamic_Asset_Loader
      */
     private function get_client_assets($assets)
     {
+        $dynamic = array_filter($assets, function ($asset) {
+            return ($asset['load'] ?? 'dynamic') === 'dynamic';
+        });
         return array_map(function ($asset) {
-            unset($asset['critical_path']);
+            unset($asset['critical_path'], $asset['condition'], $asset['localize_callback'], $asset['localize_early']);
             return $asset;
-        }, array_values($assets));
+        }, array_values($dynamic));
     }
 
     /**

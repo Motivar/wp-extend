@@ -1,4 +1,5 @@
 @import "wp-tokens";
+@import "parts";
 
 // Tab bar look: text tabs on the page background, 1px line under the row, 2px underline on the active tab.
 $tab-line: #c3c4c7;
@@ -12,102 +13,120 @@ $tab-padding-y: 12px;
 /* awm_tab: the tab bar of the field and of the tabbed edit layout (modern look, docs/tabbed-layout.md).
    Underlined active tab, no boxed nav-tabs. The `awm-tab-wrapper` / `awm_tablinks` / `awm_tabcontent` classes stay for external scripts. */
 .awm-tab-wrapper {
-  box-sizing: border-box;
-  width: 100%;
-  position: relative;
-
-  *,
-  *::before,
-  *::after {
+  @include ewp-look {
     box-sizing: border-box;
-  }
-
-  .awm-tab-wrapper-title {
-    font-weight: 600;
-    color: $gray-900;
-    margin-bottom: $grid-unit-10;
-  }
-
-  .awm-tab {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $tab-gap;
     width: 100%;
-    border-bottom: 1px solid $tab-line;
-    background: transparent;
-    overflow-x: auto;
+    position: relative;
   }
 
-  .awm_tablinks {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    margin: 0 0 -1px;
-    padding: $tab-padding-y $tab-padding-x;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    color: $tab-text;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.4;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
+  @include ewp-look {
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+  }
 
-    &:hover {
+  @include ewp-look {
+    .awm-tab-wrapper-title {
+      font-weight: 600;
+      color: $gray-900;
+      margin-bottom: $grid-unit-10;
+    }
+
+    .awm-tab {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $tab-gap;
+      width: 100%;
+      border-bottom: 1px solid $tab-line;
       background: transparent;
-      color: $tab-text-hover;
+      overflow-x: auto;
     }
 
-    &:focus-visible {
-      outline: $focus-width solid $tab-active;
-      outline-offset: -$focus-width;
-    }
+    .awm_tablinks {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin: 0 0 -1px;
+      padding: $tab-padding-y $tab-padding-x;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      color: $tab-text;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
 
-    &.active {
-      color: $tab-active;
-      border-bottom-color: $tab-active;
+      &:hover {
+        background: transparent;
+        color: $tab-text-hover;
+      }
+
+      &:focus-visible {
+        outline: $focus-width solid $tab-active;
+        outline-offset: -$focus-width;
+      }
+
+      &.active {
+        color: $tab-active;
+        border-bottom-color: $tab-active;
+      }
     }
   }
 
   .awm_tabcontent {
-    width: 100%;
-    padding: $grid-unit-20 0;
-    background: transparent;
+    @include ewp-look {
+      width: 100%;
+      padding: $grid-unit-20 0;
+      background: transparent;
+    }
 
     // Open panels are never hidden by CSS (old copies of the stylesheet may still say
     // `.awm_tabcontent{display:none}`; the template/JS set an inline display too).
-    &:not([hidden]) {
-      display: block;
-    }
+    @include ewp-functional {
+      &:not([hidden]) {
+        display: block;
+      }
 
-    &[hidden] {
-      display: none;
+      &[hidden] {
+        display: none;
+      }
     }
   }
 
-  .tab-explanation {
-    margin-bottom: $grid-unit-15;
-    color: $text-secondary;
+  @include ewp-look {
+    .tab-explanation {
+      margin-bottom: $grid-unit-15;
+      color: $text-secondary;
+    }
   }
 }
 
 .awm-meta-field {
   &[data-type="awm_tab"] {
-    width: 100%;
+    @include ewp-look {
+      width: 100%;
+    }
 
-    >label {
-      display: none;
+    @include ewp-functional {
+      >label {
+        display: none;
+      }
     }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .awm-tab-wrapper .awm_tablinks {
-    transition: none;
+@include ewp-look {
+  @media (prefers-reduced-motion: reduce) {
+    .awm-tab-wrapper .awm_tablinks {
+      transition: none;
+    }
   }
 }

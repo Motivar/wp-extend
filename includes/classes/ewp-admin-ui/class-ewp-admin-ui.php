@@ -46,19 +46,8 @@ class EWP_Admin_UI
   public function __construct()
   {
     add_filter('admin_body_class', [$this, 'body_class']);
-    // Registered early on every admin screen, so a plugin can list it as a
-    // dependency of its own stylesheet from any priority.
-    add_action('admin_enqueue_scripts', [$this, 'register'], 1);
-    // After awm-admin-style (priority 10), so equal selectors resolve here.
-    add_action('admin_enqueue_scripts', [$this, 'enqueue'], 20);
-  }
-
-  /**
-   * Register the stylesheet (handle `ewp-admin-ui`).
-   */
-  public function register()
-  {
-    wp_register_style(self::HANDLE, EWP_PLUGIN_URL . 'assets/css/admin/ewp-admin-ui.min.css', array('awm-admin-style'), AWM_ASSET_VERSION);
+    // The stylesheet (handle `ewp-admin-ui`, after its dependency awm-admin-style) is declared to the
+    // Dynamic Asset Loader by EWP\Assets\Core_Assets and enqueued when should_load() is true.
   }
 
   /**
@@ -188,14 +177,13 @@ class EWP_Admin_UI
   }
 
   /**
-   * Load the stylesheet on enabled screens.
+   * Whether the stylesheet loads on the current screen (the asset's `condition`).
+   *
+   * @return bool
    */
-  public function enqueue()
+  public static function should_load()
   {
-    if (!self::is_enabled() && !self::is_fields_enabled()) {
-      return;
-    }
-    wp_enqueue_style(self::HANDLE);
+    return self::is_enabled() || self::is_fields_enabled();
   }
 }
 
