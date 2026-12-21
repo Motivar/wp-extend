@@ -35,6 +35,7 @@ class Test_Admin_Scope extends WP_UnitTestCase
     {
         set_current_screen('edit-post');
         $this->assertStringContainsString('ewp-admin', apply_filters('admin_body_class', ''));
+        unset($GLOBALS['hook_suffix']);
         set_current_screen('dashboard');
         $this->assertStringNotContainsString('ewp-admin', apply_filters('admin_body_class', ''), 'the dashboard loads no EWP admin asset');
     }
