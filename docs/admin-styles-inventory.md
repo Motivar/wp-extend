@@ -10,7 +10,7 @@ Dynamic Asset Loader ([dynamic-asset-loader.md](dynamic-asset-loader.md)); the p
 
 Where: **A** admin, **F** front end, **A+F** both. "Screens" = the `screens` key (admin screen id / base / hook
 suffix). Default screens (`Core_Assets::admin_screens()`, filter `ewp_admin_asset_screens`): `post`, `edit`, `term`,
-`edit-tags`, `profile`, `user-edit`, `user-new`, `users`, `upload`, `nav-menus`, `widgets`, `site-editor`,
+`edit-tags`, `upload`, `profile`, `user-edit`, `user` (user-new.php), `users` (+ the `-network` variants of the four user screens), `nav-menus`, `widgets`, `site-editor`,
 `*_page_*` (every top-level / sub-menu / options / tools page, i.e. all Extend WP and add-on pages).
 
 ### Server-side (`load` => `enqueue` / `register`), declared in `Core_Assets`

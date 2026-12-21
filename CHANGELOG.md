@@ -25,6 +25,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **New hooks/routes/settings**: filter `ewp_frontend_styles( bool $load, string $handle )`; setting `frontend_styles`.
   - **Backwards compatibility**: default (load) serves the same file as before.
 
+### Fixed
+
+- **EWP fields unstyled on `user-new.php` (1.20.0 regression)**
+  - **Prompt**: the Filox visual check found no EWP assets on wp-admin/user-new.php; audit the default screen list against real WordPress screen ids.
+  - **Summary**: WordPress's screen id for user-new.php is `user`, not `user-new`. `Core_Assets::admin_screens()` now lists the real ids: bases `post` (incl. attachment edit), `edit`, `term`, `edit-tags`, `upload`; `profile`, `user-edit`, `user`, `users` and their network variants (`profile-network`, `user-edit-network`, `user-network`, `users-network`); `nav-menus`, `widgets`, `site-editor`, `*_page_*`. Comment edit and the Customizer are not listed: Extend WP renders no fields there (the Customizer enqueues through `customize_controls_*`, not `admin_enqueue_scripts`).
+  - **Affected Files**: `includes/classes/ewp-assets/class-core-assets.php`, `tests/test-admin-asset-screens-test.php`, `docs/admin-styles-inventory.md`.
+  - **Backwards compatibility**: only widens the list.
+
 ### Changed
 
 - **Ajax helper rewritten on `fetch()` and audited**

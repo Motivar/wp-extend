@@ -41,9 +41,13 @@ class Core_Assets
      */
     public static function admin_screens()
     {
+        // Screen bases first (post.php incl. attachments, edit.php, term.php, edit-tags.php, upload.php), then the
+        // user screens by their real ids: user-new.php is `user` (not `user-new`), and the network admin adds a
+        // `-network` suffix to profile, user-edit, user (new user) and users. `*_page_*` covers every menu page.
         $screens = array(
-            'post', 'edit', 'term', 'edit-tags', 'profile', 'user-edit', 'user-new', 'users', 'upload',
-            'nav-menus', 'widgets', 'site-editor', '*_page_*',
+            'post', 'edit', 'term', 'edit-tags', 'upload',
+            'profile', 'profile-network', 'user-edit', 'user-edit-network', 'user', 'user-network', 'user-new.php',
+            'users', 'users-network', 'nav-menus', 'widgets', 'site-editor', '*_page_*',
         );
 
         /**
