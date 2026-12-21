@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.19.6] - 2026-12-21
+
+### Added
+
+- **Full translations: el, fr_FR, it_IT, de_DE, nl_NL**
+  - **Prompt**: Extend WP must be fully translated in Greek, French, Italian, German and Dutch so plugins built on it (Filox) do not duplicate generic UI strings.
+  - **Summary**: regenerated `languages/extend-wp.pot` (1056 messages, PHP + JS, text domain `extend-wp`); Greek went from 36 translated / 194 fuzzy / 826 untranslated to 1056/0/0 (obsolete entries dropped); new `fr_FR`, `it_IT`, `de_DE`, `nl_NL` catalogues, all 1056/0/0, formal address, correct Plural-Forms. Built `.mo`, `.l10n.php` and JS `.json` (DataViews list). `docs/translations-review.md` holds the before/after counts, source typos and the ambiguous-string table.
+  - **Affected Files**: `languages/*`, `docs/translations-review.md`, version files (`extend-wp.php`, `readme.txt`, `package.json`, `package-lock.json`, `build/version.php`).
+  - **New hooks/routes/settings**: none.
+  - **Backwards compatibility**: English msgids unchanged. The DataViews JS translation JSON is generated but not yet printed by WordPress because the module is injected by the Dynamic Asset Loader (follow-up).
+
 ## [1.19.5] - 2026-12-21
 
 ### Fixed
