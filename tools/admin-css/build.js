@@ -1,9 +1,8 @@
 /**
  * Builds the admin CSS bundles into build/css/ (one file per asset handle, same names as before).
  *
- * - Legacy stylesheets (SCSS / CSS sources) are compiled, scoped under `.ewp-admin` by scope-selectors.js
- *   (specificity unchanged) and minified.
- * - The Tailwind bundle (tokens + `ewp-ui-*` components + `ewp-` utilities) goes through Tailwind 3.4.
+ * - Legacy stylesheets (SCSS / CSS sources) are compiled, minified. They stay unscoped (they always worked that way).
+ * - Only the Tailwind bundle (tokens + `ewp-ui-*` components + `ewp-` utilities) goes through Tailwind 3.4.
  * Fails when an output is empty (the build guard).
  *
  * @package ExtendWP
@@ -50,10 +49,10 @@ function minify() {
  * @param {string} name Output name.
  * @param {string} source Source path.
  * @param {boolean} compress Minify the output.
- * @return {Promise<string>} Scoped CSS.
+ * @return {Promise<string>} CSS (unscoped, exactly the rules of the source).
  */
 async function buildLegacy(name, source, compress = true) {
-  const plugins = [scopeSelectors()].concat(compress ? minify() : []);
+  const plugins = compress ? minify() : [];
   const result = await postcss(plugins).process(readCss(source), { from: undefined });
   return result.css;
 }

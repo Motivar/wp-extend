@@ -65,6 +65,17 @@ class Core_Assets
     }
 
     /**
+     * Whether any of the given screen identifiers is one of the admin asset screens.
+     *
+     * @param string[] $candidates Screen id, base and/or hook suffix.
+     * @return bool
+     */
+    public static function screens_match($candidates)
+    {
+        return \EWP\DynamicAssets\Asset_Screen_Matcher::matches(self::admin_screens(), array_values($candidates));
+    }
+
+    /**
      * The asset declarations.
      *
      * @param array $assets Assets registered so far.
