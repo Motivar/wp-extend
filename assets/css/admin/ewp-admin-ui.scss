@@ -418,14 +418,14 @@ body.ewp-admin-ui .awm-tab-wrapper {
     // awm-admin-style makes the bar a full-width table with !important.
     display: flex !important;
     width: auto !important;
-    // One row at every width: the tabs share it when they fit and it scrolls
-    // sideways when they do not.
+    // One row at every width: it scrolls sideways when the tabs do not fit.
     flex-wrap: nowrap;
-    gap: 4px;
+    gap: 8px;
     margin: 20px 24px 0;
-    padding: 5px;
-    background: var(--ewp-ui-track);
-    border-radius: 14px;
+    padding: 0;
+    background: transparent;
+    border-bottom: 1px solid #c3c4c7;
+    border-radius: 0;
     overflow-x: auto;
     scrollbar-width: none;
 
@@ -435,31 +435,43 @@ body.ewp-admin-ui .awm-tab-wrapper {
   }
 
   .awm_tablinks {
-    flex: 1 1 0;
-    min-width: max-content;
+    flex: 0 0 auto;
     float: none;
     display: block;
-    padding: 12px 18px;
-    border-radius: 10px;
+    margin: 0 0 -1px;
+    padding: 12px 16px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     text-align: center;
-    font-size: 16px;
-    color: var(--ewp-ui-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #50575e;
     white-space: nowrap;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: color 0.15s ease, border-color 0.15s ease;
 
     &::before {
       display: none !important;
     }
 
     &:hover {
-      color: var(--ewp-ui-ink);
+      background: transparent;
+      color: #1d2327;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: -2px;
     }
 
     &.active {
-      background: var(--ewp-ui-surface);
-      color: var(--ewp-ui-accent);
-      font-weight: 600;
-      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+      background: transparent;
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+      box-shadow: none;
     }
   }
 
@@ -1076,12 +1088,6 @@ body.ewp-admin-ui-fields #poststuff .postbox .ewp-status-box {
     .awm-tab-wrapper {
       .awm-tab {
         margin: 14px 12px 0;
-      }
-
-      .awm_tablinks {
-        flex: 0 0 auto;
-        padding: 10px 14px;
-        font-size: 15px;
       }
 
       .awm_tabcontent {

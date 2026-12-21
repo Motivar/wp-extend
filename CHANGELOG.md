@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.19.4] - 2026-12-21
+
+### Changed
+
+- **Default AWM tab bar look: flat text tabs with an underline**
+  - **Prompt**: change only the visual style of the default AWM tabs to a row of plain text tabs on the admin grey, a 1px grey line under the row, and a blue 2px underline on the active tab; no settings or behaviour changes.
+  - **Summary**: `.awm-tab-wrapper .awm-tab` / `.awm_tablinks` restyled (14px / 600, `#50575e`, 12px 16px padding, 8px gap; hover `#1d2327`; active `#2563eb` with a 2px bottom border overlapping the `#c3c4c7` line via `margin-bottom: -1px`; visible focus ring). The options-page pill look (`body.ewp-admin-ui`) was replaced by the same style so options pages match. Markup, classes, IDs, data attributes and JS are untouched.
+  - **Affected Files**: `assets/css/global/sass/_tab.scss`, `assets/css/global/awm-global-style.min.css`, `assets/css/admin/ewp-admin-ui.scss`, `assets/css/admin/ewp-admin-ui.min.css`, version files.
+  - **New hooks/routes/settings**: none.
+  - **Backwards compatibility**: CSS only; the tabbed edit layout (`ewp-tabbed-layout`) keeps working and inherits the new bar.
+
 ## [1.19.3] - 2026-12-19
 
 ### Fixed

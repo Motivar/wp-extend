@@ -1,5 +1,14 @@
 @import "wp-tokens";
 
+// Tab bar look: text tabs on the page background, 1px line under the row, 2px underline on the active tab.
+$tab-line: #c3c4c7;
+$tab-text: #50575e;
+$tab-text-hover: #1d2327;
+$tab-active: #2563eb;
+$tab-gap: 8px;
+$tab-padding-x: 16px;
+$tab-padding-y: 12px;
+
 /* awm_tab: the tab bar of the field and of the tabbed edit layout (modern look, docs/tabbed-layout.md).
    Underlined active tab, no boxed nav-tabs. The `awm-tab-wrapper` / `awm_tablinks` / `awm_tabcontent` classes stay for external scripts. */
 .awm-tab-wrapper {
@@ -22,9 +31,9 @@
   .awm-tab {
     display: flex;
     flex-wrap: wrap;
-    gap: $grid-unit-05;
+    gap: $tab-gap;
     width: 100%;
-    border-bottom: 1px solid $gray-200;
+    border-bottom: 1px solid $tab-line;
     background: transparent;
     overflow-x: auto;
   }
@@ -33,46 +42,35 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    height: $grid-unit-60;
-    margin: 0;
-    padding: 0 $grid-unit-20;
+    margin: 0 0 -1px;
+    padding: $tab-padding-y $tab-padding-x;
     border: 0;
+    border-bottom: 2px solid transparent;
     border-radius: 0;
     background: transparent;
-    color: $text-secondary;
-    font: inherit;
-    font-weight: 500;
+    box-shadow: none;
+    color: $tab-text;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
     white-space: nowrap;
     cursor: pointer;
-    transition: color 0.15s ease;
-
-    &::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 2px;
-      background: transparent;
-      transition: background-color 0.15s ease;
-    }
+    transition: color 0.15s ease, border-color 0.15s ease;
 
     &:hover {
-      color: $theme;
+      background: transparent;
+      color: $tab-text-hover;
     }
 
     &:focus-visible {
-      outline: $focus-width solid $theme;
+      outline: $focus-width solid $tab-active;
       outline-offset: -$focus-width;
     }
 
     &.active {
-      color: $gray-900;
-      font-weight: 600;
-
-      &::after {
-        background: $theme;
-      }
+      color: $tab-active;
+      border-bottom-color: $tab-active;
     }
   }
 
@@ -109,8 +107,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .awm-tab-wrapper .awm_tablinks,
-  .awm-tab-wrapper .awm_tablinks::after {
+  .awm-tab-wrapper .awm_tablinks {
     transition: none;
   }
 }
