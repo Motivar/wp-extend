@@ -1,0 +1,4736 @@
+# Copyright (C) 2026 Giannopoulos Nikolaos
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Extend WP 1.20.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/t-20261221133052-8180d7\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-21T13:36:52+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: extend-wp\n"
+
+#. Plugin Name of the plugin
+#: extend-wp.php
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:239
+#: includes/classes/ewp-logger/class-ewp-logger.php:612
+msgid "Extend WP"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: extend-wp.php
+msgid "https://motivar.io"
+msgstr ""
+
+#. Description of the plugin
+#: extend-wp.php
+msgid "extend WP in various ways with simple UI"
+msgstr ""
+
+#. Author of the plugin
+#: extend-wp.php
+msgid "Giannopoulos Nikolaos"
+msgstr ""
+
+#: examples/dynamic-asset-loader-example.php:76
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:365
+#: includes/classes/ewp-search-filter/class-wp-search.php:323
+msgid "Loading..."
+msgstr ""
+
+#: examples/dynamic-asset-loader-example.php:77
+msgid "Form submitted successfully"
+msgstr ""
+
+#: examples/dynamic-asset-loader-example.php:78
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:170
+#: includes/classes/ewp-search-filter/class-wp-search.php:325
+msgid "An error occurred"
+msgstr ""
+
+#: examples/field-examples.php:153
+#: includes/classes/awm-list-tables/class-list-table.php:224
+#: includes/functions/main.php:175
+msgid "All"
+msgstr ""
+
+#: examples/gallery-block-example.php:41
+msgid "Gallery Showcase"
+msgstr ""
+
+#: examples/gallery-block-example.php:42
+msgid "Display a gallery of images with customizable layout"
+msgstr ""
+
+#: examples/gallery-block-example.php:48
+msgid "Gallery Title"
+msgstr ""
+
+#: examples/gallery-block-example.php:51
+msgid "Enter a title for your gallery"
+msgstr ""
+
+#: examples/gallery-block-example.php:56
+msgid "Gallery Images"
+msgstr ""
+
+#: examples/gallery-block-example.php:58
+msgid "Select images for your gallery. You can choose multiple images and reorder them."
+msgstr ""
+
+#: examples/gallery-block-example.php:63
+msgid "Columns"
+msgstr ""
+
+#: examples/gallery-block-example.php:66
+msgid "Number of columns to display"
+msgstr ""
+
+#: examples/gallery-block-example.php:72
+msgid "Show Captions"
+msgstr ""
+
+#: examples/gallery-block-example.php:75
+msgid "Display image captions below each image"
+msgstr ""
+
+#: examples/gallery-block-example.php:100
+msgid "No images selected for gallery."
+msgstr ""
+
+#: includes/classes/awm-api/class-awm-api.php:314
+msgid "Modal template not found"
+msgstr ""
+
+#: includes/classes/awm-api/class-awm-api.php:412
+#: includes/classes/awm-api/class-awm-api.php:467
+msgid "Data saved successfully"
+msgstr ""
+
+#: includes/classes/awm-api/class-awm-api.php:442
+msgid "Failed to save data"
+msgstr ""
+
+#: includes/classes/awm-api/class-awm-api.php:493
+msgid "Sorry, you are not allowed to edit this field."
+msgstr ""
+
+#. translators: %s: meta key
+#: includes/classes/awm-api/class-awm-api.php:508
+#, php-format
+msgid "Field definition not found for meta_key: %s"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-content-setup.php:367
+#: includes/classes/awm-list-tables/class-content-list-ui.php:269
+#: includes/classes/ewp-content/class-content-service.php:520
+#: includes/classes/ewp-fields/ewp_field_functions.php:710
+#: includes/classes/ewp-fields/ewp_field_functions.php:744
+#: includes/classes/ewp-search-filter/class-wp-search.php:671
+#: templates/admin-view/edit-post.php:49
+msgid "Title"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-content-setup.php:374
+#: includes/classes/ewp-content/class-content-service.php:522
+msgid "Created"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-content-setup.php:522
+msgid "Public"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-content-setup.php:522
+msgid "Private"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:64
+msgid "Write one file per object, rename ewp_configuration.json and switch the layout? Importing environments must already run this plugin version."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:65
+msgid "Migrating..."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:66
+msgid "Migrated. Commit the ewp-config folder and the renamed legacy file."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:67
+msgid "The migration failed. Check the export path and content types."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:265
+msgid "General Settings"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:272
+msgid "Select user roles with access to the plugin"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:278
+msgid "Allow dashboard core widgets to non administrators"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:286
+msgid "Export EWP Content Configuration"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:287
+msgid "Export your content to files for backup or migration purposes: one file per object under <strong>ewp-config/</strong>, or a single <strong>ewp_configuration.json</strong>."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:291
+msgid "Auto export"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:294
+msgid "If enabled, the plugin will auto-export its content based on your configuration"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:299
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:220
+msgid "Content Types"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:306
+msgid "File layout"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:310
+msgid "One file per object (recommended, no merge conflicts)"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:311
+msgid "Single file (ewp_configuration.json)"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:314
+msgid "Importing sites read either layout automatically, once they run a plugin version that supports it."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:319
+msgid "Filepath save location"
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:324
+#, php-format
+msgid "Place just the folder path following this address <strong>%s</strong>. Filenames are auto-configured. Please also check that the path is writable by php!"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:341
+msgid "Import EWP Content Configuration"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:342
+msgid "Import EWP content from the <strong>ewp-config</strong> folder (one file per object) or the legacy <strong>ewp_configuration.json</strong>. The files should exist in the path you are going to provide."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:346
+msgid "Enable import"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:349
+msgid "If enabled, the plugin will sync its content based on your configuration."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:354
+msgid "Import method"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:358
+msgid "Auto"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:365
+msgid "Filepath load location"
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:370
+#, php-format
+msgid "Place just the folder path following this address <strong>%s</strong>. Filename is auto-configured."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:380
+msgid "Developer Settings"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:386
+msgid "Google Maps API key"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:390
+msgid "Front-end styles"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:393
+msgid "Load the Extend WP front-end styles (default)"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:394
+msgid "Do not load the look styles (keep only the functional rules)"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:396
+msgid "The functional rules (show/hide, tab panels, required asterisk, loading spinner) always load. A plugin can also decide with the ewp_frontend_styles filter."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:400
+msgid "Enable recenlty seen functionality for"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-defaults.php:402
+msgid "Enable recenlty seen functionality for the selected post types. You can access recently seen via php/js"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:32
+#: includes/classes/ewp-fields/class-field.php:96
+#: includes/classes/ewp-search-filter/class-wp-search.php:522
+#: includes/classes/ewp-wp-content/class-wp-content.php:122
+#: includes/classes/ewp-wp-content/class-wp-content.php:154
+msgid "Enabled"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:33
+#: includes/classes/ewp-fields/class-field.php:97
+#: includes/classes/ewp-search-filter/class-wp-search.php:523
+#: includes/classes/ewp-wp-content/class-wp-content.php:123
+#: includes/classes/ewp-wp-content/class-wp-content.php:155
+msgid "Disabled"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:36
+#: includes/classes/ewp-fields/ewp_field_functions.php:782
+#: includes/classes/ewp-fields/ewp_field_functions.php:785
+msgid "Content types"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:37
+msgid "Content type"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:80
+msgid "Content Type Configuration"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:95
+msgid "DB Table name"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:97
+msgid "DB Table name for the content type. Two tables will be created based on this name."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:103
+msgid "Version"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:105
+msgid "Version of the content type. Be careful because changes will affect db structure."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:112
+msgid "Singular"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:114
+msgid "Singular label for the content type"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:120
+msgid "Plural"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:122
+msgid "Plural label for the content type"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:128
+msgid "Parent"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:130
+msgid "Parent location of the content type. Leave empty for placing this in admin menu."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:134
+msgid "Statuses"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:135
+msgid "Statuses for the content type, seperated by comma. Leave empty for the defaults (public/private)"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:136
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:140
+#: includes/classes/awm-list-tables/class-content-list-ui.php:279
+#: includes/classes/awm-list-tables/class-list-form.php:619
+#: includes/classes/ewp-content/class-content-service.php:521
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:358
+msgid "Status"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/class-ui.php:142
+msgid "Status label"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/content-functions.php:549
+msgid "Missing fields "
+msgstr ""
+
+#: includes/classes/awm-content-db-api/custom-content/content-functions.php:554
+msgid "Not saved "
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:167
+#: includes/classes/ewp-options-portability/class-options-portability.php:866
+msgid "Importing..."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:168
+#: includes/classes/ewp-options-portability/class-options-portability.php:865
+msgid "Exporting..."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:169
+msgid "Operation completed successfully"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:171
+msgid "Copied"
+msgstr ""
+
+#. translators: %s: comma separated content type ids.
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:173
+#, php-format
+msgid "Skipped (no PHP export for these content types): %s"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:174
+msgid "Please upload a file."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:175
+msgid "Invalid file: expected a zip of a JSON export or a JSON file."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:195
+msgid "Import/Export"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:199
+msgid "Perform Action"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:209
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:355
+msgid "Action"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:212
+msgid "Export"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:213
+msgid "Import"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:214
+msgid "Export Options"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:215
+msgid "Import Options"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:227
+msgid "Export method"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:230
+msgid "JSON"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:231
+msgid "PHP"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:233
+msgid "JSON downloads a zip with one file per object (ewp-config/{type}/{hash}.json), the same files the auto export writes; unzip it into your repository or import it on another site. PHP is code that registers the exported field groups, post types and taxonomies; other content types are skipped."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:239
+msgid "Export preview"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:244
+msgid "Import File"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:249
+msgid "Upload the zip of a JSON export (one file per object) or a legacy single JSON file."
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:260
+msgid "Option Pages"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:267
+msgid "Options Import File"
+msgstr ""
+
+#: includes/classes/awm-content-db-api/import-export/class-import-export.php:272
+msgid "Upload a JSON file exported from EWP Options Portability"
+msgstr ""
+
+#. translators: %s: table name
+#: includes/classes/awm-db/class-db-creator.php:368
+#, php-format
+msgid "Invalid table or data for table: %s."
+msgstr ""
+
+#. translators: %1$s: table name, %2$s: database error
+#: includes/classes/awm-db/class-db-creator.php:480
+#, php-format
+msgid "Table \"%1$s\" not updated! The error is: <strong>%2$s</strong>."
+msgstr ""
+
+#. translators: %1$s: table name, %2$s: schema version
+#: includes/classes/awm-db/class-db-creator.php:491
+#, php-format
+msgid "Table \"%1$s\" just updated! Current version is %2$s."
+msgstr ""
+
+#. translators: %1$s: table name, %2$s: error message
+#: includes/classes/awm-db/class-db-creator.php:507
+#, php-format
+msgid "Error in table \"%1$s\": %2$s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/awm-list-tables/class-content-list-ui.php:654
+#: includes/classes/awm-list-tables/class-list-table.php:361
+#: includes/classes/class-extend-wp.php:403
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:677
+#: assets/js/modules/ewp-dataviews-list.js:250
+msgid "Edit"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-content-list-ui.php:657
+#: includes/classes/awm-list-tables/class-list-table.php:369
+#: assets/js/modules/ewp-dataviews-list.js:261
+msgid "Duplicate"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-content-list-ui.php:660
+#: includes/classes/awm-list-tables/class-list-form.php:552
+#: includes/classes/awm-list-tables/class-list-table.php:378
+#: includes/classes/awm-list-tables/class-list-table.php:458
+#: templates/admin-view/update-box.php:35
+#: assets/js/modules/ewp-dataviews-list.js:228
+#: assets/js/modules/ewp-dataviews-list.js:284
+msgid "Delete"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-form.php:127
+msgid "Content updated!"
+msgstr ""
+
+#. translators: %s: item / content type name
+#. translators: %s: singular item name, e.g. "Field group".
+#: includes/classes/awm-list-tables/class-list-form.php:194
+#: includes/classes/awm-list-tables/functions.php:118
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:430
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:431
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:675
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:676
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:679
+#: templates/admin-view/content-list.php:26
+#: templates/admin-view/edit-post.php:25
+#, php-format
+msgid "New %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/awm-list-tables/class-list-form.php:194
+msgid "New Item"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-form.php:316
+#: includes/classes/awm-list-tables/class-list-table.php:576
+msgid "Sorry, you are not allowed to change these items."
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-form.php:405
+msgid "Update actions"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-form.php:550
+#: templates/admin-view/edit-post.php:23
+msgid "See all"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-form.php:634
+msgid "Update"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-form.php:634
+#: includes/classes/class-extend-wp.php:398
+#: templates/admin-view/modal-field.php:94
+msgid "Save"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-form.php:652
+#: includes/classes/ewp-content/class-content-service.php:519
+msgid "ID"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-form.php:654
+msgid "Hash"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-table.php:120
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:309
+msgid "Filter"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/awm-list-tables/class-list-table.php:141
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:434
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:682
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-table.php:589
+msgid "Invalid delete request."
+msgstr ""
+
+#. translators: %d: number
+#: includes/classes/awm-list-tables/class-list-table.php:615
+#: includes/classes/awm-list-tables/functions.php:106
+#, php-format
+msgid "Items deleted: %d"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-table.php:617
+msgid "Failed to delete items."
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-table.php:620
+msgid "Invalid item IDs for deletion."
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-table.php:623
+msgid "No items selected for deletion."
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-table.php:630
+msgid "Invalid duplicate request."
+msgstr ""
+
+#. translators: %d: new item ID
+#: includes/classes/awm-list-tables/class-list-table.php:657
+#, php-format
+msgid "Item duplicated successfully. New ID: %d"
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-table.php:659
+msgid "Failed to duplicate item."
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-table.php:662
+msgid "Invalid item ID for duplication."
+msgstr ""
+
+#: includes/classes/awm-list-tables/class-list-table.php:665
+msgid "No item selected for duplication."
+msgstr ""
+
+#: includes/classes/class-extend-wp.php:355
+#: templates/admin-view/modal-field.php:159
+msgid "Close"
+msgstr ""
+
+#: includes/classes/class-extend-wp.php:356
+msgid "Today"
+msgstr ""
+
+#: includes/classes/class-extend-wp.php:359
+msgid "Next"
+msgstr ""
+
+#: includes/classes/class-extend-wp.php:360
+msgid "Previous"
+msgstr ""
+
+#: includes/classes/class-extend-wp.php:399
+#: templates/admin-view/modal-field.php:104
+#: assets/js/modules/ewp-dataviews-list.js:225
+msgid "Cancel"
+msgstr ""
+
+#: includes/classes/class-extend-wp.php:400
+#: templates/admin-view/tabbed-layout.php:26
+msgid "Saving…"
+msgstr ""
+
+#: includes/classes/class-extend-wp.php:401
+#: templates/admin-view/content-list.php:33
+msgid "Loading…"
+msgstr ""
+
+#: includes/classes/class-extend-wp.php:402
+msgid "Error saving data"
+msgstr ""
+
+#. translators: 1: ability name, 2: outcome.
+#: includes/classes/ewp-abilities/class-ewp-abilities-audit.php:76
+#, php-format
+msgid "Ability %1$s executed (%2$s)"
+msgstr ""
+
+#: includes/classes/ewp-abilities/class-ewp-abilities-audit.php:78
+msgid "failed"
+msgstr ""
+
+#: includes/classes/ewp-abilities/class-ewp-abilities-audit.php:78
+msgid "succeeded"
+msgstr ""
+
+#. translators: 1: required WordPress version, 2: running WordPress version.
+#: includes/classes/ewp-abilities/class-ewp-abilities.php:149
+#, php-format
+msgid "Extend WP abilities require WordPress %1$s or newer (this site runs %2$s)."
+msgstr ""
+
+#: includes/classes/ewp-abilities/class-ewp-abilities.php:159
+msgid "The WordPress Abilities API is not available on this site, so Extend WP abilities were not registered."
+msgstr ""
+
+#: includes/classes/ewp-abilities/class-ewp-abilities.php:275
+msgid "Ability write"
+msgstr ""
+
+#: includes/classes/ewp-abilities/class-ewp-abilities.php:276
+msgid "A write ability was executed through the WordPress Abilities API."
+msgstr ""
+
+#: includes/classes/ewp-assets/class-core-assets.php:231
+msgid "Select Value"
+msgstr ""
+
+#: includes/classes/ewp-assets/class-core-assets.php:232
+msgid "No results"
+msgstr ""
+
+#: includes/classes/ewp-assets/class-core-assets.php:233
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:105
+msgid "Search"
+msgstr ""
+
+#: includes/classes/ewp-assets/class-core-assets.php:255
+msgid "Are you sure you want to delete this item? This action cannot be undone."
+msgstr ""
+
+#: includes/classes/ewp-assets/class-core-assets.php:256
+msgid "Are you sure you want to delete the selected items? This action cannot be undone and will permanently remove all selected data."
+msgstr ""
+
+#: includes/classes/ewp-assets/class-core-assets.php:257
+msgid "Please select at least one item to delete."
+msgstr ""
+
+#: includes/classes/ewp-content/class-config-sync.php:239
+msgid "No path is configured."
+msgstr ""
+
+#: includes/classes/ewp-content/class-config-sync.php:242
+msgid "The path must not contain \"..\"."
+msgstr ""
+
+#: includes/classes/ewp-content/class-config-sync.php:361
+msgid "Export settings are incomplete or disabled."
+msgstr ""
+
+#. translators: %s: directory.
+#: includes/classes/ewp-content/class-config-sync.php:383
+#: includes/classes/ewp-content/class-config-sync.php:955
+#, php-format
+msgid "The path %s does not exist."
+msgstr ""
+
+#. translators: %s: directory.
+#: includes/classes/ewp-content/class-config-sync.php:387
+#, php-format
+msgid "The path %s is not writable."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/classes/ewp-content/class-config-sync.php:403
+#, php-format
+msgid "Configuration export failed: %s"
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/classes/ewp-content/class-config-sync.php:431
+#, php-format
+msgid "Failed to export content: %s"
+msgstr ""
+
+#: includes/classes/ewp-content/class-config-sync.php:436
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:309
+msgid "Failed to encode export data to JSON."
+msgstr ""
+
+#. translators: %s: directory.
+#: includes/classes/ewp-content/class-config-sync.php:482
+#: includes/classes/ewp-content/class-config-sync.php:511
+#, php-format
+msgid "Could not create %s."
+msgstr ""
+
+#: includes/classes/ewp-content/class-config-sync.php:579
+#: includes/classes/ewp-content/class-content-portability.php:146
+#: includes/classes/ewp-content/class-content-portability.php:170
+#: includes/classes/ewp-content/class-content-portability.php:236
+msgid "No data to export"
+msgstr ""
+
+#: includes/classes/ewp-content/class-config-sync.php:649
+msgid "Export settings are incomplete: set the content types and the path."
+msgstr ""
+
+#. translators: %s: content type id.
+#: includes/classes/ewp-content/class-config-sync.php:742
+#, php-format
+msgid "The content type %s cannot be used as a folder name."
+msgstr ""
+
+#. translators: %s: file path.
+#: includes/classes/ewp-content/class-config-sync.php:853
+#: includes/classes/ewp-content/class-config-sync.php:858
+#, php-format
+msgid "Failed to save exported content to %s."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/classes/ewp-content/class-config-sync.php:889
+#, php-format
+msgid "Import failed: %s. Please check your php error_logs."
+msgstr ""
+
+#: includes/classes/ewp-content/class-config-sync.php:899
+msgid "EWP Content has been successfully imported."
+msgstr ""
+
+#. translators: %s: file path.
+#: includes/classes/ewp-content/class-config-sync.php:961
+#, php-format
+msgid "The file %s does not exist."
+msgstr ""
+
+#: includes/classes/ewp-content/class-config-sync.php:964
+msgid "Both the per object configuration folder (ewp-config) and ewp_configuration.json exist. The folder is used; the single file is ignored and can be deleted."
+msgstr ""
+
+#: includes/classes/ewp-content/class-config-sync.php:1083
+msgid "The configuration folder contains no objects."
+msgstr ""
+
+#. translators: %s: file path.
+#: includes/classes/ewp-content/class-config-sync.php:1124
+#, php-format
+msgid "Invalid JSON in the configuration file %s."
+msgstr ""
+
+#. translators: %s: content type id.
+#: includes/classes/ewp-content/class-config-sync.php:1144
+#, php-format
+msgid "Failed to import content of type %s."
+msgstr ""
+
+#: includes/classes/ewp-content/class-config-sync.php:1257
+msgid "The export settings come from the ewp_auto_export_settings_filter filter; add 'layout' => 'per_object' there too."
+msgstr ""
+
+#. translators: %s: file path.
+#: includes/classes/ewp-content/class-config-sync.php:1282
+#, php-format
+msgid "Could not rename %s."
+msgstr ""
+
+#. translators: %s: file path.
+#. translators: %s: error message
+#. translators: %s: file path
+#: includes/classes/ewp-content/class-content-portability.php:211
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:304
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:324
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:345
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:315
+#, php-format
+msgid "Failed to write to %s."
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-portability.php:397
+msgid "No content provided"
+msgstr ""
+
+#. translators: 1: action (duplicate, set_status, delete, create, update), 2: content type id.
+#: includes/classes/ewp-content/class-content-service.php:162
+#, php-format
+msgid "The %2$s content type does not allow the generic \"%1$s\" action. Use the plugin that owns the type."
+msgstr ""
+
+#. translators: %s: comma separated list of reserved keys.
+#: includes/classes/ewp-content/class-content-service.php:295
+#, php-format
+msgid "These keys are reserved by the content table and cannot be used as meta: %s."
+msgstr ""
+
+#. translators: 1: comma separated unknown keys, 2: content type id.
+#: includes/classes/ewp-content/class-content-service.php:353
+#, php-format
+msgid "Unknown meta keys for %2$s: %1$s. Use the matching list or describe ability to see the valid keys."
+msgstr ""
+
+#. translators: %s: comma separated list of missing keys.
+#: includes/classes/ewp-content/class-content-service.php:393
+#, php-format
+msgid "These required fields are missing: %s."
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-service.php:523
+#: includes/classes/ewp-search-filter/class-wp-search.php:669
+msgid "Modified"
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-service.php:524
+msgid "Author"
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-service.php:619
+#: includes/classes/ewp-content/class-content-service.php:905
+msgid "At least one item id is required."
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-service.php:622
+msgid "A status is required."
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-service.php:651
+#: includes/classes/ewp-content/class-content-service.php:924
+msgid "None of the given ids exist."
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-service.php:672
+msgid "A positive item id is required."
+msgstr ""
+
+#. translators: 1: item id, 2: content type id.
+#: includes/classes/ewp-content/class-content-service.php:682
+#, php-format
+msgid "No %2$s item found with id %1$d."
+msgstr ""
+
+#. translators: 1: section key, 2: content type id.
+#: includes/classes/ewp-content/class-content-service.php:798
+#, php-format
+msgid "Unknown section \"%1$s\" for %2$s."
+msgstr ""
+
+#. translators: 1: comma separated unknown keys, 2: section key.
+#: includes/classes/ewp-content/class-content-service.php:807
+#, php-format
+msgid "These fields do not belong to the section \"%2$s\": %1$s."
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-service.php:842
+#: templates/admin-view/tabbed-layout.php:26
+msgid "Saved."
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-service.php:942
+msgid "The items could not be deleted."
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-service.php:978
+msgid "The item could not be duplicated."
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-service.php:1009
+msgid "The content type could not complete the action."
+msgstr ""
+
+#: includes/classes/ewp-content/class-content-service.php:1050
+msgid "The item could not be saved."
+msgstr ""
+
+#. translators: 1: given status, 2: comma separated allowed statuses.
+#: includes/classes/ewp-content/class-content-service.php:1083
+#, php-format
+msgid "Unknown status \"%1$s\". Allowed statuses: %2$s."
+msgstr ""
+
+#: includes/classes/ewp-field-engine/class-media-field-renderer.php:152
+#: includes/classes/ewp-gallery/class-ewp-gallery.php:363
+msgid "Select Image"
+msgstr ""
+
+#: includes/classes/ewp-field-engine/class-media-field-renderer.php:152
+msgid "Change Image"
+msgstr ""
+
+#: includes/classes/ewp-field-engine/class-media-field-renderer.php:154
+#: includes/classes/ewp-gallery/class-ewp-gallery.php:362
+msgid "Select Images"
+msgstr ""
+
+#: includes/classes/ewp-field-engine/class-media-field-renderer.php:154
+#: includes/classes/ewp-gallery/class-ewp-gallery.php:366
+msgid "Add Images"
+msgstr ""
+
+#: includes/classes/ewp-field-engine/data/class-field-preparer.php:127
+msgid "field"
+msgid_plural "fields"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/classes/ewp-field-engine/data/class-field-value-formatter.php:199
+msgid "Yes"
+msgstr ""
+
+#: includes/classes/ewp-field-engine/data/class-field-value-formatter.php:199
+msgid "No"
+msgstr ""
+
+#. translators: %d: ID
+#. translators: %d: item id.
+#: includes/classes/ewp-field-engine/data/class-object-search-query.php:119
+#: assets/js/modules/ewp-dataviews-list.js:176
+#, php-format,js-format
+msgid "#%d (no title)"
+msgstr ""
+
+#. translators: %d: ID
+#. translators: %d: object id
+#: includes/classes/ewp-field-engine/data/class-object-search-query.php:259
+#: includes/classes/ewp-field-engine/types/class-object-id-filter-field.php:153
+#, php-format
+msgid "#%d"
+msgstr ""
+
+#: includes/classes/ewp-field-engine/data/class-object-types.php:109
+msgid "Post Types"
+msgstr ""
+
+#: includes/classes/ewp-field-engine/data/class-object-types.php:114
+#: includes/classes/ewp-fields/ewp_field_functions.php:700
+#: includes/classes/ewp-fields/ewp_field_functions.php:878
+#: includes/classes/ewp-fields/ewp_field_functions.php:981
+#: includes/classes/ewp-wp-content/class-wp-content.php:158
+#: includes/classes/ewp-wp-content/ewp_wp_functions.php:84
+msgid "Taxonomies"
+msgstr ""
+
+#: includes/classes/ewp-field-engine/data/class-object-types.php:119
+#: includes/classes/ewp-logger/class-ewp-logger.php:951
+msgid "Custom Content"
+msgstr ""
+
+#: includes/classes/ewp-field-engine/types/class-checkbox-multiple-field.php:180
+#: includes/classes/ewp-search-filter/functions.php:66
+msgid "Select All"
+msgstr ""
+
+#: includes/classes/ewp-field-engine/types/class-checkbox-multiple-field.php:182
+msgid "Deselect All"
+msgstr ""
+
+#: includes/classes/ewp-field-engine/types/class-repeater-field.php:197
+msgid "Row"
+msgstr ""
+
+#: includes/classes/ewp-fields/class-field.php:100
+#: includes/classes/ewp-fields/ewp_field_functions.php:238
+#: includes/classes/ewp-search-filter/class-wp-search.php:862
+msgid "Fields"
+msgstr ""
+
+#: includes/classes/ewp-fields/class-field.php:101
+#: includes/classes/ewp-fields/ewp_field_functions.php:237
+#: includes/classes/ewp-search-filter/class-wp-search.php:861
+msgid "Field"
+msgstr ""
+
+#: includes/classes/ewp-fields/class-field.php:114
+msgid "Fields Configuration"
+msgstr ""
+
+#: includes/classes/ewp-fields/class-field.php:123
+msgid "Fields Position"
+msgstr ""
+
+#: includes/classes/ewp-fields/class-field.php:131
+msgid "Fields Usage"
+msgstr ""
+
+#: includes/classes/ewp-fields/class-field.php:140
+msgid "Developer notes"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:242
+#: includes/classes/ewp-search-filter/class-wp-search.php:807
+#: includes/classes/ewp-search-filter/functions.php:110
+msgid "Meta key"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:248
+msgid "Meta label"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:254
+msgid "Field type"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:261
+msgid "Field type configuration"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:268
+#: includes/classes/ewp-search-filter/class-wp-search.php:906
+msgid "Attributes"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:269
+#: includes/classes/ewp-search-filter/class-wp-search.php:907
+msgid "like min=0 / onchange=action etc"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:272
+#: includes/classes/ewp-fields/ewp_field_functions.php:404
+#: includes/classes/ewp-search-filter/class-wp-search.php:910
+msgid "Attribute"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:275
+#: includes/classes/ewp-fields/ewp_field_functions.php:407
+#: includes/classes/ewp-search-filter/class-wp-search.php:913
+msgid "Attribute label"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:280
+#: includes/classes/ewp-fields/ewp_field_functions.php:412
+#: includes/classes/ewp-search-filter/class-wp-search.php:918
+msgid "Attribute value"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:287
+msgid "Restrict visibility to roles"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:291
+msgid "If you select roles here, the field will not be visible to them"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:294
+msgid "Restrict editing to roles"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:298
+msgid "If you select roles here, the field will be not editable to them"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:302
+msgid "Class"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:305
+#: includes/classes/ewp-fields/ewp_field_functions.php:423
+msgid "Seperated with (,) comma"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:308
+msgid "Required"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:313
+#: includes/classes/ewp-wp-content/class-wp-content.php:378
+msgid "Show in admin list"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:318
+msgid "Auto translate"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:323
+#: includes/classes/ewp-search-filter/class-wp-search.php:788
+#: includes/classes/ewp-search-filter/functions.php:100
+msgid "Order"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:328
+#: includes/classes/ewp-search-filter/class-wp-search.php:925
+msgid "User message"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:331
+#: includes/classes/ewp-search-filter/class-wp-search.php:928
+msgid "Guidelines for the user"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:349
+msgid "Type of usage"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:353
+msgid "Simple inputs"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:355
+msgid "Repeater"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:358
+msgid "Section"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:361
+msgid "Modal"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:367
+msgid "Section Meta key"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:374
+msgid "Section Meta label"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:382
+msgid "Repeater Meta key"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:389
+msgid "Repeater item"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:395
+msgid "Repeater Meta label"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:402
+msgid "Repeater Attributes"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:420
+msgid "Repeater Class"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:427
+msgid "Repeater Order"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:433
+msgid "Modal Meta key"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:440
+msgid "Modal Button label"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:447
+msgid "Modal Title"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:453
+msgid "Modal Button Class"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:456
+msgid "e.g. button button-primary"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:460
+msgid "Input box explanation"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:476
+msgid "How to get variables"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:478
+msgid "Depending on your fields position choice, you can use the ordinary WordPress functions like get_post_meta, get_term_meta, get_user_meta, get_option with the <b>Meta Key</b> specified."
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:478
+msgid "If you want to get all the variables at once you can use the function <b>awm_get_library_values($awm_field_id,$case,$post_id)"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:482
+msgid "How to apply_filters in admin view"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:484
+msgid "You can use the filter 'awm_create_library_filter', with variables:$metas, $awm_field_id where:<br><strong>$metas</strong>=then array with the field structure<br><strong>$awm_field_id</strong> =the post id of this screen</div></div>"
+msgstr ""
+
+#. translators: %s: block name
+#: includes/classes/ewp-fields/ewp_field_functions.php:529
+#, php-format
+msgid "Ewp Dynamic block %s"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:638
+#: includes/classes/ewp-fields/ewp_field_functions.php:644
+msgid "Position"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:639
+msgid "Positions"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:652
+msgid "Position configuration"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:670
+#: includes/classes/ewp-logger/class-ewp-logger.php:947
+msgid "Post Type"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:673
+#: includes/classes/ewp-fields/ewp_field_functions.php:1018
+#: includes/classes/ewp-wp-content/class-wp-content.php:126
+#: includes/classes/ewp-wp-content/class-wp-content.php:353
+#: includes/classes/ewp-wp-content/ewp_wp_functions.php:80
+msgid "Post types"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:679
+#: includes/classes/ewp-fields/ewp_field_functions.php:791
+msgid "Context"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:683
+#: includes/classes/ewp-fields/ewp_field_functions.php:795
+msgid "Normal"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:684
+#: includes/classes/ewp-fields/ewp_field_functions.php:796
+msgid "Side"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:688
+#: includes/classes/ewp-fields/ewp_field_functions.php:750
+#: includes/classes/ewp-fields/ewp_field_functions.php:800
+msgid "Priority"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:692
+#: includes/classes/ewp-fields/ewp_field_functions.php:804
+msgid "High"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:693
+#: includes/classes/ewp-fields/ewp_field_functions.php:805
+msgid "Low"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:697
+#: includes/classes/ewp-logger/class-ewp-logger.php:948
+#: includes/classes/ewp-wp-content/class-wp-content.php:159
+msgid "Taxonomy"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:706
+msgid "User profile"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:707
+msgid "New options page"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:716
+msgid "Position <small>(leave empty for dedicated page)</small>"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:721
+#: includes/classes/ewp-fields/ewp_field_functions.php:755
+msgid "User cap"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:726
+msgid "Hide submit"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:731
+msgid "Submit label"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:736
+msgid "Disable register settings"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:741
+msgid "Customizer pages"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:763
+msgid "The panel id to add section (leave empty for new panel)"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:768
+#: includes/classes/ewp-gutenburg/class-register.php:129
+msgid "The panel name to show if no panel_id is filled in"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:772
+msgid "Existing meta fields"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:774
+msgid "Select meta libraries"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:829
+msgid "Post type metabox"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:832
+msgid "User metabox"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:835
+msgid "Taxonomy metabox"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:838
+msgid "Option metabox"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:860
+msgid "Input"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:862
+msgid "Input type"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:868
+msgid "Select"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:869
+msgid "Textarea"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:870
+msgid "Image"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:871
+#: includes/classes/ewp-gallery/class-ewp-gallery.php:119
+msgid "Gallery"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:872
+#: includes/classes/ewp-fields/ewp_field_functions.php:894
+#: includes/classes/ewp-fields/ewp_field_functions.php:954
+#: includes/classes/ewp-fields/ewp_field_functions.php:976
+#: includes/classes/ewp-fields/ewp_field_functions.php:1013
+msgid "Radio"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:873
+#: includes/classes/ewp-fields/ewp_field_functions.php:895
+#: includes/classes/ewp-fields/ewp_field_functions.php:955
+#: includes/classes/ewp-fields/ewp_field_functions.php:977
+#: includes/classes/ewp-fields/ewp_field_functions.php:1014
+msgid "Multiple checkbox"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:874
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:353
+#: includes/classes/ewp-search-filter/class-wp-search.php:670
+msgid "Date"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:875
+msgid "Map"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:876
+msgid "Post type(s) Content"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:877
+msgid "Post types object"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:879
+msgid "Taxonomies object"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:880
+msgid "Users"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:882
+msgid "Role"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:890
+#: includes/classes/ewp-fields/ewp_field_functions.php:950
+#: includes/classes/ewp-fields/ewp_field_functions.php:972
+#: includes/classes/ewp-fields/ewp_field_functions.php:1009
+msgid "View"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:893
+#: includes/classes/ewp-fields/ewp_field_functions.php:953
+#: includes/classes/ewp-fields/ewp_field_functions.php:975
+#: includes/classes/ewp-fields/ewp_field_functions.php:1012
+msgid "Select box"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:899
+msgid "Ewp Content"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:900
+msgid "Ewp Content Types"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:901
+msgid "PHP Function"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:905
+msgid "PHP function"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:910
+msgid "Html"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:913
+msgid "HTML Code"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:943
+msgid "Content Object"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:987
+#: includes/classes/ewp-fields/ewp_field_functions.php:990
+msgid "Show empty categories"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:993
+msgid "Show all"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:996
+msgid "Show the 'All' option"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1036
+#: includes/classes/ewp-gutenburg/class-register.php:124
+msgid "Text"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1037
+msgid "Email"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1038
+msgid "Checkbox"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1039
+msgid "Url"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1040
+msgid "Number"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1041
+msgid "File"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1042
+msgid "Color"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1043
+msgid "Time"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1044
+msgid "Submit"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1045
+msgid "Hidden"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1059
+msgid "Options"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1063
+msgid "Value"
+msgstr ""
+
+#: includes/classes/ewp-fields/ewp_field_functions.php:1068
+#: includes/classes/ewp-search-filter/class-wp-search.php:775
+msgid "Label"
+msgstr ""
+
+#: includes/classes/ewp-gallery/class-ewp-gallery.php:280
+msgid "Thumb"
+msgstr ""
+
+#: includes/classes/ewp-gallery/class-ewp-gallery.php:364
+msgid "Use selected images"
+msgstr ""
+
+#: includes/classes/ewp-gallery/class-ewp-gallery.php:365
+msgid "Use selected image"
+msgstr ""
+
+#: includes/classes/ewp-gallery/class-ewp-gallery.php:367
+msgid "Edit Gallery"
+msgstr ""
+
+#: includes/classes/ewp-gallery/class-ewp-gallery.php:368
+#: templates/fields/media.php:29
+#: templates/fields/repeater-actions.php:25
+msgid "Remove"
+msgstr ""
+
+#: includes/classes/ewp-gallery/class-ewp-gallery.php:369
+msgid "Insert media"
+msgstr ""
+
+#: includes/classes/ewp-gallery/class-ewp-gallery.php:370
+msgid "Remove media"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:96
+msgid "Block creation"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:100
+msgid "Render callback"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:103
+msgid "Use a valid php function. Use <b>$attributes</b> as variable in the function."
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:107
+msgid "Style"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:110
+msgid "The style of the block (handle)"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:113
+msgid "Script"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:116
+msgid "The script for the block (handle)"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:119
+msgid "Block category"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:123
+msgid "Design"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:125
+msgid "Widgets"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:126
+msgid "Embeds"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:127
+msgid "Theme"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:132
+msgid "Namespace"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:135
+msgid "If you leave empty ewp-block will be used"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:139
+msgid "Name"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:142
+msgid "If you leave empty. the id of the field will be used"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:145
+msgid "Description"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:148
+msgid "The description of the block"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:151
+msgid "Icon"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:154
+msgid "The icon of the block"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:159
+msgid "Dependencies"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:160
+msgid "Split dependencies with comma"
+msgstr ""
+
+#: includes/classes/ewp-gutenburg/class-register.php:320
+msgid "Invalid or missing render callback"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:178
+msgid "AI features are not available on this site."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:188
+msgid "Describe the issue you want diagnosed."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:592
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:604
+#, php-format
+msgid "The AI request failed: %s"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:755
+msgid "Describe the issue"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:758
+msgid "Explain the problem in your own words, then choose which log entries to examine."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:761
+msgid "e.g. Bookings stopped saving yesterday afternoon"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:764
+msgid "Examine:"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:767
+msgid "Entries matching the filters above"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:768
+msgid "Last 24 hours"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:769
+msgid "Last 7 days"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:770
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:771
+msgid "Last 3 months"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:772
+msgid "All available logs"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-diagnose.php:775
+msgid "Diagnose"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-query.php:263
+msgid "More entries match than were returned. Prefer narrowing the filters (date range, owner, behaviour) over paging through everything."
+msgstr ""
+
+#. translators: %d: number of entries scanned
+#: includes/classes/ewp-logger/class-ewp-logger-query.php:329
+#, php-format
+msgid "Breakdowns are based on the most recent %d entries only; narrow the date range for exact figures."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-query.php:414
+msgid "No entry with that log_id in the searched window. Pass the entry date as \"date\" (Y-m-d), or widen date_from/date_to."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-query.php:452
+msgid "No entries found for that request_id in the searched window. Widen date_from/date_to if the request is older."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-query.php:479
+#: includes/classes/ewp-logger/class-ewp-logger-query.php:517
+msgid "Logger storage is not initialized."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-query.php:484
+msgid "Failed to delete log entries."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-query.php:523
+msgid "Cleanup returned no results."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-query.php:546
+msgid "Logging is switched off on this site, so the entry was not written."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-settings.php:65
+msgid "Logger Settings"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-settings.php:112
+msgid "Enable Logging"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-settings.php:115
+msgid "Enable or disable the EWP logging system globally."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-settings.php:118
+msgid "Retention Period (months)"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-settings.php:123
+msgid "Number of months to keep log data. Older entries are automatically deleted."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-settings.php:126
+msgid "Max entries per log file"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-settings.php:131
+msgid "When a day's log file reaches this many entries, logging continues in a new file for the same day. Smaller files keep the log viewer fast."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:49
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:52
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:83
+msgid "EWP Logger"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:86
+#: assets/js/modules/ewp-dataviews-list/filter-widget.js:48
+msgid "From"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:87
+msgid "Start of the date range."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:94
+#: assets/js/modules/ewp-dataviews-list/filter-widget.js:48
+msgid "To"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:95
+msgid "End of the date range."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:106
+msgid "Search across all log fields (message, owner, action, data, user, etc.)"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:107
+msgid "Type to search..."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:114
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:354
+msgid "Owner"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:115
+msgid "The plugin or component that wrote the log entry."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:124
+msgid "Action Type"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:125
+msgid "The specific action that triggered the log entry."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:134
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:356
+msgid "Object Type"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:135
+msgid "Broad category of the logged object (post type, taxonomy, user…)."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:144
+msgid "Object"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:145
+msgid "Filter by specific objects. Select a type first, then search by name."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:152
+msgid "Behaviour"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:153
+msgid "Outcome of the logged action."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:155
+msgid "Success"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:156
+msgid "Warning"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:157
+msgid "Error"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:166
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:357
+msgid "Level"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:167
+msgid "Audience the log entry is intended for."
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:169
+msgid "Editor"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:170
+#: includes/classes/ewp-search-filter/class-wp-search.php:551
+msgid "Developer"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:312
+msgid "Reset"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:319
+msgid "Per page:"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:332
+msgid "Export filtered entries as CSV"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:333
+msgid "Export CSV"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:337
+msgid "Download all filtered entries as JSON (unlimited pagination)"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:338
+msgid "Download Raw Data"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:342
+msgid "Delete all entries matching current filters"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:343
+msgid "Delete Filtered"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:359
+#: includes/classes/ewp-logger/class-ewp-logger.php:949
+msgid "User"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger-viewer.php:360
+msgid "Message"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger.php:950
+msgid "Option"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger.php:952
+msgid "Database"
+msgstr ""
+
+#: includes/classes/ewp-logger/class-ewp-logger.php:953
+msgid "System"
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:224
+msgid "No option pages specified for export."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:254
+msgid "No exportable data found for the selected pages."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:354
+msgid "Import was cancelled by a filter."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:378
+msgid "Option page not registered"
+msgstr ""
+
+#. translators: %s: page title
+#: includes/classes/ewp-options-portability/class-options-portability.php:379
+#, php-format
+msgid "Page \"%s\" skipped: not registered on this site."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:400
+msgid "No matching fields found for import."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/classes/ewp-options-portability/class-options-portability.php:474
+#, php-format
+msgid "Import failed and was rolled back: %s"
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:548
+msgid "Import data is empty or invalid."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:552
+#: includes/classes/ewp-options-portability/class-options-portability.php:874
+msgid "This file is not an EWP Options export."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:556
+msgid "No pages found in import data."
+msgstr ""
+
+#. translators: %1$s: version in the export, %2$s: installed version
+#: includes/classes/ewp-options-portability/class-options-portability.php:575
+#, php-format
+msgid "Plugin version mismatch: export was created with v%1$s, current is v%2$s."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:624
+msgid "backup_file must be a .json file in an existing, writable directory."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:630
+msgid "Could not write backup_file."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:867
+msgid "Export completed successfully."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:868
+msgid "Import completed successfully."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:869
+msgid "Dry-run completed. No changes were made."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:870
+msgid "An error occurred."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:871
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:195
+msgid "Please select at least one option page."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:872
+msgid "Please upload a JSON file."
+msgstr ""
+
+#: includes/classes/ewp-options-portability/class-options-portability.php:873
+msgid "Invalid JSON file."
+msgstr ""
+
+#. translators: %1$s: site URL of the export, %2$s: this site's URL
+#: includes/classes/ewp-options-portability/class-options-portability.php:875
+#, php-format
+msgid "The export was created on %1$s. URLs will be replaced with %2$s. Continue?"
+msgstr ""
+
+#. translators: %1$s: version in the export, %2$s: installed version
+#: includes/classes/ewp-options-portability/class-options-portability.php:876
+#, php-format
+msgid "Warning: Plugin version mismatch (export: %1$s, current: %2$s)."
+msgstr ""
+
+#. translators: %1$s: version in the export, %2$s: installed version
+#: includes/classes/ewp-options-portability/class-options-portability.php:877
+msgid "Import failed — all changes have been rolled back."
+msgstr ""
+
+#. translators: %d: number of pages
+#: includes/classes/ewp-options-portability/class-options-portability.php:878
+#, php-format
+msgid "Pages imported: %d"
+msgstr ""
+
+#. translators: %d: number of pages
+#: includes/classes/ewp-options-portability/class-options-portability.php:879
+#, php-format
+msgid "Pages skipped: %d"
+msgstr ""
+
+#. translators: %d: number
+#: includes/classes/ewp-options-portability/class-options-portability.php:880
+#, php-format
+msgid "Fields imported: %d"
+msgstr ""
+
+#. translators: %d: number
+#: includes/classes/ewp-options-portability/class-options-portability.php:881
+#, php-format
+msgid "URL replacements applied: %d pairs"
+msgstr ""
+
+#: includes/classes/ewp-rest-health-moved/class-ewp-rest-health-moved.php:128
+msgid "REST API Health moved to the \"MammothWP REST Health\" plugin. Install and activate it to keep using the REST API Health screen."
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:65
+msgid "The id of the search filter"
+msgstr ""
+
+#. translators: %1$s: action label, %2$s: item name
+#: includes/classes/ewp-search-filter/class-wp-search.php:212
+#, php-format
+msgid "%1$s %2$s"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:324
+msgid "No results found"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:528
+msgid "Search filters"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:529
+msgid "Search Filter"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:535
+msgid "Search filter configuration"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:543
+msgid "Search filter various configuration"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:570
+msgid "Change the card path of the displayed result"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:574
+msgid "Change the card pagination path"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:578
+msgid "Javascript trigger event after results "
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:582
+msgid "Javascript init function (useful for ajax page transitions) "
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:586
+msgid "You can pre-select the values of the search filter by adding the query parameter in the url"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:587
+msgid "?<strong>ewp_</strong>query_key=value&<strong>ewp_</strong>query_key2=value2"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:603
+msgid "How to user the search filter"
+msgstr ""
+
+#. translators: %1$s: search form id, %2$s: search form hash
+#: includes/classes/ewp-search-filter/class-wp-search.php:605
+#, php-format
+msgid "Use the shortcode <strong>[ewp_search id=\"%1$s\"]</strong> or <strong>[ewp_search hash=\"%2$s\"]</strong>, and place it where you wish. If the dom element which you have set to show the results does not exists, then no action will be triggered as you interact with the form."
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:609
+msgid "Hooks you can use"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:624
+msgid "Post types to include"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:633
+msgid "The dom element to show the results (like #primary, .main-content > div)"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:639
+msgid "Empty results message"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:643
+msgid "Search Method"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:646
+msgid "Async"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:647
+msgid "Not async"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:652
+msgid "Orientation"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:655
+msgid "Horizontal"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:656
+msgid "Vertical"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:663
+msgid "Results limit"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:672
+msgid "Random"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:679
+#: includes/classes/ewp-search-filter/class-wp-search.php:791
+msgid "Ascending"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:680
+#: includes/classes/ewp-search-filter/class-wp-search.php:792
+msgid "Descending"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:687
+msgid "Apply button label"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:694
+msgid "Reset button label"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:700
+msgid "Execute on page load"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:705
+msgid "Execute on page load even if form is empty"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:710
+msgid "Show search terms"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:716
+msgid "Show search results number"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:722
+msgid "Pagination configuration"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:726
+msgid "Load posts style"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:729
+#: includes/classes/ewp-search-filter/class-wp-search.php:752
+#: includes/classes/ewp-search-filter/class-wp-search.php:801
+msgid "None"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:730
+msgid "Pagination"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:731
+msgid "Button"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:738
+msgid "Load button label"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:745
+msgid "Sorting configuration"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:749
+msgid "Show sorting"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:753
+msgid "Search form"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:754
+msgid "Results"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:759
+msgid "Form position"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:762
+msgid "Top"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:763
+msgid "Bottom"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:770
+msgid "Sorting Option"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:781
+msgid "Order By"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:798
+msgid "Meta type"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:802
+msgid "Numeric"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:803
+msgid "Char"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:810
+msgid "The meta key to order by (if meta type != none"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:826
+msgid "Name ⇈"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:832
+msgid "Name ⇊"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:838
+msgid "Update date ⇈"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:844
+msgid "Update date ⇊"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:866
+msgid "Filter label"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:872
+msgid "Filter input"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:879
+msgid "Filter type configuration"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:886
+msgid "Query key"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:892
+msgid "Query type"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/class-wp-search.php:899
+msgid "Query configuration"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:24
+msgid "Sorting"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:53
+msgid "All option behaviour"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:57
+msgid "Toggle all"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:58
+msgid "Exclusive \"All\" tab"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:60
+msgid "Multiple checkbox only. Toggle all checks/unchecks every option. Exclusive \"All\" tab: \"All\" is checked when nothing else is, unchecks the other options and searches with no filter for this field."
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:63
+msgid "All option label"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:67
+msgid "Multiple checkbox only. Translatable through the extend-wp text domain (WPML String Translation)."
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:70
+msgid "Hide the All option"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:73
+msgid "Multiple checkbox only. Do not show the apply-all option."
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:90
+msgid "WP Post object"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:93
+msgid "Search type"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:96
+msgid "Search text"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:97
+msgid "Publish date from"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:98
+msgid "Publish date to"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:99
+msgid "Order by"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:107
+msgid "WP Meta"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:116
+msgid "Compare function"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:124
+msgid "WP taxonomy"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:127
+msgid "Compare operator"
+msgstr ""
+
+#: includes/classes/ewp-search-filter/functions.php:134
+msgid "How multiple selected values of this field combine: IN matches any of them, NOT IN excludes them, AND requires the post to have all of them."
+msgstr ""
+
+#: includes/classes/ewp-search/class-object-search.php:43
+msgid "Object search is not available on this site."
+msgstr ""
+
+#: includes/classes/ewp-search/class-object-search.php:89
+msgid "Invalid object type format."
+msgstr ""
+
+#: includes/classes/ewp-search/class-object-search.php:94
+msgid "Unsupported object type."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-ai-case.php:31
+msgid "The WordPress Abilities API (6.9+) is not available on this site."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-ai-case.php:41
+msgid "Confirm the Abilities API is supported and Extend WP abilities are enabled."
+msgstr ""
+
+#. translators: %s: category list
+#: includes/classes/ewp-self-test/cases/class-ai-case.php:42
+#, php-format
+msgid "Confirm each expected category is registered with core: %s."
+msgstr ""
+
+#. translators: %s: category list
+#: includes/classes/ewp-self-test/cases/class-ai-case.php:43
+msgid "Count every registered ewp-* ability."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-ai-case.php:44
+msgid "Check wp_supports_ai() and whether an AI provider has credentials configured (EWP_Logger_Diagnose::is_available())."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-ai-case.php:45
+msgid "If a provider is configured: confirm the POST /extend-wp/v1/logs/diagnose route is registered. No AI request is sent (it would cost tokens)."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-ai-case.php:46
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:33
+msgid "No data is created; nothing to clean up."
+msgstr ""
+
+#. translators: %d: number
+#: includes/classes/ewp-self-test/cases/class-ai-case.php:92
+#, php-format
+msgid "%d abilities"
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-ai-case.php:95
+msgid "wp_supports_ai() is false — the WordPress AI client is not available on this site."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-ai-case.php:100
+msgid "No AI provider has credentials configured; the log Diagnose feature and AI-driven ability calls cannot be exercised here."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-ai-case.php:104
+msgid "a provider with credentials is available"
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-block-preview-case.php:26
+msgid "Register a fixture block (selftest/echo) with a render callback that echoes its attributes."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-block-preview-case.php:27
+msgid "REST: GET /selftest/echo/preview?greeting=hi as an editor — expect 200 and the rendered markup; as a subscriber — expect 403."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-block-preview-case.php:90
+msgid "Deleted the fixture subscriber; the fixture route lives only in this request."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-cache-flush-case.php:26
+msgid "Attach counters to ewp_flush_cache_pre_action and ewp_flush_cache_action."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-cache-flush-case.php:27
+msgid "CLI: run the wp ewp delete-cache handler (WP_CLI_Integration) — expect both hooks to fire once."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-cache-flush-case.php:28
+msgid "Ability: execute ewp-system/flush-cache — expect both hooks to fire again and {flushed: true}."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-cache-flush-case.php:29
+msgid "Ability: execute ewp-system/get-site-info — expect the plugin version and content-type list."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-cache-flush-case.php:30
+msgid "Note: each flush also flushes rewrite rules and the object cache, like a real flush would."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-cache-flush-case.php:76
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:187
+#: includes/classes/ewp-self-test/cases/class-content-portability-case.php:115
+#: includes/classes/ewp-self-test/cases/class-content-portability-case.php:133
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:117
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:88
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:96
+msgid "WP-CLI wrappers are not loaded in this process."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-cache-flush-case.php:83
+#: includes/classes/ewp-self-test/cases/class-cache-flush-case.php:84
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:174
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:123
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:94
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:118
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:77
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:103
+msgid "Abilities API not available on this site."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-config-sync-case.php:33
+msgid "Register a temporary content type \"ewp_selftest_<random>\", create one row and a temporary folder wp-content/ewp-selftest-sync-<random>."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-config-sync-case.php:34
+msgid "Point the export option at that folder (the sync options are saved first and restored afterwards)."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-config-sync-case.php:35
+msgid "Status: REST GET /ewp/v1/config-sync/status, ability ewp-content/sync-status, wp ewp content sync status."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-config-sync-case.php:36
+msgid "Export: REST POST /ewp/v1/config-sync/export (per_object), ability ewp-content/sync-export, wp ewp content sync export — expect ewp-config/<type>/<hash>.json."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-config-sync-case.php:37
+msgid "Migrate: write the legacy single file, then REST POST /ewp/v1/config-sync/migrate, ability ewp-content/sync-migrate (confirm: true), wp ewp content sync migrate --yes — expect ewp_configuration.legacy.json and layout = per_object."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-config-sync-case.php:38
+msgid "Import: delete the row, then import it back on each surface (REST, ability with confirm: true, wp ewp content sync import --yes) — expect the row to exist again."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-config-sync-case.php:39
+msgid "Cleanup: restore the options, remove the folder, drop the fixture tables."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-config-sync-case.php:217
+msgid "Restored the configuration sync options."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-config-sync-case.php:221
+msgid "Removed the temporary configuration folder."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:32
+msgid "Register a temporary content type \"ewp_selftest_<random>\" with real database tables (one required field, one optional field, statuses enabled/disabled)."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:33
+msgid "REST: POST /ewp/selftest_<random>/create with a title and the required field — expect 201 and the created row."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:34
+msgid "REST: GET /ewp/selftest_<random>/{id} — expect 200."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:35
+msgid "CLI: wp ewp content update {id} --type=ewp_selftest_<random> --status=disabled — expect \"Updated\" and the row to read back as disabled."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:36
+msgid "Ability: ewp-content/get-item and ewp-content/update-item (new title) — expect the same row, updated."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:37
+msgid "REST: POST /ewp/selftest_<random>/update/{id} with a new optional-field value — expect 200 and the new value."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:38
+msgid "Create two more rows, one via wp ewp content create and one via ewp-content/create-item."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:39
+msgid "Delete one row on each surface: REST DELETE /ewp/selftest_<random>/delete, wp ewp content delete, ewp-content/delete-item (confirm: true)."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:40
+msgid "Confirm the type lists as writable in wp ewp content types and ewp-content/list-items reports no rows left."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:41
+msgid "Register a second temporary type whose registration turns generic writes off (surfaces: generic_write false, set_status false, delete routed to a callback); write one row through awm_custom_content_save()."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:42
+msgid "On that type: REST POST /create, wp ewp content create, ewp-content/create-item, ewp-content/update-item, REST POST /status and ewp-content/set-status — expect each to be refused (ewp_content_surface_disabled, 403 on REST); REST DELETE /delete — expect 200 and the row deleted by the type's callback."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:43
+msgid "Cleanup: delete any remaining rows, drop both fixture tables and their version options, flush the plugin cache."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-crud-case.php:178
+msgid "not executed"
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-portability-case.php:26
+msgid "Register a temporary content type \"ewp_selftest_<random>\" and create one row in it."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-portability-case.php:27
+msgid "REST: GET /ewp/v1/export?content_types[]=<type> — expect 200 and a JSON string containing the row hash."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-portability-case.php:28
+msgid "Ability: ewp-content/export — expect the payload object keyed by content type."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-portability-case.php:29
+msgid "CLI: wp ewp content export --types=<type> --file=<temp> — expect the file to be written (streamed in batches)."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-portability-case.php:30
+msgid "Paged export: REST GET /ewp/v1/export?page=1&per_page=1 and ewp-content/export with page 1 / per_page 1 — expect the row plus pagination (total 1, total_pages 1)."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-portability-case.php:31
+msgid "PHP export (method=php) of ewp_fields plus the fixture type: REST GET /ewp/v1/export, ability ewp-content/export and wp ewp content export --method=php --file=<temp>.php — expect {code, skipped} with PHP code and the fixture type listed as skipped."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-portability-case.php:32
+msgid "Per object export (layout=per_object): REST GET /ewp/v1/export, ability ewp-content/export and wp ewp content export --layout=per_object --file=<temp folder> — expect {files, types} with ewp-config/format.json and one ewp-config/<type>/<hash>.json, and the folder written by the CLI."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-portability-case.php:33
+msgid "Delete the row, then import it back on each surface: REST POST /ewp/v1/import, wp ewp content import <file> --yes, ewp-content/import (confirm: true) — expect the row to exist again."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-portability-case.php:34
+msgid "Cleanup: drop the fixture tables and the temporary file."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-query-case.php:33
+msgid "Register a temporary content type \"ewp_selftest_<random>\" with real tables and create three rows whose \"note\" is alpha, beta and alphabet."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-query-case.php:34
+msgid "REST: GET /ewp/selftest_<random>/query with view {filters: note contains \"alpha\", sort: title asc, perPage: 1} — expect 1 row (the first by title), total 2, total_pages 2."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-query-case.php:35
+msgid "CLI: wp ewp content query --type=… --view=… (search \"beta\") — expect exactly the \"beta\" row."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-query-case.php:36
+msgid "Ability: ewp-content/query-items with an unknown field — expect an error; with status isAny [enabled] — expect 3 rows."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-query-case.php:37
+msgid "REST: POST /ewp/selftest_<random>/status (ids of two rows, disabled); CLI wp ewp content set-status; ability ewp-content/set-status — expect each to report the changed ids."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-content-query-case.php:38
+msgid "Cleanup: delete the rows, drop both fixture tables and their version options, flush the plugin cache."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-field-builder-case.php:27
+msgid "REST: GET /extend-wp/v1/get-case-fields?field=input&id=new (what the editor sends for an unsaved row) — expect 200 and the input-type select markup."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-field-builder-case.php:28
+msgid "REST: GET /extend-wp/v1/get-query-fields, /get-position-fields?position=post_type, both with id=new — expect 200 and markup."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-field-builder-case.php:29
+msgid "REST: GET /extend-wp/v1/get-php-code?awm_post_id=0 — expect 200 and an empty string for an unknown row."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-field-builder-case.php:30
+msgid "REST: GET /extend-wp/v1/awm-map-options — expect 200 and the lat/lng defaults."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-field-builder-case.php:31
+msgid "REST: inject a modal definition via awm_modal_field_definition_lookup, GET /modal-fields (option view) — expect modal_html; POST /modal-save — expect the option written, and 404/403 for an unregistered key and the capabilities key; delete it in cleanup."
+msgstr ""
+
+#. translators: %s: option name
+#: includes/classes/ewp-self-test/cases/class-field-builder-case.php:88
+#, php-format
+msgid "Deleted option %s."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-field-engine-case.php:36
+msgid "Create a draft post and register a meta box (input text/number/checkbox/hidden/password with encryption, textarea, select multiple, radio, checkbox_multiple, map, section, awm_tab, repeater) for it."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-field-engine-case.php:37
+msgid "Render the box with awm_show_content(), submit it like a browser (edited values), save through EWP_Meta_Save_Guard with the post nonce."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-field-engine-case.php:38
+msgid "Expect every posted key stored as submitted (the encrypted one encrypted, unchecked checkbox deleted, repeater template row not saved), and the re-rendered form to submit the same values."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-field-engine-case.php:39
+msgid "Cleanup: delete the post and its meta."
+msgstr ""
+
+#. translators: %d: post ID
+#: includes/classes/ewp-self-test/cases/class-field-engine-case.php:122
+#, php-format
+msgid "Deleted post %d and its meta."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:28
+msgid "Logging is switched off on this site (EWP Logger disabled)."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:38
+msgid "Register the \"ewp-self-test\" log owner and a \"self_test\" action type."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:39
+msgid "Ability: ewp-logger/write-entry (or ewp_log() when abilities are unavailable) — write one developer-level entry and keep its request_id."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:40
+msgid "REST: GET /extend-wp/v1/logs?owner=ewp-self-test, /logs/types, /logs/owners — expect 200 and the entry present."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:41
+msgid "CLI: wp ewp log list --owner=ewp-self-test, wp ewp log stats, wp ewp log types — expect the entry / stats / the self_test type; wp ewp log cleanup --months=1200 (a 100-year window, deletes nothing)."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:42
+msgid "Ability: ewp-logger/search (owner), ewp-logger/get-request-trace (request_id), ewp-logger/list-vocabulary."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:43
+msgid "Cleanup: delete every log entry owned by ewp-self-test."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:111
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:112
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:113
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:114
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:128
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:130
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:86
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:92
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:115
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:116
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:94
+msgid "ok"
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:143
+msgid "Logger storage not initialised; nothing removed."
+msgstr ""
+
+#. translators: %1$d: number of entries, %2$s: owner plugin
+#: includes/classes/ewp-self-test/cases/class-logger-case.php:149
+#, php-format
+msgid "Deleted %1$d log entr(y/ies) owned by %2$s."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-object-search-case.php:24
+msgid "Create a private post with a unique title."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-object-search-case.php:25
+msgid "REST: GET /extend-wp/v1/objects/search?object_type=post_type:post&search=<title> — expect {success: true, data: [...]} containing the post."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-object-search-case.php:26
+msgid "CLI: wp ewp objects search <title> --type=post_type:post — expect a table row with the post id."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-object-search-case.php:27
+msgid "Ability: ewp-system/search-objects — expect {count, results} containing the post."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-object-search-case.php:28
+msgid "include: the same three surfaces with include=<post id>,<page id> — expect only the post (the page is another type), as the block editor labels saved ids."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-object-search-case.php:29
+msgid "Cleanup: delete the post."
+msgstr ""
+
+#. translators: %d: ID
+#: includes/classes/ewp-self-test/cases/class-object-search-case.php:108
+#, php-format
+msgid "Deleted post #%d."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:27
+msgid "The options portability module is not loaded."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:37
+msgid "List the exportable option pages (EWP_Options_Portability::get_exportable_pages())."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:38
+msgid "REST: GET /extend-wp/v1/options-portability/pages — expect 200 and the same list."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:39
+msgid "CLI: wp ewp options list — expect the same pages."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:40
+msgid "Ability: ewp-options/list-pages — expect the same pages."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:41
+msgid "Export the first page via REST (GET .../export?pages[]=<page>) and via ewp-options/export."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:42
+msgid "Dry-run import of that export via REST (POST .../import, dry_run=true) and via ewp-options/import (dry_run: true) — validates without writing any option."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:43
+msgid "No option is changed; nothing to clean up."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-options-portability-case.php:98
+msgid "No exportable option page is registered on this site."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-recently-seen-case.php:26
+msgid "Enable the feature for posts via ewp_recently_seen_post_types_filter and register its route now."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-recently-seen-case.php:27
+msgid "Create a published and a draft post."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-recently-seen-case.php:28
+msgid "REST: POST /ewp/v1/recently-seen/{published} as an anonymous visitor — expect 200 true; POST with the draft — expect 400."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-recently-seen-case.php:29
+msgid "Delete both posts in cleanup."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-recently-seen-case.php:86
+msgid "Deleted the fixture posts and the session entry."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:27
+msgid "Look up the first configured search filter (ewp_search)."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:28
+msgid "REST: GET /ewp/search (list) and GET /ewp/search/{id} — expect 200."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:29
+msgid "REST: confirm /ewp/search/create, /update and /delete are NOT registered (filters are read-only via API)."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:30
+msgid "REST: GET /ewp-filter/{id} — run the filter and expect 200."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:31
+msgid "CLI: wp ewp content get {id} --type=ewp_search — expect the row."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:32
+msgid "Ability: ewp-search/list-filters and ewp-search/get-filter — expect the row decorated with shortcode + rest_endpoint."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:71
+msgid "read-only as configured"
+msgstr ""
+
+#. translators: %d: number
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:75
+#, php-format
+msgid "%d filter(s)"
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-search-filter-case.php:81
+msgid "No search filter is configured on this site — add one under Extend WP > Search filters to exercise the per-filter surfaces."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-tabbed-layout-case.php:27
+msgid "Render an awm_tab field with awm_show_content() — expect role=tablist/tab/tabpanel, aria-selected on the first tab only, unchanged ids ({id}_tab, {id}_content_tab) and nested names {meta}[{tab}][{key}]."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-tabbed-layout-case.php:28
+msgid "Register a temporary content type with layout \"tabs\", two tabs and metaboxes with tab / area keys (one without a tab) and group them with the layout — expect tab placement, the side area, the first-tab fallback and a separate Add-ons tab for third-party boxes."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-tabbed-layout-case.php:29
+msgid "Render the whole layout — expect one card per box and a Save button only on cards that can be saved through REST."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-tabbed-layout-case.php:30
+msgid "REST: POST /{type}/section/{id} logged out — expect a permission error (401/403) and nothing saved."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-tabbed-layout-case.php:31
+msgid "REST: POST /{type}/section/{id} with markup in a text field — expect 200, a message, the sanitized value stored and the ewp_content_section_saved action fired once."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-tabbed-layout-case.php:32
+msgid "REST: POST /{type}/section/{id} with a key of another section — expect 400 and nothing saved; an unknown section — expect 404."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-tabbed-layout-case.php:33
+msgid "Cleanup: delete the row, drop the fixture tables."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-typed-content-case.php:30
+msgid "Ability: ewp-fields/list-field-vocabulary — expect the valid field cases and position cases."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-typed-content-case.php:31
+msgid "Ability: ewp-fields/create-field-group with one text field positioned on posts, then get, update (title) and delete it (confirm: true)."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-typed-content-case.php:32
+msgid "Ability: ewp-wp-content/create-post-type \"selftest_pt\", then get, update and delete it."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-typed-content-case.php:33
+msgid "Ability: ewp-wp-content/create-taxonomy \"selftest_tax\" on posts, then get, update and delete it."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-typed-content-case.php:34
+msgid "Ability: ewp-fields/list-field-groups, ewp-wp-content/list-post-types, list-taxonomies, ewp-search/list-filters — expect 200-style payloads."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-typed-content-case.php:35
+msgid "Cleanup: delete any row whose title starts with the self-test marker."
+msgstr ""
+
+#. translators: %1$d: number of rows, %2$s: table name
+#: includes/classes/ewp-self-test/cases/class-typed-content-case.php:117
+#: includes/classes/ewp-self-test/cases/trait-fixture-content-type.php:83
+#, php-format
+msgid "Deleted %1$d leftover row(s) from %2$s."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/class-typed-content-case.php:121
+msgid "Nothing to clean."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/trait-fixture-content-type.php:74
+msgid "Nothing to clean: no fixture content type recorded."
+msgstr ""
+
+#. translators: %s: table name
+#: includes/classes/ewp-self-test/cases/trait-fixture-content-type.php:90
+#, php-format
+msgid "Dropped table %s."
+msgstr ""
+
+#: includes/classes/ewp-self-test/cases/trait-fixture-content-type.php:99
+msgid "Flushed the Extend WP cache."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:170
+msgid "A DataViews view: {\"search\":\"text\",\"filters\":[{\"field\":\"status\",\"operator\":\"isAny\",\"value\":[\"enabled\"]}],\"sort\":{\"field\":\"created\",\"direction\":\"desc\"},\"page\":1,\"perPage\":20}. Fields are id, title, status, created, modified, user_id, extra columns and the meta keys reported by list-content-types; operators: is, isNot, isAny, isNone, isAll, isNotAll, lessThan, greaterThan, lessThanOrEqual, greaterThanOrEqual, before, after, beforeInc, afterInc, between, contains, notContains, startsWith. Only columns sort. perPage is at most 200. Omit for the first 20 rows, newest first."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:171
+msgid "Include every meta value for each row (one extra query for the page). Defaults to true."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:189
+msgid "Ids of the items to change, comma separated (at most 200)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:190
+msgid "The new status; one of the statuses reported for this content type."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:208
+msgid "The content type id, for example ewp_fields. Call list-content-types (wp ewp content types) first to see what exists on this site."
+msgstr ""
+
+#. translators: %s: content type id.
+#: includes/classes/ewp-surfaces/class-content-schema.php:218
+#, php-format
+msgid "Unknown content type \"%s\". Use list-content-types to see the registered ones."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:238
+msgid "Include every meta value for each item. Heavier; omit when you only need titles and ids."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:241
+msgid "Restrict to these statuses. Omit for every status."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:242
+msgid "Match against the item title."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:243
+msgid "Return only these item ids."
+msgstr ""
+
+#. translators: 1: default limit, 2: maximum limit.
+#: includes/classes/ewp-surfaces/class-content-schema.php:247
+#, php-format
+msgid "How many items to return. Defaults to %1$d, maximum %2$d."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:252
+msgid "Column to sort by, for example created or modified."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:253
+msgid "Sort direction."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:254
+msgid "Sort column and direction, for example {\"column\":\"created\",\"type\":\"desc\"}."
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/class-content-schema.php:268
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:128
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:154
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:173
+msgid "The item id."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:280
+#: includes/classes/ewp-surfaces/resources/class-typed-content-resource.php:221
+msgid "Ids of the items to delete."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:295
+msgid "The item title, shown in the admin list."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:300
+msgid "One of the statuses reported for this content type. Defaults to the first registered status on create."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-content-schema.php:301
+msgid "Meta values keyed by field key."
+msgstr ""
+
+#. translators: %s: field type.
+#: includes/classes/ewp-surfaces/class-library-fields.php:157
+#, php-format
+msgid "Field type: %s."
+msgstr ""
+
+#. translators: %s: comma separated list of allowed values.
+#: includes/classes/ewp-surfaces/class-library-fields.php:167
+#, php-format
+msgid "Allowed values: %s."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/class-system-service.php:74
+msgid "The Extend WP cache helpers are not available on this site."
+msgstr ""
+
+#. translators: %s: block name
+#: includes/classes/ewp-surfaces/resources/class-block-preview-resource.php:55
+#, php-format
+msgid "Block preview: %s"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-block-preview-resource.php:101
+msgid "renders block markup for the editor; the block itself is the front-end surface"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-block-preview-resource.php:117
+msgid "Render a block preview"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-block-preview-resource.php:118
+msgid "Render the block with the given attributes through its registered render callback, wrapped for the editor's script loader."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:47
+msgid "EWP Configuration Sync"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:78
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:119
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:49
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:70
+msgid "EWP Custom Content"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:79
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:120
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:71
+msgid "Read and write rows of any content type registered with the Extend WP custom content database."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:92
+msgid "Get configuration sync status"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:93
+msgid "Report how the automatic configuration sync (content exported to files on save, imported from files on admin load) is set up: the layout, the folder, how many per-object files exist, whether the legacy ewp_configuration.json is still there and the last import signature."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:101
+msgid "Export configuration files"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:102
+msgid "Write every configured content type to the configuration folder now, in the configured layout (or the one given). The per object layout writes one deterministic JSON file per row and removes files of rows that no longer exist; the single layout rewrites ewp_configuration.json."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:104
+msgid "Optional. single (one ewp_configuration.json) or per_object (one file per row under ewp-config/). Defaults to the configured layout."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:107
+msgid "What was written."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:115
+msgid "Migrate configuration to one file per object"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:116
+msgid "Write the ewp-config/ folder (one JSON file per row) from the database, rename ewp_configuration.json to ewp_configuration.legacy.json and store layout = per_object in the export settings. Importing sites must run a plugin version that reads ewp-config/ before this runs, otherwise they keep reading the stale single file. confirm must be true."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:117
+msgid "Outcome of the migration."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:125
+msgid "Import configuration files now"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:126
+msgid "Import the configuration folder (ewp-config/ or the legacy ewp_configuration.json) now instead of waiting for the next admin load. Rows are upserted by hash and rows this site imported before that the files no longer list are deleted, so confirm must be true."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:128
+msgid "Optional. Folder relative to wp-content. Defaults to the configured import path."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:129
+msgid "Optional, default true. Import even if the files did not change since the last import."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:132
+msgid "What was imported."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:181
+msgid "Configured layout: single or per_object."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:182
+msgid "Whether auto export is active (stored setting honoured, or enabled by the filter)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:183
+msgid "True when a stored Auto export setting is ignored until the settings page is saved again."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:184
+msgid "Content types covered by the export."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:185
+msgid "Absolute export folder, empty when none is configured."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:186
+msgid "Configured import folder, relative to wp-content."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:187
+msgid "Whether auto import is enabled."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:188
+msgid "Row files under ewp-config/ in the export folder."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:189
+msgid "Whether ewp_configuration.json exists in the export folder."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:190
+msgid "Whether ewp_configuration.legacy.json exists in the export folder."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:191
+msgid "Signature of the source imported last."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-config-sync-resource.php:192
+msgid "Rows this site imported last time (the only ones an import may delete)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:58
+msgid "EWP Content Portability"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:143
+msgid "Export custom content"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:144
+msgid "Export every row of one or more content types with their meta, keyed by row hash so the payload can be imported elsewhere as an upsert. Definitions (field groups, post types) and data rows alike."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:146
+msgid "Content type ids to export, comma separated on REST and the CLI."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:147
+msgid "json (default): the rows of the content types, keyed by row hash. php: PHP code that registers the exported field groups (ewp_fields), post types (ewp_post_types) and taxonomies (ewp_taxonomies); the answer is {code, skipped} where skipped lists the types without a PHP generator. page and per_page are ignored for php. REST encodes the json payload as a string."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:148
+msgid "method json only. single (default): one payload with every row. per_object: one file per row in the config sync layout (ewp-config/format.json plus ewp-config/{type}/{hash}.json, byte-identical to the auto export); the answer is {files: path => contents, types: type => rows}. The admin screen zips these files. page and per_page are ignored for per_object."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:149
+msgid "Command line only: write the payload to this path (default ./ewp-content-export.json, or ./ewp-content-export.php with method php). With layout per_object this is a folder (default ./ewp-content-export) that receives the ewp-config/ tree. Rows are streamed to the file in batches, so large tables do not have to fit in memory."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:150
+msgid "Optional. Export only this page (from 1) of every type; the payload then carries pagination (type => page, per_page, total, total_pages). Omit for every row. Ignored with the command line file output unless per_page is set too."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:151
+msgid "Optional. Rows per page and type for a paged export, 1-1000 (default 500 when page is given)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:158
+msgid "method php: the PHP file contents."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:159
+msgid "method php: requested content types without a PHP generator."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:160
+msgid "layout per_object: file path (starting with ewp-config/) => JSON contents."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:161
+msgid "layout per_object: content type => rows exported."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:172
+msgid "Import custom content"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:173
+msgid "Import rows into one content type, upserting by hash. Existing rows with the same hash are overwritten, so confirm must be true. On the command line pass the export file as the first argument."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:175
+msgid "The content type to import into."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:176
+msgid "Rows as produced by export (the value under the content type key)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:177
+msgid "Command line only: path to a JSON export file."
+msgstr ""
+
+#. translators: %s: file path
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:253
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:249
+#, php-format
+msgid "File not found: %s"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-portability-resource.php:257
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:254
+msgid "Invalid JSON in the import file."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:114
+msgid "the type inventory is global; REST serves each type under its own {prefix}/{type} routes"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:124
+msgid "List custom content types"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:125
+msgid "List every custom content type registered on this site with its statuses, required capability and field keys. Call this first: it tells you which content_type values and meta keys the other content abilities accept, so you never have to guess. Only types the current user may access are returned."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:132
+msgid "List custom content items"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:133
+msgid "List rows of one content type, newest first. Filter by status, title text or explicit ids. Leave with_meta off unless you need every stored value: titles and ids alone are much cheaper. Returns 50 items by default, 200 at most."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:140
+msgid "Query custom content items"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:141
+msgid "Search, filter, sort and page the rows of one content type with a DataViews view, including filters on meta values. Returns one page plus total and total_pages. Use list-items for a quick look; use this when you need meta filters, sorting or the total count."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:150
+msgid "Set the status of custom content items"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:151
+msgid "Change the status of up to 200 rows of a content type at once, through the normal save (save hooks fire per row). The status must be one reported by list-content-types for the type."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:159
+msgid "Get a custom content item"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:160
+msgid "Return one row of a content type by id, including every stored meta value. Use this after list-items when you need the full configuration of a single item."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:167
+msgid "Create a custom content item"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:168
+msgid "Create a new row of a content type. Meta keys must match the field keys reported by list-content-types, and every required field must be present. The status defaults to the content type first registered status."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:177
+msgid "Update a custom content item"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:178
+msgid "Update an existing row. This is a patch: only the meta keys you send are written, everything else is left untouched. Title and status keep their stored values when omitted."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:186
+msgid "Delete custom content items"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-resource.php:187
+msgid "Permanently delete rows of a content type together with all of their meta. This cannot be undone, so confirm must be true. Deleting a field library or post type definition removes it from the site immediately."
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:94
+#, php-format
+msgid "List %s items"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:95
+#, php-format
+msgid "List rows of %s, newest first, with their meta. Filter by status, title text or ids."
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:107
+#, php-format
+msgid "Query %s items"
+msgstr ""
+
+#. translators: %s: page title
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:108
+#, php-format
+msgid "One page of %s rows for a DataViews view (search, filters on columns and meta, sort, page, perPage), with total and total_pages."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:110
+msgid "Also return each row's admin list cells and row actions as HTML (rendered.cells, rendered.actions), as the legacy list shows them. Used by the DataViews admin list."
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:126
+#, php-format
+msgid "Get one %s item"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:127
+#, php-format
+msgid "Return one row of %s by id with every stored meta value; 404 when it does not exist."
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:142
+#, php-format
+msgid "Create a %s item"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:143
+#, php-format
+msgid "Create a row of %s. Meta keys must match its field library and every required field must be present."
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:152
+#, php-format
+msgid "Update a %s item"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:153
+#, php-format
+msgid "Patch a row of %s: only the title, status and meta keys sent are changed."
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:170
+#, php-format
+msgid "Save one section of a %s item"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:171
+#, php-format
+msgid "Save the fields of one metabox (\"section\") of a row of %s, as the tabbed edit layout does. Only keys of that metabox are accepted; the other fields are untouched."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:174
+msgid "Key of the metabox (section) being saved."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:175
+msgid "Values keyed by field key; only fields of the section. Sanitised by the field engine like the classic form."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:180
+msgid "Bound to the tabbed edit screen; WP-CLI and abilities use update for field patches."
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:185
+#, php-format
+msgid "Set the status of %s items"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:186
+#, php-format
+msgid "Change the status of up to 200 rows of %s through the normal save."
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:194
+#, php-format
+msgid "Delete %s items"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:195
+#, php-format
+msgid "Permanently delete rows of %s together with their meta."
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-content-type-rest-resource.php:196
+msgid "Ids of the items to delete, comma separated."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:52
+msgid "Field builder helpers"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:88
+msgid "renders admin form markup for the field builder and modal scripts"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:113
+msgid "Input name of the row being configured; the markup nests its inputs under it."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:116
+msgid "Row id whose stored values pre-fill the markup; 0 or \"new\" for a new row."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:117
+msgid "Selected type; empty returns an empty string."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:118
+msgid "Meta key holding the rows: awm_fields, or query_fields for search filters."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:122
+msgid "Field case settings"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:123
+msgid "Settings markup for one field case (input type) of a field group, pre-filled from the stored row."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:129
+msgid "Query type settings"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:130
+msgid "Settings markup for one query type of a search filter, pre-filled from the stored row."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:136
+msgid "Position settings"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:137
+msgid "Settings markup for one position type (post type, taxonomy, options page, …) of a field group."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:139
+msgid "Selected position type; empty returns an empty string."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:147
+msgid "PHP export of a field group"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:148
+msgid "Deprecated since 1.15.0, use the export operation with method=php. Highlighted PHP snippet that registers a UI-built field group through the matching awm_add_*_filter hook."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:149
+msgid "ewp_fields row id."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:157
+msgid "Map field options"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:158
+msgid "Google Maps browser key, default centre and map options for the admin map field (filter awm_map_options_func_filter)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:164
+msgid "Modal field form"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:165
+msgid "Rendered modal and field markup for a modal-type field, with its stored values."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:167
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:182
+msgid "Meta key of the modal field."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:168
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:183
+msgid "Where the field lives."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:169
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:184
+msgid "Post, term, user or content row id; unused for options."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:170
+msgid "Modal header title."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:171
+msgid "Modal identifier; defaults to the meta key."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:172
+msgid "Option page key for a direct lookup (option view)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:179
+msgid "Save modal field values"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:180
+msgid "Store the values of a modal-type field on the post, term, user, option or content row."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-field-builder-resource.php:185
+msgid "Values keyed by field."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:42
+msgid "EWP Custom Fields"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:43
+msgid "Create and inspect the custom field libraries that Extend WP injects into post types, taxonomies, users, options pages, the customizer and blocks."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:59
+msgid "field group"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:60
+msgid "field groups"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:63
+msgid "List the custom field groups configured on this site, newest first. Each group holds one or more fields and one or more positions saying where those fields appear. Turn with_meta on to see the field and position definitions themselves."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:64
+msgid "Return one field group with its complete field list, positions and usage type. Use this before updating a group so your patch keeps the parts you are not changing."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:65
+msgid "Create a custom field group. awm_fields lists the fields themselves, each needing a key, a label and a case (the field type). awm_positions says where they appear, each item needing a case such as post_type or options plus that position own settings. Call list-field-vocabulary first to see the valid case values, then flush nothing: the group is live immediately."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:66
+msgid "Update a field group. This is a patch, but awm_fields and awm_positions are stored whole: send the complete array for either one you change, or the fields you leave out are removed."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:67
+msgid "Permanently delete field groups. The fields stop being rendered immediately; values already saved against them stay in the database but become unreachable through the UI. Requires confirm: true."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:79
+msgid "List field vocabulary"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:80
+msgid "List every field type (case), input sub-type, position type and usage type this site accepts, each with the extra settings it takes. Call this before creating or updating a field group: it is the only way to know which case values are valid here, since other plugins can add their own."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:82
+msgid "vocabulary is an ability-only helper for agents"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:96
+msgid "awm_fields must contain at least one field, each with a key, a label and a case."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:107
+msgid "awm_positions must contain at least one position, otherwise the fields are never rendered."
+msgstr ""
+
+#. translators: %d: item position.
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:130
+#, php-format
+msgid "Field #%d has no key. Every field needs a unique meta key."
+msgstr ""
+
+#. translators: 1: field key, 2: comma separated valid cases.
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:138
+#, php-format
+msgid "Field \"%1$s\" has an invalid case. Valid cases: %2$s."
+msgstr ""
+
+#. translators: 1: item position, 2: comma separated valid cases.
+#: includes/classes/ewp-surfaces/resources/class-fields-resource.php:163
+#, php-format
+msgid "Position #%1$d has an invalid case. Valid cases: %2$s."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:84
+msgid "Read and write the EWP activity log."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:104
+msgid "Search log entries"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:105
+msgid "Search log entries with filters and pagination. Narrowing by date_from/date_to, owner or behaviour is cheap; a broad search_text across a wide date range is expensive because it scans every entry in the window. Data payloads come back truncated as data_preview - use the get-entry ability for the full payload of a specific entry. Defaults to the last 7 days and 50 entries."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:111
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:128
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:138
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:157
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:174
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:187
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:201
+msgid "logging is switched off, or AI access to the logs is disabled"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:117
+msgid "Get log statistics"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:118
+msgid "Summarise log volume over a date window: totals broken down by behaviour (error/success/warning), by level, and by owner. Use this to find out what is failing and which plugin owns it before running a detailed search. Cheaper than searching because it returns counts rather than entries. Defaults to the last 7 days."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:122
+msgid "Restrict the summary to a single owner slug."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:134
+msgid "List log vocabulary"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:135
+msgid "List every owner, action type and object type registered with the EWP Logger on this site, plus the valid behaviour and level values. Call this first when diagnosing an issue: it tells you which filter values actually exist here, so later searches use real terms instead of guesses. Cheap to call."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:145
+msgid "Get a single log entry"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:146
+msgid "Return one log entry by its log_id, including the complete untruncated data payload. This is the only ability that returns full payloads, so use it on the one or two entries that matter rather than in a loop. Pass the date (Y-m-d) of the entry when known to make the lookup much faster."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:148
+msgid "The log_id of the entry to fetch, taken from a search result."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:149
+msgid "The Y-m-d date of the entry, when known. Pins the lookup to one day file and is much faster."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:163
+msgid "Get request trace"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:164
+msgid "Return every log entry recorded during a single HTTP request or CLI command, oldest first, given its request_id. This is the most useful diagnostic step after finding an error: it shows everything that happened around the failure in the same request. Get a request_id from the search ability first."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:166
+msgid "The request identifier to trace, taken from a search result entry."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:180
+msgid "Run log retention cleanup"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:181
+msgid "Delete entries older than the configured retention period now, instead of waiting for the daily job. Pass months to override the retention period for this run only. Requires confirm: true."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:182
+msgid "Retention override in months; 0 keeps the configured value."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:194
+msgid "Delete log entries"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:195
+msgid "Permanently delete every entry matching the filters. With no filters this empties the log. Requires confirm: true (or --yes on the command line)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:207
+msgid "Write a log entry"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:208
+msgid "Write one entry to the EWP activity log. Use it to record what an automated task did, so the change is auditable next to everything else on the site. Call the logger list-vocabulary ability first to reuse an owner and action type that already exist here rather than inventing new ones. Set behaviour to error when recording a failure."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:212
+msgid "logging is switched off"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:220
+msgid "Diagnose an issue with AI"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:221
+msgid "Send a plain-language issue description plus a slice of the log to the core AI client and return its diagnosis, for the log viewer's Diagnose box."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:223
+msgid "What went wrong, in your own words."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:224
+msgid "Which entries to look at: the viewer's current filters, everything retained, or a lookback preset."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:231
+msgid "an interactive admin feature that spends AI tokens; the same context is available to agents through the read abilities"
+msgstr ""
+
+#. translators: %d: number of deleted entries
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:433
+#, php-format
+msgid "%d log entries deleted."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:556
+msgid "Start of the date range, as Y-m-d (d-m-Y accepted). Abilities default to 7 days ago; REST and the CLI are unbounded."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:557
+msgid "End of the date range, as Y-m-d (d-m-Y accepted). Abilities default to today."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:576
+msgid "Owner slug, or a list of them (comma separated on REST and the CLI). Use list-vocabulary for valid values."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:577
+msgid "Action type key, or a list of them."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:578
+msgid "Object type, e.g. post_type, taxonomy, user, option, custom_content, database, system."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:579
+msgid "Filter by outcome: error, success or warning (storage integers 0, 1, 2 also accepted). Use \"error\" to find failures."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:580
+msgid "Filter by log level."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:581
+msgid "Only entries recorded for this WordPress user ID."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:582
+msgid "Only entries about this object ID, or any of these IDs."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:583
+msgid "Only entries from this request. Prefer get-request-trace for full traces."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:584
+msgid "Free-text search across message, owner, action, data payload and user. Expensive over wide date ranges - narrow the dates first."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:585
+msgid "Viewer object filter as group:type, e.g. custom_content:ewp_fields."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:586
+msgid "Viewer object ids, comma separated."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:596
+msgid "Entries to return, 1-200. Defaults to 50."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:597
+msgid "Entries to skip, for paging."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:598
+msgid "Sort by date. Defaults to DESC (newest first)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:599
+msgid "Page number (REST paging alternative to offset)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:600
+msgid "Page size for REST paging; up to the storage ceiling of 10000."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:610
+msgid "Which plugin or subsystem the entry belongs to, for example filox or extend-wp."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:611
+msgid "A short machine readable action key, for example content_save or import_run."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:612
+msgid "A human readable one line summary of what happened."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:613
+msgid "Structured payload stored with the entry. Do not put credentials or personal data here."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:614
+msgid "Audience for the entry. Defaults to editor."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:615
+msgid "What the entry is about, for example post, term or custom_content."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-logger-resource.php:616
+msgid "Outcome of the action. Defaults to success."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-object-search-resource.php:46
+msgid "EWP Object Search"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-object-search-resource.php:77
+#: includes/classes/ewp-surfaces/resources/class-system-resource.php:44
+#: includes/classes/ewp-surfaces/resources/class-system-resource.php:75
+msgid "EWP System"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-object-search-resource.php:78
+#: includes/classes/ewp-surfaces/resources/class-system-resource.php:76
+msgid "Inspect what Extend WP provides on this site and clear its caches."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-object-search-resource.php:93
+msgid "Search objects by name"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-object-search-resource.php:94
+msgid "Find posts, terms or custom content rows by name and get lightweight {id, label, type} results. object_type is group:slug, e.g. post_type:post, taxonomy:category or custom_content:ewp_fields. Use it to resolve ids before calling an ability that needs one."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-object-search-resource.php:96
+msgid "group:slug, e.g. post_type:post, taxonomy:category, custom_content:ewp_fields."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-object-search-resource.php:97
+msgid "Text to match against the object name."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-object-search-resource.php:98
+msgid "Ids to leave out of the results."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-object-search-resource.php:99
+msgid "Ids to fetch directly instead of searching, e.g. to label saved values. Ids of another type are left out."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-object-search-resource.php:100
+msgid "Maximum results, 1 to 100. Defaults to 20."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-object-search-resource.php:101
+msgid "Also match meta values. Defaults to true."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:37
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:70
+msgid "EWP Options Portability"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:71
+msgid "Export and import the values stored on Extend WP options pages."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:84
+msgid "List exportable options pages"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:85
+msgid "List every Extend WP options page that can be exported, with its title and how many fields it holds. Call this first to learn the page keys the export ability expects."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:93
+msgid "Export options pages"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:94
+msgid "Export the stored values of one or more options pages as a portable payload, including the site URLs so an import elsewhere can rewrite them. The payload contains raw option values, so treat it as sensitive. Omit page_keys on the command line to export every page."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:96
+msgid "Page keys to export, as reported by list-pages."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:97
+msgid "Command line only: write the payload to this path (default ./ewp-options-export.json)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:108
+msgid "Import options pages"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:109
+msgid "Import an export payload back into this site, overwriting the stored option values. For abilities this runs as a dry run by default, which reports exactly what would change without writing anything; to write, set dry_run to false and confirm to true. On the command line pass the export file as the first argument."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:111
+msgid "An export payload produced by the export operation (a JSON string is accepted)."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:112
+msgid "Command line only: path to the JSON export file."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:113
+msgid "Report the changes without applying them. Abilities default to true; REST and the CLI default to false."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:114
+msgid "Keep the URLs from the source site instead of rewriting them to this one."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:115
+msgid "Command line only: path of a .json file (in an existing directory) to write a backup of the affected options to before importing. Not written on a dry run; refused on REST and abilities."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:116
+msgid "Must be true when dry_run is false on the ability surface."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:213
+msgid "backup_file is only accepted on the command line."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:224
+msgid "A valid export payload is required in data."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:230
+msgid "This import overwrites stored options. Pass confirm: true, or keep dry_run true to preview."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-options-resource.php:274
+msgid "No exportable option pages found."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-recently-seen-resource.php:50
+msgid "Recently seen"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-recently-seen-resource.php:84
+msgid "anonymous front-end view recorder; a command or ability has no visitor session to write to"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-recently-seen-resource.php:112
+msgid "Record a viewed post"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-recently-seen-resource.php:113
+msgid "Add a published post to the visitor's recently-seen list, kept in their PHP session per post type."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-recently-seen-resource.php:116
+msgid "The id of a published post."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-search-resource.php:38
+msgid "EWP Search Filters"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-search-resource.php:39
+msgid "Read the front-end search filters configured with Extend WP, including their shortcode and REST endpoint."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-search-resource.php:50
+msgid "search filter"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-search-resource.php:51
+msgid "search filters"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-search-resource.php:54
+msgid "List the front-end search filters configured on this site. Each row includes the shortcode that renders it and the REST endpoint that serves its results."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-search-resource.php:55
+msgid "Return one search filter with its display fields, query configuration, shortcode and REST endpoint."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-system-resource.php:84
+msgid "Get Extend WP site information"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-system-resource.php:85
+msgid "Summarise what Extend WP provides here: plugin and WordPress versions, the registered custom content types, the post types and taxonomies it registers, and whether logging and abilities are on. Cheap orientation call before doing anything else."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-system-resource.php:94
+msgid "Flush Extend WP caches"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-system-resource.php:95
+msgid "Clear the Extend WP transient caches and flush rewrite rules. Use this after changing definitions outside the normal save path, or when a new post type or field group is not showing up. Saving through the other abilities already flushes automatically, so this is rarely needed."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-typed-content-resource.php:122
+msgid "served by the generic content resource ({prefix}/{type} routes, wp ewp content --type=)"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-typed-content-resource.php:144
+#, php-format
+msgid "List %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-typed-content-resource.php:161
+#, php-format
+msgid "Get a %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-typed-content-resource.php:194
+#, php-format
+msgid "Create a %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-typed-content-resource.php:207
+#, php-format
+msgid "Update a %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-surfaces/resources/class-typed-content-resource.php:219
+#, php-format
+msgid "Delete %s"
+msgstr ""
+
+#. translators: %s: entity label.
+#: includes/classes/ewp-surfaces/resources/class-typed-content-resource.php:244
+#, php-format
+msgid "The %s id."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-typed-content-resource.php:262
+msgid "Administrative title shown in the wp-admin list."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-typed-content-resource.php:269
+msgid "Item status. Defaults to the first registered status on create."
+msgstr ""
+
+#. translators: 1: operation, 2: entity label.
+#: includes/classes/ewp-surfaces/resources/class-typed-content-resource.php:362
+#, php-format
+msgid "%1$s %2$s stored in the Extend WP custom content database."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:38
+msgid "EWP Post Types & Taxonomies"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:39
+msgid "Create and inspect the post types and taxonomies that Extend WP registers with WordPress from its own configuration."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:50
+msgid "post type"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:51
+msgid "post types"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:56
+msgid "List the post types Extend WP registers on this site. Each row includes the real registered name (prefix plus slug) and whether WordPress currently has it registered."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:57
+msgid "Return one post type definition with every setting: labels, supported features, connected taxonomies, template sources, meta inheritance and role access."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:58
+msgid "Create a post type. post_name is the slug, and the registered name becomes prefix_post_name, which WordPress limits to 20 characters. plural and singular are the labels. args lists the WordPress supports features such as title, editor and thumbnail. The post type is registered on the next request."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:59
+msgid "Update a post type definition. Changing post_name or prefix changes the registered post type name, which orphans content already saved under the old name, so change those only on a new post type."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:60
+msgid "Permanently delete post type definitions. WordPress stops registering the post type, and any posts stored under it become invisible in wp-admin although their rows remain. Requires confirm: true."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:67
+msgid "taxonomy"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:68
+msgid "taxonomies"
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:73
+msgid "List the taxonomies Extend WP registers on this site, with the real registered name and whether WordPress currently has it registered."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:74
+msgid "Return one taxonomy definition with its labels, connected post types, template source and meta inheritance."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:75
+msgid "Create a taxonomy. taxonomy_name is the slug and the registered name becomes prefix_taxonomy_name, limited to 32 characters. name is the plural label and label the singular one. post_types lists the post types it applies to. The taxonomy is registered on the next request."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:76
+msgid "Update a taxonomy definition. Changing taxonomy_name or prefix changes the registered taxonomy name and orphans existing terms, so change those only on a new taxonomy."
+msgstr ""
+
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:77
+msgid "Permanently delete taxonomy definitions. WordPress stops registering the taxonomy and its terms become unreachable in wp-admin. Requires confirm: true."
+msgstr ""
+
+#. translators: %s: meta key holding the slug.
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:99
+#, php-format
+msgid "%s cannot be empty."
+msgstr ""
+
+#. translators: %s: meta key holding the slug.
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:107
+#, php-format
+msgid "%s may only contain letters, numbers, spaces, dashes and underscores."
+msgstr ""
+
+#. translators: 1: resulting registered name, 2: character limit.
+#: includes/classes/ewp-surfaces/resources/class-wp-content-resource.php:120
+#, php-format
+msgid "The resulting name \"%1$s\" is longer than the %2$d character limit WordPress allows. Use a shorter slug or prefix."
+msgstr ""
+
+#: includes/classes/ewp-tabbed-layout/class-tabbed-layout.php:96
+msgid "General"
+msgstr ""
+
+#: includes/classes/ewp-tabbed-layout/class-tabbed-layout.php:116
+msgid "Add-ons"
+msgstr ""
+
+#. translators: %s: name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:288
+#, php-format
+msgid "Sidebar for %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:427
+#, php-format
+msgid "All %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:428
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:678
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:429
+#, php-format
+msgid "Update %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:432
+#, php-format
+msgid "Parent %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:433
+#, php-format
+msgid "Parent: %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:435
+#, php-format
+msgid "Popular %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:436
+#, php-format
+msgid "Update/remove %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:437
+#, php-format
+msgid "Select %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:680
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:681
+#, php-format
+msgid "View %s"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:683
+#, php-format
+msgid "No %s found"
+msgstr ""
+
+#. translators: %s: item / content type name
+#: includes/classes/ewp-wp-content/class-wp-content-installer.php:684
+#, php-format
+msgid "No %s in trash"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:127
+msgid "Post type"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:133
+msgid "Post type configuration"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:141
+msgid "User access configuration"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:165
+msgid "Taxonomy configuration"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:190
+msgid "Select user roles with full edit access"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:196
+msgid "Select user roles with restricted edit access "
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:212
+msgid "Post label"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:220
+#: includes/classes/ewp-wp-content/class-wp-content.php:336
+msgid "Name plural"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:226
+#: includes/classes/ewp-wp-content/class-wp-content.php:342
+msgid "Name singular"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:232
+#: includes/classes/ewp-wp-content/class-wp-content.php:348
+msgid "Registration prefix"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:237
+msgid "Has gallery"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:242
+msgid "Has children"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:247
+msgid "Is public"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:253
+msgid "Disable gutenburg"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:259
+msgid "Args"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:262
+msgid "title"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:263
+msgid "editor"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:264
+msgid "author"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:265
+msgid "thumbnail"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:266
+msgid "excerpt"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:267
+msgid "trackbacks"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:268
+msgid "custom-fields"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:269
+msgid "comments"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:270
+msgid "revisions"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:271
+msgid "page-attributes"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:272
+msgid "post-formats"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:278
+msgid "Attach taxonomies"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:288
+msgid "With front (taxonomy_label)"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:293
+#: includes/classes/ewp-wp-content/class-wp-content.php:360
+msgid "Archive template from"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:296
+msgid "Reuse the archive template of another post type or taxonomy. A theme file named archive-{post_type}.php always wins over this."
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:299
+msgid "Single template from"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:302
+msgid "Reuse the single template of another post type. A theme file named {post_type}.php always wins over this."
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:305
+msgid "Inherit meta boxes from post types"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:308
+msgid "Every meta box attached to the selected post types also shows up here, no need to edit each field library. Changes on the source apply instantly."
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:311
+msgid "Desription"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:328
+msgid "Taxonomy name"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:363
+msgid "Reuse the archive template of another post type or taxonomy. A theme file named taxonomy-{taxonomy_name}.php always wins over this."
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:366
+msgid "Template path"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:369
+msgid "if you create ewp_{taxonomy_name}.php it will be used. Otherwise use path (from plugins/ or themes/). If none archive.php will be used."
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:372
+msgid "Inherit meta boxes from taxonomies"
+msgstr ""
+
+#: includes/classes/ewp-wp-content/class-wp-content.php:375
+msgid "Every meta box attached to the selected taxonomies also shows up here, no need to edit each field library. Changes on the source apply instantly."
+msgstr ""
+
+#: includes/functions/library.php:708
+msgid "Register"
+msgstr ""
+
+#: templates/admin-view/config-sync-panel.php:22
+msgid "Auto export is currently inactive: save these settings again to enable it."
+msgstr ""
+
+#: templates/admin-view/config-sync-panel.php:28
+msgid "Migrate to per-object files"
+msgstr ""
+
+#: templates/admin-view/config-sync-panel.php:32
+msgid "Writes one file per object to the ewp-config folder and renames ewp_configuration.json to ewp_configuration.legacy.json. Update the plugin on every importing environment first."
+msgstr ""
+
+#: templates/admin-view/content-list.php:37
+msgid "Switch to the classic list"
+msgstr ""
+
+#: templates/admin-view/edit-post.php:50
+msgid "Add your title"
+msgstr ""
+
+#: templates/admin-view/export-preview.php:25
+msgid "Copy"
+msgstr ""
+
+#: templates/admin-view/export-preview.php:26
+msgid "Download"
+msgstr ""
+
+#: templates/admin-view/tabbed-layout-card.php:38
+msgid "Save changes"
+msgstr ""
+
+#: templates/admin-view/tabbed-layout.php:26
+msgid "Could not save. Try again."
+msgstr ""
+
+#: templates/admin-view/tabbed-layout.php:39
+msgid "More actions"
+msgstr ""
+
+#: templates/admin-view/update-box.php:45
+msgid "Row details"
+msgstr ""
+
+#: templates/fields/map.php:31
+msgid "Draw"
+msgstr ""
+
+#: templates/fields/map.php:32
+msgid "Undo last point"
+msgstr ""
+
+#: templates/fields/map.php:33
+msgid "Finish"
+msgstr ""
+
+#: templates/fields/map.php:34
+msgid "Clear"
+msgstr ""
+
+#: templates/fields/map.php:37
+msgid "Type to search"
+msgstr ""
+
+#: templates/fields/map.php:37
+msgid "Polygon tools"
+msgstr ""
+
+#: templates/fields/object-id-filter.php:31
+msgid "— Select type —"
+msgstr ""
+
+#: templates/fields/object-id-filter.php:39
+msgid "Select objects"
+msgstr ""
+
+#. translators: %d: minimum number of characters before search triggers
+#: templates/fields/object-id-filter.php:41
+#, php-format
+msgid "Type at least %d character to search."
+msgid_plural "Type at least %d characters to search."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/fields/repeater-actions.php:25
+msgid "Clone"
+msgstr ""
+
+#: templates/fields/repeater-actions.php:25
+msgid "Move up"
+msgstr ""
+
+#: templates/fields/repeater-actions.php:25
+msgid "Move down"
+msgstr ""
+
+#: templates/fields/repeater-actions.php:27
+msgid "Add"
+msgstr ""
+
+#: templates/frontend/search/result.php:14
+msgid "view more"
+msgstr ""
+
+#. translators: %1$s: current page, %2$s: total results
+#: templates/frontend/search/results_header.php:18
+#, php-format
+msgid "Showing %1$s of %2$s"
+msgstr ""
+
+#: templates/frontend/search/results_pagination.php:41
+msgid "« prev"
+msgstr ""
+
+#: templates/frontend/search/results_pagination.php:42
+msgid "next »"
+msgstr ""
+
+#: templates/settings.php:107
+msgid "Show results"
+msgstr ""
+
+#: assets/js/modules/ewp-dataviews-list.js:93
+msgid "from"
+msgstr ""
+
+#: assets/js/modules/ewp-dataviews-list.js:93
+msgid "to"
+msgstr ""
+
+#. translators: %d: number of items.
+#: assets/js/modules/ewp-dataviews-list.js:219
+#, js-format
+msgid "Permanently delete %d item? This cannot be undone."
+msgid_plural "Permanently delete %d items? This cannot be undone."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: status label.
+#: assets/js/modules/ewp-dataviews-list.js:273
+#, js-format
+msgid "Set status: %s"
+msgstr ""
+
+#: assets/js/modules/ewp-dataviews-list.js:289
+msgid "Delete items"
+msgstr ""
+
+#: assets/js/modules/ewp-dataviews-list.js:331
+msgid "The list could not be loaded."
+msgstr ""
+
+#. translators: %d: number of items.
+#: assets/js/modules/ewp-dataviews-list.js:351
+#, js-format
+msgid "%d item updated."
+msgid_plural "%d items updated."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of items.
+#: assets/js/modules/ewp-dataviews-list.js:355
+#, js-format
+msgid "%d item deleted."
+msgid_plural "%d items deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/modules/ewp-dataviews-list.js:359
+msgid "The action failed."
+msgstr ""
+
+#: assets/js/modules/ewp-dataviews-list/filter-widget.js:47
+msgid "Minimum"
+msgstr ""
+
+#: assets/js/modules/ewp-dataviews-list/filter-widget.js:47
+msgid "Maximum"
+msgstr ""
+
+#: assets/js/modules/ewp-dataviews-list/filter-widget.js:86
+msgid "Applies to"
+msgstr ""
+
+#: assets/js/modules/ewp-dataviews-list/filter-widget.js:101
+msgid "Apply"
+msgstr ""
