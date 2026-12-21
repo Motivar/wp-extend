@@ -181,7 +181,7 @@ class Extend_WP_Import_Export
    'handle' => 'extend-wp-import-export-style',
    'selector' => $selector,
    'type' => 'style',
-   'src' => EWP_PLUGIN_URL . 'assets/css/admin/ewp-import-export.min.css',
+   'src' => EWP_PLUGIN_URL . 'build/css/ewp-import-export.css',
    'version' => $version,
    'context' => 'admin',
   );

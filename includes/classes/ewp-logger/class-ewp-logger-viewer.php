@@ -392,7 +392,7 @@ class EWP_Logger_Viewer
             'handle'       => 'ewp-log-viewer-style',
             'selector'     => '.ewp-log-viewer-wrap',
             'type'         => 'style',
-            'src'          => EWP_PLUGIN_URL . 'assets/css/admin/ewp-log-viewer.min.css',
+            'src'          => EWP_PLUGIN_URL . 'build/css/ewp-log-viewer.css',
             'version'      => '1.0.0',
             'context'      => 'admin',
         ];

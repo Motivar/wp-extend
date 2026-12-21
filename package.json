@@ -1,16 +1,17 @@
 {
   "name": "wp-extend",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "description": "library to include for wordpress developers with easy meta handling",
   "main": "index.js",
   "directories": {
     "lib": "lib"
   },
   "scripts": {
-    "build": "wp-scripts build",
+    "build": "wp-scripts build && npm run build:admin-css",
     "start": "wp-scripts start",
-    "build:css": "sass --style=compressed --no-source-map assets/css/admin/ewp-admin-ui.scss:assets/css/admin/ewp-admin-ui.min.css assets/css/global/ewp-debug.scss:assets/css/global/ewp-debug.min.css assets/css/admin/ewp-list-table.scss:assets/css/admin/ewp-list-table.min.css assets/css/admin/ewp-import-export.scss:assets/css/admin/ewp-import-export.min.css assets/css/admin/ewp-tabbed-layout.scss:assets/css/admin/ewp-tabbed-layout.min.css assets/css/global/awm-global-style.scss:assets/css/global/awm-global-style.min.css assets/css/global/awm-global-functional.scss:assets/css/global/awm-global-functional.min.css assets/css/global/awm-global-look.scss:assets/css/global/awm-global-look.min.css",
-    "test:js": "wp-scripts test-unit-js assets/js"
+    "build:css": "sass --style=compressed --no-source-map assets/css/global/ewp-debug.scss:assets/css/global/ewp-debug.min.css assets/css/global/awm-global-style.scss:assets/css/global/awm-global-style.min.css assets/css/global/awm-global-functional.scss:assets/css/global/awm-global-functional.min.css assets/css/global/awm-global-look.scss:assets/css/global/awm-global-look.min.css",
+    "test:js": "wp-scripts test-unit-js assets/js",
+    "build:admin-css": "node tools/build-admin-css.js"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +25,11 @@
     "slim-select": "^2.4.0"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^30.7.0"
+    "@wordpress/scripts": "^30.7.0",
+    "postcss": "^8.4.0",
+    "postcss-discard-comments": "^9.0.8",
+    "postcss-normalize-whitespace": "^9.0.8",
+    "postcss-selector-parser": "^7.2.1",
+    "tailwindcss": "^3.4.17"
   }
 }

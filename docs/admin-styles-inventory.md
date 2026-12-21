@@ -1,6 +1,6 @@
 # Admin and front-end assets inventory
 
-Phase 0 of "Tailwind in Extend WP admin": a snapshot of every stylesheet and script Extend WP ships, where it
+Phase 0 of "Tailwind in Extend WP admin" (as of 1.20.0; since 1.21.0 the admin stylesheets are built into `build/css/`, see [admin-tailwind.md](admin-tailwind.md)): a snapshot of every stylesheet and script Extend WP ships, where it
 loads (as of 1.20.0), who depends on it, the styling variants in play and the screens to screenshot before and
 after a change. Sizes are the files on disk (uncompressed). Since 1.20.0 every asset below is declared to the
 Dynamic Asset Loader ([dynamic-asset-loader.md](dynamic-asset-loader.md)); the plugin's own declarations live in

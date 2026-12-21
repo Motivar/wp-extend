@@ -377,7 +377,7 @@ class EWP_Gallery_Meta_Box
             'handle'   => 'awm-media-field-style',
             'selector' => '.awm-media-field',
             'type'     => 'style',
-            'src'      => EWP_PLUGIN_URL . 'assets/css/admin/awm-media-field.css',
+            'src'      => EWP_PLUGIN_URL . 'build/css/awm-media-field.css',
             'version'  => $version,
             'context'  => 'admin',
         );

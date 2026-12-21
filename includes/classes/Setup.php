@@ -72,12 +72,13 @@ class Setup
   /*asset declarations: AWM_Meta::init() registers them, so they load first*/
   require_once 'class-asset-screen-matcher.php';
   require_once 'ewp-assets/class-frontend-styles.php';
+  require_once 'ewp-assets/class-admin-scope.php';
   require_once 'ewp-assets/class-core-assets.php';
   require_once 'class-extend-wp.php';
   /*prepared-statement layer (EWP\Db) used by AWM_DB_Creator's row CRUD*/
   require_once 'ewp-db/init.php';
   require_once 'awm-db/class-db-creator.php';
-  /*options-page admin look (body.ewp-admin-ui + ewp-admin-ui.min.css); needs AWM_Meta's options registry, so after class-extend-wp.php*/
+  /*options-page admin look (body.ewp-admin-ui + build/css/ewp-admin-ui.css); needs AWM_Meta's options registry, so after class-extend-wp.php*/
   if (!$front_end) {
    require_once 'ewp-admin-ui/class-ewp-admin-ui.php';
   }
