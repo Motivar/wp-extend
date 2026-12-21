@@ -235,6 +235,18 @@ class AWMModalField {
 		const saveBtn = overlay.querySelector('.awm-modal-save');
 		const s = this.strings;
 
+		this.clearError(overlay);
+
+		const invalid = this.findInvalidField(overlay);
+		if (invalid) {
+			this.showError(overlay, invalid.validationMessage || s.required || 'Please fill in the required fields.');
+			invalid.focus();
+			if (typeof invalid.reportValidity === 'function') {
+				invalid.reportValidity();
+			}
+			return;
+		}
+
 		if (saveBtn) {
 			saveBtn.disabled = true;
 			saveBtn.textContent = s.saving || 'Saving…';
@@ -299,7 +311,117 @@ class AWMModalField {
 			saveBtn.textContent = s.save || 'Save';
 		}
 
-		alert(error.message || s.error || 'Save failed');
+		const message = instance.parseErrorMessage(error) || s.error || 'Save failed';
+
+		// Let the reset button paint before the message is shown.
+		window.requestAnimationFrame(() => {
+			if (overlay && overlay.isConnected) {
+				instance.showError(overlay, message);
+				return;
+			}
+			alert(message);
+		});
+	}
+
+	/**
+	 * Extract a readable message from an error (WP_Error REST body as JSON string/object).
+	 *
+	 * awm_ajax_call passes {status, message: raw responseText, options}; message is
+	 * usually the JSON body of a WP_Error ({code, message, data}).
+	 *
+	 * @param {object|string} error Error object or string
+	 * @return {string}             Readable message, empty string when none found
+	 */
+	parseErrorMessage(error) {
+		let source = error;
+		if (error && typeof error === 'object') {
+			source = error.message || error.responseText || error.body || '';
+		}
+
+		if (source && typeof source === 'object') {
+			return typeof source.message === 'string' ? source.message : '';
+		}
+
+		if (typeof source !== 'string' || source === '') {
+			return '';
+		}
+
+		try {
+			const parsed = JSON.parse(source);
+			if (parsed && typeof parsed === 'object') {
+				return typeof parsed.message === 'string' ? parsed.message : '';
+			}
+			if (typeof parsed === 'string') {
+				return parsed;
+			}
+		} catch (e) {
+			// Not JSON: plain text message.
+		}
+
+		return source;
+	}
+
+	/**
+	 * Find the first invalid field in the modal body (native validity or blank required value).
+	 *
+	 * @param {HTMLElement} overlay Modal overlay element
+	 * @return {HTMLElement|null}   First invalid field or null
+	 */
+	findInvalidField(overlay) {
+		const fields = overlay.querySelectorAll(
+			'.awm-modal-body input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]), ' +
+			'.awm-modal-body textarea, ' +
+			'.awm-modal-body select'
+		);
+
+		for (const field of fields) {
+			if (field.disabled) {
+				continue;
+			}
+			const blank = field.required && typeof field.value === 'string' && field.value.trim() === '';
+			if (blank || !field.checkValidity()) {
+				return field;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Show an inline error notice at the top of the modal body (element is created once and reused).
+	 *
+	 * @param {HTMLElement} overlay Modal overlay element
+	 * @param {string}      message Error text
+	 * @return {void}
+	 */
+	showError(overlay, message) {
+		let notice = overlay.querySelector('.awm-modal-error');
+		if (!notice) {
+			notice = document.createElement('div');
+			notice.className = 'awm-modal-error notice notice-error';
+			notice.setAttribute('role', 'alert');
+			const body = overlay.querySelector('.awm-modal-body');
+			if (!body) {
+				alert(message);
+				return;
+			}
+			body.insertBefore(notice, body.firstChild);
+		}
+		notice.textContent = message;
+		notice.hidden = false;
+	}
+
+	/**
+	 * Clear the inline error notice.
+	 *
+	 * @param {HTMLElement} overlay Modal overlay element
+	 * @return {void}
+	 */
+	clearError(overlay) {
+		const notice = overlay ? overlay.querySelector('.awm-modal-error') : null;
+		if (notice) {
+			notice.textContent = '';
+			notice.hidden = true;
+		}
 	}
 
 	/**
@@ -372,6 +494,7 @@ class AWMModalField {
 			return;
 		}
 
+		this.clearError(overlay);
 		overlay.classList.remove('ewp-ai-modal--visible');
 
 		setTimeout(() => {
