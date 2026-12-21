@@ -1,16 +1,25 @@
-.awm-needed>label span:not(.awm-radio-label)::after {
-    color: red;
-    content: " *";
+@import "parts";
+
+@include ewp-functional {
+    .awm-needed>label span:not(.awm-radio-label)::after {
+        color: red;
+        content: " *";
+    }
 }
 
+@include ewp-look {
 .awm-form-error.awm-meta-field {
     background: rgba(255, 0, 0, 0.2);
 }
-
-.awm_no_show {
-    display: none !important;
 }
 
+@include ewp-functional {
+    .awm_no_show {
+        display: none !important;
+    }
+}
+
+@include ewp-look {
 .awm-meta-field {
     position: relative;
     width: 100%;
@@ -51,14 +60,19 @@
 .awm-lowercase {
     text-transform: lowercase !important;
 }
+}
 
 .ss-content 
 {
-    &.ss-open-above,
-    &.ss-open-below{
-    z-index:999999999999;
+    @include ewp-functional {
+        &.ss-open-above,
+        &.ss-open-below{
+        z-index:999999999999;
+        }
     }
-    .ss-list .ss-option {
-    padding: 10px !important;
-}
+    @include ewp-look {
+        .ss-list .ss-option {
+        padding: 10px !important;
+        }
+    }
 }

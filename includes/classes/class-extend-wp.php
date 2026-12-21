@@ -27,14 +27,14 @@ class AWM_Meta
          */
         define('AWM_JQUERY_LOAD', apply_filters('awm_jquery_load_filter', true));
 
+        // Every stylesheet/script of the plugin is declared to the Dynamic Asset Loader (docs/admin-styles-inventory.md).
+        (new \EWP\Assets\Core_Assets())->register();
         // Register modal field assets early (before Dynamic Asset Loader collects at init priority 1)
         add_filter('ewp_register_dynamic_assets', array($this, 'register_modal_field_assets'));
         add_filter('ewp_register_dynamic_assets', array($this, 'register_calendar_assets'));
         add_filter('ewp_register_dynamic_assets', array($this, 'register_content_form_assets'));
 
         add_action('init', array($this, 'awm_init'), 10);
-        add_action('wp_enqueue_scripts', array($this, 'enqueue_styles_script'), 10);
-        add_action('admin_enqueue_scripts', array($this, 'admin_enqueue_styles_scripts'), 10);
         add_action('add_meta_boxes', array($this, 'awm_add_post_meta_boxes'), 10, 2);
         add_action('admin_init', array($this, 'awm_admin_post_columns'), 10);
         add_action('admin_menu', array($this, 'awm_admin_terms_columns'), 10);
@@ -174,98 +174,11 @@ class AWM_Meta
 
 
     /**
-     * admin enqueue scripts and styles
-     */
-    public function admin_enqueue_styles_scripts()
-    {
-        wp_enqueue_script('jquery-ui-datepicker');
-        wp_enqueue_style('jquery-ui-awm');
-        wp_enqueue_style('awm-admin-style');
-        wp_enqueue_style('awm-global-style');
-        wp_enqueue_script('awm-global-script');
-        wp_enqueue_script('awm-admin-script');
-        wp_enqueue_script('awm-dynamic-block-events');
-
-
-        // Only load delete confirmation script when custom list tables are active
-        if ($this->is_custom_list_table_page()) {
-            wp_enqueue_script('awm-delete-confirmation');
-            
-            // Localize script with translatable strings
-            wp_localize_script(
-                'awm-delete-confirmation',
-                'awmDeleteConfirmationL10n',
-                array(
-                    'singleDeleteMessage' => __('Are you sure you want to delete this item? This action cannot be undone.', 'extend-wp'),
-                    'bulkDeleteMessage' => __('Are you sure you want to delete the selected items? This action cannot be undone and will permanently remove all selected data.', 'extend-wp'),
-                    'noItemsSelectedMessage' => __('Please select at least one item to delete.', 'extend-wp')
-                )
-            );
-        }
-    }
-
-    /**
-     * enquee scripts and styles
-     */
-    public function enqueue_styles_script()
-    {
-        // The datepicker is no longer enqueued here: register_calendar_assets() hands it to the
-        // Dynamic Asset Loader, which loads it only when a .awm_cl_date field is in the DOM.
-        wp_enqueue_style('awm-global-style');
-        wp_enqueue_script('awm-global-script');
-    }
-
-    /**
-     * Check if current admin page is a custom list table page
-     * 
-     * @return bool True if on a custom list table page, false otherwise
-     */
-    private function is_custom_list_table_page()
-    {
-        // Check if we're in admin area
-        if (!is_admin()) {
-            return false;
-        }
-
-        // Get current page parameter
-        $current_page = isset($_GET['page']) ? sanitize_text_field($_GET['page']) : '';
-        
-        if (empty($current_page)) {
-            return false;
-        }
-
-        // Get all registered custom lists
-        /**
-         * Filters the registered custom list views (custom content list table pages).
-         *
-         * @since 1.0.0
-         *
-         * @param array $custom_lists Custom list definitions keyed by page slug. Default empty array.
-         */
-        $custom_lists = apply_filters('awm_custom_lists_view_filter', array());
-        
-        if (empty($custom_lists)) {
-            return false;
-        }
-
-        // Check if current page matches any custom list ID or form page
-        foreach ($custom_lists as $list_id => $list_config) {
-            // Check for main list page or form page (list_id + '_form')
-            if ($current_page === $list_id || $current_page === $list_id . '_form') {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
      * init function
      */
     public function awm_init()
     {
 
-        $this->register_script_styles();
         $this->add_nonce_action();
     }
 
@@ -285,72 +198,6 @@ class AWM_Meta
              */
             do_action('awm_form_action');
         }
-    }
-
-    /**
-     * register scripts and styles
-     */
-    private function register_script_styles()
-    {
-        $version = AWM_ASSET_VERSION;
-        wp_register_style('awm-global-style', EWP_PLUGIN_URL . 'assets/css/global/awm-global-style.min.css', false, $version);
-        wp_register_style('awm-admin-style', EWP_PLUGIN_URL . 'assets/css/admin/awm-admin-style.min.css', false, $version);
-
-        wp_register_script('awm-global-script', EWP_PLUGIN_URL . 'build/global/awm-global-script.js', array(), $version, true);
-
-        // Get wp_editor args for JavaScript use
-        $wp_editor_args = awm_get_wp_editor_args('', '', '');
-
-        // Spinner HTML template - filterable for customization
-        /**
-         * Filters the AJAX spinner HTML localized to `awmGlobals.spinnerHtml`.
-         *
-         * @since 1.0.0
-         *
-         * @param string $spinner_html Spinner markup.
-         */
-        $spinner_html = apply_filters(
-            'awm_spinner_html',
-            '<div class="awm-ajax-spinner"><div class="bounce1"></div><div class="bounce2"></div><div class="bounce3"></div></div>'
-        );
-
-        wp_localize_script('awm-global-script', 'awmGlobals', array(
-            'strings' => array(
-                'placeholderText' => __('Select Value', 'extend-wp'), 
-                'noResults' => __('No results', 'extend-wp'), 
-                'searchText' => __('Search', 'extend-wp')
-            ), 
-            'url' => esc_url(home_url()),
-            'nonce' => wp_create_nonce('wp_rest'),
-            'buildUrl' => esc_url(EWP_PLUGIN_URL . 'build/'),
-            'wpEditorArgs' => $wp_editor_args,
-            'spinnerHtml' => $spinner_html
-        ));
-
-        // Register module scripts for lazy loading (bundled via webpack)
-        wp_register_script('awm-tinymce-module', EWP_PLUGIN_URL . 'build/modules/awm-tinymce-module.js', array(), $version, true);
-        wp_register_script('awm-repeater-module', EWP_PLUGIN_URL . 'build/modules/awm-repeater-module.js', array(), $version, true);
-        wp_register_script('awm-forms-module', EWP_PLUGIN_URL . 'build/modules/awm-forms-module.js', array(), $version, true);
-        wp_register_script('awm-inputs-module', EWP_PLUGIN_URL . 'build/modules/awm-inputs-module.js', array(), $version, true);
-
-        wp_register_script('awm-admin-script', EWP_PLUGIN_URL . 'build/admin/awm-admin-script.js', array('awm-global-script'), $version, true);
-        wp_register_style('jquery-ui-awm', EWP_PLUGIN_URL . 'assets/css/global/jquery-ui.min.css');
-        // Enqueue delete confirmation script for admin pages
-        wp_register_script(
-            'awm-delete-confirmation',
-            EWP_PLUGIN_URL . '/assets/js/class-delete-confirmation.js',
-            array(), // No dependencies - pure vanilla JS
-            $version,
-            true // Load in footer
-        );
-        // Register dynamic block events handler for admin area
-        wp_register_script(
-            'awm-dynamic-block-events',
-            EWP_PLUGIN_URL . '/assets/js/admin/class-dynamic-block-events.js',
-            array(), // No dependencies - pure vanilla JS
-            $version,
-            true // Load in footer
-        );
     }
 
     /**

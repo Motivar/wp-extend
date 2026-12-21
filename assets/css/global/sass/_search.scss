@@ -1,4 +1,7 @@
+@import "parts";
+
 .ewp-search-terms-display {
+    @include ewp-look {
     .ewp-search-term-wrapper {
         display: inline-grid;
         grid-template-columns: auto auto;
@@ -11,9 +14,12 @@
             cursor: pointer;
         }
     }
+    }
+    @include ewp-functional {
     .ewp-search-pagination{
         &:empty{
             display: none;
         }
+    }
     }
 }

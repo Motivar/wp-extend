@@ -32,9 +32,7 @@ class EWP_Recently_Seen_UTIL
         self::$post_types= $this->post_types();
         
         // Register scripts early in the WordPress init process
-        add_action('init', array($this, 'registerScripts'), 0);
         // Add frontend scripts when appropriate
-        add_action('wp_enqueue_scripts', array($this, 'addScripts'), 10);
         // POST ewp/v1/recently-seen/{id} is generated from EWP\Surfaces\Resources\Recently_Seen_Resource over record().
         add_filter('ewp_surfaces_resources', [$this, 'register_resource']);
         // Initialize session handling early in the WordPress init process
@@ -139,51 +137,30 @@ class EWP_Recently_Seen_UTIL
     }
 
     /**
-     * Registers JavaScript files needed for the Recently Seen functionality
-     * Registers scripts but does not enqueue them (enqueuing happens in addScripts)
-     * 
-     * @see addScripts() For script enqueuing logic
+     * Whether the recently-seen script loads: a single view of a configured post type
+     * (the `condition` of the `ewp-recently-seen` asset declared in EWP\Assets\Core_Assets).
+     *
+     * @return bool
      */
-    public function registerScripts()
+    public static function should_load()
     {
-        $version = 0.02;
-        wp_register_script('ewp-recently-seen', EWP_PLUGIN_URL . 'assets/js/public/ewp-recently.js', array(), $version, true);
+        return !empty(self::$post_types) && is_singular() && in_array(get_post_type(), self::$post_types);
     }
+
     /**
-     * Conditionally enqueues scripts for the Recently Seen functionality
-     * Only enqueues the script if:
-     * 1. recently_seen settings exist in dev_settings
-     * 2. We're on a single view of a post type
-     * 3. The current post type is configured in recently_seen settings
-     * 
-     * Also passes necessary data to JavaScript via wp_localize_script
+     * Data passed to the script as `ewpRecentlySeen`.
+     *
+     * @return array `objectName` and `data` for wp_localize_script().
      */
-    public function addScripts()
+    public static function script_data()
     {
-        // Check if recently_seen has values in dev settings
-        if (empty(self::$post_types)) {
-            return;
-        }
-        
-        // Check if we are on a single post view
-        if (!is_singular()) {
-            return;
-        }
-
-        // Get current post type
-        $current_post_type = get_post_type();
-
-        // Check if current post type is in the recently_seen configuration
-        if (in_array($current_post_type, self::$post_types)) {
-            // Enqueue the previously registered script
-            wp_enqueue_script('ewp-recently-seen');
-            
-            // Pass data to JavaScript for use in tracking recently seen items
-          wp_localize_script('ewp-recently-seen', 'ewpRecentlySeen', array(
-                'id' => get_the_ID(),
-                'post_type' => $current_post_type
-            ));
-        }
+        return array(
+            'objectName' => 'ewpRecentlySeen',
+            'data'       => array(
+                'id'        => get_the_ID(),
+                'post_type' => get_post_type(),
+            ),
+        );
     }
 
 }

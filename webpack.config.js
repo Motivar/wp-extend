@@ -44,6 +44,27 @@ class EmitVersionPhpPlugin {
 }
 
 /**
+ * Webpack plugin that drops the stylesheets of the `modules/awm-inputs-module` and
+ * `modules/awm-object-id-filter-module` entries. They duplicate the lazy chunks' own CSS
+ * (build/awm-inputs-module.css, build/awm-object-id-filter-module.css), which is what the chunk
+ * loader requests; nothing references the copies under build/modules/.
+ */
+class DropDuplicateModuleCssPlugin {
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap('DropDuplicateModuleCssPlugin', (compilation) => {
+      compilation.hooks.processAssets.tap(
+        { name: 'DropDuplicateModuleCssPlugin', stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL },
+        () => {
+          Object.keys(compilation.assets)
+            .filter((name) => /^modules\/(awm-inputs-module|awm-object-id-filter-module)(-rtl)?\.css$/.test(name))
+            .forEach((name) => compilation.deleteAsset(name));
+        }
+      );
+    });
+  }
+}
+
+/**
  * Build an entries object by scanning a folder.
  * Adds every .js file as: '<prefix>/<basename>': absolutePath
  * 
@@ -67,6 +88,7 @@ module.exports = {
   plugins: [
     ...(defaultConfig.plugins || []),
     new EmitVersionPhpPlugin(),
+    new DropDuplicateModuleCssPlugin(),
     // Swap DataViews' filter popover widget for ours (the original is imported back with `?ewp-original`).
     new webpack.NormalModuleReplacementPlugin(
       /[\\/]@wordpress[\\/]dataviews[\\/]build-module[\\/]components[\\/]dataviews-filters[\\/]search-widget\.js$/,
