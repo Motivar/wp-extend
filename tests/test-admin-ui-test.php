@@ -1,7 +1,7 @@
 <?php
 /**
  * EWP_Admin_UI: which admin screens get the options-page look
- * (`body.ewp-admin-ui` + ewp-admin-ui.min.css).
+ * (`body.ewp-admin-ui` + build/css/ewp-admin-ui.css).
  */
 
 class Test_Admin_UI extends WP_UnitTestCase

@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 
 /**
  * The Extend WP admin look, in two scopes, both styled by
- * assets/css/admin/ewp-admin-ui.min.css:
+ * build/css/ewp-admin-ui.css:
  *
  * - `ewp-admin-ui` on every options page rendered by templates/settings.php
  *   (registered through `awm_add_options_boxes_filter` without an
@@ -94,7 +94,7 @@ class EWP_Admin_UI
 
     /**
      * Filter whether an admin screen gets the Extend WP admin look
-     * (`body.ewp-admin-ui` and ewp-admin-ui.min.css).
+     * (`body.ewp-admin-ui` and build/css/ewp-admin-ui.css).
      *
      * @param bool      $enabled True on options pages rendered by
      *                           templates/settings.php, false elsewhere.
@@ -127,7 +127,7 @@ class EWP_Admin_UI
 
     /**
      * Filter whether an admin screen's Extend WP fields get the compact field
-     * look (`body.ewp-admin-ui-fields` and ewp-admin-ui.min.css).
+     * look (`body.ewp-admin-ui-fields` and build/css/ewp-admin-ui.css).
      *
      * @param bool      $enabled True on post, term and user edit screens
      *                           (screen base `post`, `term`, `edit-tags`,
