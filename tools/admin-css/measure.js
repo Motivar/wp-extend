@@ -18,26 +18,26 @@ const G = 'assets/css/global/';
 const FILES = {
   'awm-global-style': [G + 'awm-global-style.min.css', G + 'awm-global-style.min.css'],
   'jquery-ui-awm': [G + 'jquery-ui.min.css', G + 'jquery-ui.min.css'],
-  'awm-admin-style': [A + 'awm-admin-style.min.css', 'build/css/awm-admin-style.css'],
-  // Registered only since the conversion: loads nowhere until a screen depends on it (it is 0 bytes on every screen type below).
-  'ewp-admin-tailwind': [null, null],
-  'ewp-list-table': [A + 'ewp-list-table.min.css', 'build/css/ewp-list-table.css'],
-  'extend-wp-import-export-style': [A + 'ewp-import-export.min.css', 'build/css/ewp-import-export.css'],
-  'ewp-log-viewer-style': [A + 'ewp-log-viewer.min.css', 'build/css/ewp-log-viewer.css'],
-  'ewp-admin-ui': [A + 'ewp-admin-ui.min.css', 'build/css/ewp-admin-ui.css'],
-  'awm-modal-field-style': [A + 'awm-modal-field.css', 'build/css/awm-modal-field.css'],
-  'awm-media-field-style': [A + 'awm-media-field.css', 'build/css/awm-media-field.css'],
-  'awm-object-id-filter-style': [A + 'awm-object-id-filter.css', 'build/css/awm-object-id-filter.css'],
-  'ewp-tabbed-layout-style': [A + 'ewp-tabbed-layout.min.css', 'build/css/ewp-tabbed-layout.css'],
+  'awm-admin-style': ['build/css/awm-admin-style.css', 'build/css/awm-admin-style.css'],
+  // 1.22.0: a dependency of ewp-admin-ui, so it loads on options pages / field screens only (new on those screens, absent before).
+  'ewp-admin-tailwind': [null, 'build/css/ewp-admin-tailwind.css'],
+  'ewp-list-table': ['build/css/ewp-list-table.css', 'build/css/ewp-list-table.css'],
+  'extend-wp-import-export-style': ['build/css/ewp-import-export.css', 'build/css/ewp-import-export.css'],
+  'ewp-log-viewer-style': ['build/css/ewp-log-viewer.css', 'build/css/ewp-log-viewer.css'],
+  'ewp-admin-ui': ['build/css/ewp-admin-ui.css', 'build/css/ewp-admin-ui.css'],
+  'awm-modal-field-style': ['build/css/awm-modal-field.css', 'build/css/awm-modal-field.css'],
+  'awm-media-field-style': ['build/css/awm-media-field.css', 'build/css/awm-media-field.css'],
+  'awm-object-id-filter-style': ['build/css/awm-object-id-filter.css', 'build/css/awm-object-id-filter.css'],
+  'ewp-tabbed-layout-style': ['build/css/ewp-tabbed-layout.css', 'build/css/ewp-tabbed-layout.css'],
 };
 const SCREENS = {
   'Plain admin page (Dashboard)': [],
-  'Options page (Extend WP settings)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui'],
-  'Post edit screen': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui'],
-  'Filox booking edit (post edit + modal, media, object filter)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'awm-modal-field-style', 'awm-media-field-style', 'awm-object-id-filter-style'],
-  'Log viewer page': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'ewp-log-viewer-style'],
-  'Import / export page': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'extend-wp-import-export-style'],
-  'Tabbed edit layout (field groups form)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'ewp-tabbed-layout-style'],
+  'Options page (Extend WP settings)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'ewp-admin-tailwind'],
+  'Post edit screen': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'ewp-admin-tailwind'],
+  'Filox booking edit (post edit + modal, media, object filter)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'ewp-admin-tailwind', 'awm-modal-field-style', 'awm-media-field-style', 'awm-object-id-filter-style'],
+  'Log viewer page': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'ewp-admin-tailwind', 'ewp-log-viewer-style'],
+  'Import / export page': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'ewp-admin-tailwind', 'extend-wp-import-export-style'],
+  'Tabbed edit layout (field groups form)': ['awm-global-style', 'jquery-ui-awm', 'awm-admin-style', 'ewp-admin-ui', 'ewp-admin-tailwind', 'ewp-tabbed-layout-style'],
 };
 
 /**

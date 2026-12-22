@@ -4,7 +4,7 @@ Tags: custom fields, meta boxes, options pages, custom tables, developer
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.21.0
+Stable tag: 1.22.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ No other data leaves your site.
 Field groups, post types and taxonomies can be built from the admin. Custom content tables and the REST / WP-CLI / Abilities surfaces are meant for developers.
 
 == Changelog ==
+
+= 1.22.0 =
+* Options pages and Extend WP fields in the WordPress look (40px controls, 8px cards, switches, clone button on repeater rows); follows the admin colour scheme.
 
 = 1.21.0 =
 * Admin styles are built with Tailwind 3.4 into build/css and scoped under `.ewp-admin` (no visual change); `--ewp-*` design tokens and `ewp-ui-*` components.

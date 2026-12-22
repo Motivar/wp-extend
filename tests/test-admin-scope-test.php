@@ -62,6 +62,7 @@ class Test_Admin_Scope extends WP_UnitTestCase
             $this->assertTrue(wp_style_is($handle, 'registered'), $handle . ' stays registered');
         }
         $this->assertContains('awm-admin-style', wp_styles()->registered['ewp-admin-ui']->deps, 'ewp-admin-ui keeps its dependency');
+        $this->assertContains('ewp-admin-tailwind', wp_styles()->registered['ewp-admin-ui']->deps, 'ewp-admin-ui pulls in the tokens and components (1.22.0)');
         foreach (self::BUILT as $file) {
             $path = awm_path . 'build/css/' . $file;
             $this->assertFileExists($path);

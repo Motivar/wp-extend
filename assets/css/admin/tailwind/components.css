@@ -1,46 +1,53 @@
 /*
- * Shared admin components, `ewp-ui-*`, built on the `--ewp-*` tokens. They carry today's Extend WP look
- * (52px fields, radius 10 / 20, #1f2340 ink) and are opt-in: no existing markup uses them yet, so adding
- * them changes nothing on screen. Modifiers use BEM (`ewp-ui-btn--primary`). Utilities are `ewp-*` (no `ui`).
+ * Shared admin components, `ewp-ui-*`, built on the `--ewp-*` tokens. They carry the WordPress look
+ * (1.22.0: 40px controls, 2px radius, 8px cards, #1e1e1e ink); ewp-admin-ui.css reuses the same tokens for Extend WP's own markup. Modifiers use BEM (`ewp-ui-btn--primary`). Utilities are `ewp-*` (no `ui`).
  */
 @layer components {
-  .ewp-ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 1px solid var(--ewp-field-line); border-radius: var(--ewp-radius); background: var(--ewp-surface); color: var(--ewp-ink); font: 600 15px/1 var(--ewp-font); cursor: pointer; text-decoration: none; transition: background-color .15s ease, border-color .15s ease; }
+  .ewp-ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-height: 40px; padding: 0 16px; border: 1px solid var(--ewp-field-line); border-radius: var(--ewp-radius); background: var(--ewp-surface); color: var(--ewp-ink); font: 500 13px/1 var(--ewp-font); cursor: pointer; text-decoration: none; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
   .ewp-ui-btn--primary { border-color: var(--ewp-accent); background: var(--ewp-accent); color: var(--ewp-on-accent); }
-  .ewp-ui-btn--primary:hover { border-color: var(--ewp-accent-hover); background: var(--ewp-accent-hover); }
+  .ewp-ui-btn--primary:hover, .ewp-ui-btn--primary:focus { border-color: var(--ewp-accent-hover); background: var(--ewp-accent-hover); color: var(--ewp-on-accent); }
   .ewp-ui-btn--secondary { border-color: var(--ewp-accent); background: var(--ewp-surface); color: var(--ewp-accent); }
-  .ewp-ui-btn--secondary:hover { background: var(--ewp-accent-tint); }
+  .ewp-ui-btn--secondary:hover, .ewp-ui-btn--secondary:focus { background: var(--ewp-accent-tint); color: var(--ewp-accent-hover); }
   .ewp-ui-btn--tertiary { border-color: transparent; background: transparent; color: var(--ewp-accent); }
+  .ewp-ui-btn--tertiary:hover { color: var(--ewp-accent-hover); text-decoration: underline; }
   .ewp-ui-btn--danger { border-color: var(--ewp-error); background: var(--ewp-surface); color: var(--ewp-error); }
-  .ewp-ui-btn--sm { min-height: 36px; padding: 0 14px; font-size: 14px; border-radius: 8px; }
+  .ewp-ui-btn--danger:hover { background: color-mix(in srgb, var(--ewp-error) 6%, #fff); }
+  .ewp-ui-btn--sm { min-height: 32px; padding: 0 12px; }
+  .ewp-ui-btn:focus-visible { outline: 2px solid var(--ewp-accent); outline-offset: 2px; }
 
-  .ewp-ui-field { box-sizing: border-box; width: 100%; min-height: var(--ewp-field-height); padding: 0 16px; border: 1px solid var(--ewp-field-line); border-radius: var(--ewp-radius); background: var(--ewp-surface); color: var(--ewp-ink); font: 16px/1.4 var(--ewp-font); box-shadow: none; transition: border-color .15s ease, box-shadow .15s ease; }
+  .ewp-ui-field { box-sizing: border-box; width: 100%; min-height: var(--ewp-field-height); padding: 0 12px; border: 1px solid var(--ewp-field-line); border-radius: var(--ewp-radius); background: var(--ewp-surface); color: var(--ewp-ink); font: 13px/1.4 var(--ewp-font); box-shadow: none; transition: border-color .15s ease, box-shadow .15s ease; }
   .ewp-ui-field::placeholder { color: var(--ewp-placeholder); }
-  .ewp-ui-field:focus { border-color: var(--ewp-accent); box-shadow: 0 0 0 3px var(--ewp-accent-ring); outline: none; }
-  .ewp-ui-label { display: block; margin-bottom: 6px; color: var(--ewp-ink); font: 600 14px/1.4 var(--ewp-font); }
-  .ewp-ui-help { margin: 6px 0 0; color: var(--ewp-muted); font: 13px/1.5 var(--ewp-font); }
+  .ewp-ui-field:focus { border-color: var(--ewp-accent); box-shadow: 0 0 0 1px var(--ewp-accent); outline: none; }
+  .ewp-ui-label { display: block; margin-bottom: 4px; color: var(--ewp-muted); font: 500 11px/1.4 var(--ewp-font); letter-spacing: .04em; text-transform: uppercase; }
+  .ewp-ui-help { margin: 4px 0 0; color: var(--ewp-muted); font: 12px/1.5 var(--ewp-font); }
 
-  .ewp-ui-card { border: 1px solid var(--ewp-line); border-radius: var(--ewp-card-radius); background: var(--ewp-surface); padding: 24px; }
+  .ewp-ui-card { border: 1px solid var(--ewp-line); border-radius: var(--ewp-card-radius); background: var(--ewp-surface); padding: 16px; }
 
-  .ewp-ui-tag { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: var(--ewp-track); color: var(--ewp-text); font: 600 12px/1.6 var(--ewp-font); }
+  .ewp-ui-tag { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: var(--ewp-track); color: var(--ewp-text); font: 500 12px/1.6 var(--ewp-font); }
   .ewp-ui-tag--neutral { background: var(--ewp-track); color: var(--ewp-text); }
   .ewp-ui-tag--success { background: color-mix(in srgb, var(--ewp-ok) 12%, #fff); color: var(--ewp-ok); }
   .ewp-ui-tag--warning { background: color-mix(in srgb, var(--ewp-warning) 12%, #fff); color: var(--ewp-warning); }
   .ewp-ui-tag--danger { background: color-mix(in srgb, var(--ewp-error) 12%, #fff); color: var(--ewp-error); }
   .ewp-ui-tag--info { background: var(--ewp-accent-tint); color: var(--ewp-accent); }
 
-  .ewp-ui-notice { padding: 12px 16px; border: 1px solid var(--ewp-line); border-left: 4px solid var(--ewp-accent); border-radius: 8px; background: var(--ewp-surface); color: var(--ewp-text); font: 14px/1.5 var(--ewp-font); }
+  .ewp-ui-notice { padding: 8px 12px; border: 1px solid var(--ewp-line); border-left: 4px solid var(--ewp-accent); border-radius: var(--ewp-radius); background: var(--ewp-surface); color: var(--ewp-text); font: 13px/1.5 var(--ewp-font); }
 
-  .ewp-ui-toggle { position: relative; display: inline-block; width: 44px; height: 24px; border-radius: 999px; background: var(--ewp-track); transition: background-color .15s ease; }
-  .ewp-ui-toggle[aria-checked="true"], .ewp-ui-toggle--on { background: var(--ewp-accent); }
+  /* A native <input type="checkbox" role="switch" class="ewp-ui-toggle">: the CSS draws the track and the knob. */
+  input.ewp-ui-toggle { appearance: none; -webkit-appearance: none; position: relative; box-sizing: border-box; flex: 0 0 auto; width: 36px; height: 20px; margin: 0; padding: 0; border: 1px solid var(--ewp-field-line); border-radius: 999px; background: var(--ewp-surface); box-shadow: none; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+  input.ewp-ui-toggle::before { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; margin: 0; border-radius: 50%; background: var(--ewp-field-line); transition: transform .15s ease, background-color .15s ease; }
+  input.ewp-ui-toggle:checked { border-color: var(--ewp-accent); background: var(--ewp-accent); }
+  input.ewp-ui-toggle:checked::before { content: ""; background: var(--ewp-on-accent); transform: translateX(16px); }
+  input.ewp-ui-toggle:focus-visible { outline: 2px solid var(--ewp-accent); outline-offset: 2px; }
+  input.ewp-ui-toggle:disabled { opacity: .5; cursor: default; }
 
   .ewp-ui-repeater { display: flex; flex-direction: column; gap: 14px; }
-  .ewp-ui-repeater > * { padding: 20px 22px 16px; border: 1px solid var(--ewp-line); border-radius: 14px; background: var(--ewp-soft); }
+  .ewp-ui-repeater > * { padding: 16px; border: 1px solid var(--ewp-line); border-radius: var(--ewp-card-radius); background: var(--ewp-soft); }
 
-  .ewp-ui-table { width: 100%; border-collapse: collapse; color: var(--ewp-text); font: 14px/1.5 var(--ewp-font); }
-  .ewp-ui-table th, .ewp-ui-table td { padding: 12px 16px; border-bottom: 1px solid var(--ewp-line); text-align: left; }
+  .ewp-ui-table { width: 100%; border-collapse: collapse; color: var(--ewp-text); font: 13px/1.5 var(--ewp-font); }
+  .ewp-ui-table th, .ewp-ui-table td { padding: 10px 12px; border-bottom: 1px solid var(--ewp-line); text-align: left; }
   .ewp-ui-table th { color: var(--ewp-ink); font-weight: 600; }
 
   .ewp-ui-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; }
 
-  .ewp-ui-modal { max-width: 640px; border-radius: var(--ewp-card-radius); background: var(--ewp-surface); color: var(--ewp-ink); box-shadow: 0 20px 60px rgba(31, 35, 64, .25); }
+  .ewp-ui-modal { max-width: 640px; border-radius: var(--ewp-card-radius); background: var(--ewp-surface); color: var(--ewp-ink); box-shadow: 0 8px 24px rgba(0, 0, 0, .2); }
 }

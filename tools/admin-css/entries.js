@@ -16,7 +16,7 @@ const SRC = 'assets/css/admin/';
  */
 const LEGACY_ENTRIES = {
   'awm-admin-style': SRC + 'src/awm-admin-style.css',
-  'ewp-admin-ui': SRC + 'ewp-admin-ui.scss',
+  'ewp-admin-ui': SRC + 'src/ewp-admin-ui.css',
   'ewp-tabbed-layout': SRC + 'src/ewp-tabbed-layout.css',
   'ewp-list-table': SRC + 'src/ewp-list-table.css',
   'ewp-import-export': SRC + 'src/ewp-import-export.css',

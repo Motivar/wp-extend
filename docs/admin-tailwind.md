@@ -72,3 +72,9 @@ No npm package is published yet.
 DataViews list CSS (`build/modules/ewp-dataviews-list.css`) and the Slim Select chunk CSS stay webpack output (third-party CSS, not scoped);
 the SCSS sources are kept (they still produce `ewp-admin-ui`, tabs, list table, import/export), the full re-expression into utilities
 and deletion of those files comes with the options-pages restyle; front-end CSS (`awm-global-*`) is untouched.
+
+## 1.22.0: the WordPress look
+
+`ewp-admin-ui` is now `assets/css/admin/src/ewp-admin-ui.css` (readable CSS with native nesting; the SCSS is gone) and uses the tokens only.
+`tokens.css` holds the WordPress 7.0 values (40px controls, 2px radius, 8px cards, `#1e1e1e` ink, `#949494` field border, `#f0f0f1` page);
+`ewp-admin-tailwind` is a dependency of `ewp-admin-ui`. Filox Design (`--ewp-ui-*`) still wins on its screens. Screenshots: [visual-check-wp-look/report.md](visual-check-wp-look/report.md).

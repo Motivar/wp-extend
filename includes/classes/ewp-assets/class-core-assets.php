@@ -105,10 +105,10 @@ class Core_Assets
             $this->style('jquery-ui-awm', 'assets/css/global/jquery-ui.min.css', 'admin', $screens),
             $this->style('awm-admin-style', 'build/css/awm-admin-style.css', 'admin', $screens),
             // Tailwind admin bundle: `--ewp-*` tokens, `ewp-ui-*` components, `ewp-` utilities (all under `.ewp-admin`).
-            // Registered only: no stylesheet uses it yet, so it costs no bytes until a screen depends on / enqueues it.
+            // Registered only; enqueued as a dependency of ewp-admin-ui (1.22.0), so it loads on options pages and field screens only.
             $this->style('ewp-admin-tailwind', 'build/css/ewp-admin-tailwind.css', 'admin', $screens, array(), array('load' => 'register')),
             $this->style('awm-global-style', 'assets/css/global/awm-global-style.min.css', 'both', $screens),
-            $this->style('ewp-admin-ui', 'build/css/ewp-admin-ui.css', 'admin', array(), array('awm-admin-style'), array('condition' => array(\EWP_Admin_UI::class, 'should_load'))),
+            $this->style('ewp-admin-ui', 'build/css/ewp-admin-ui.css', 'admin', array(), array('awm-admin-style', 'ewp-admin-tailwind'), array('condition' => array(\EWP_Admin_UI::class, 'should_load'))),
             // Halves of awm-global-style, see Frontend_Styles. Registered for direct use; the setting swaps the handle's source.
             $this->style('awm-global-functional', 'assets/css/global/awm-global-functional.min.css', 'both', array(), array(), array('load' => 'register')),
             $this->style('awm-global-look', 'assets/css/global/awm-global-look.min.css', 'both', array(), array(), array('load' => 'register')),
