@@ -156,7 +156,7 @@ do_action('awm_modal_before_wrapper', $modal_id, $args);
 
         <div class="<?php echo esc_attr(implode(' ', $header_classes)); ?>">
             <h2 id="awm-modal-title-<?php echo esc_attr($modal_id); ?>"><?php echo esc_html($modal_title); ?></h2>
-            <button type="button" class="ewp-ai-modal-close" aria-label="<?php esc_attr_e('Close', 'extend-wp'); ?>">✕</button>
+            <button type="button" class="button ewp-ai-modal-close" aria-label="<?php esc_attr_e('Close', 'extend-wp'); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>
         </div>
 
         <?php

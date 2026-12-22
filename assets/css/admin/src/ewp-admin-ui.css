@@ -31,7 +31,7 @@ body.ewp-admin-ui {
     color: var(--ewp-ink);
     font: 13px/1.5 var(--ewp-font);
 
-    :is(input, select, textarea, button, .button) {
+    :is(input, select, textarea) {
       font-family: var(--ewp-font);
     }
   }
@@ -176,57 +176,9 @@ body.ewp-admin-ui .awm-tab-wrapper {
   }
 }
 
-/* ---- Buttons (the ewp-ui-btn look on WordPress's .button) ------------------- */
+/* ---- Page-wide Save area (the buttons themselves are WordPress core: .button, .button-primary, ...) ---- */
 
 body.ewp-admin-ui #wpbody-content {
-  .button-primary:not(.ewp-admin-ui-skip),
-  .awm-meta-html > button:not(.ewp-admin-ui-skip) {
-    display: inline-flex;
-    align-items: center;
-    align-self: flex-start;
-    width: auto;
-    min-height: 40px;
-    padding: 0 16px;
-    border: 1px solid var(--ewp-accent);
-    border-radius: var(--ewp-radius);
-    background: var(--ewp-accent);
-    box-shadow: none;
-    color: var(--ewp-on-accent);
-    font-size: 13px;
-    font-weight: 500;
-    text-shadow: none;
-    cursor: pointer;
-
-    &:hover,
-    &:focus {
-      border-color: var(--ewp-accent-hover);
-      background: var(--ewp-accent-hover);
-      color: var(--ewp-on-accent);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--ewp-accent);
-      outline-offset: 2px;
-    }
-  }
-
-  .button:not(.button-primary):not(.ewp-admin-ui-skip) {
-    min-height: 40px;
-    padding: 0 16px;
-    border: 1px solid var(--ewp-accent);
-    border-radius: var(--ewp-radius);
-    background: var(--ewp-surface);
-    color: var(--ewp-accent);
-    font-size: 13px;
-    font-weight: 500;
-
-    &:hover,
-    &:focus {
-      background: var(--ewp-accent-tint);
-      color: var(--ewp-accent-hover);
-    }
-  }
-
   .awm-form-submit-area {
     grid-column: 1 / -1;
     display: flex;
@@ -653,53 +605,13 @@ body.ewp-admin-ui #wpbody-content .awm-settings-form .awm-meta-field.awm-section
     }
   }
 
-  .awm_action {
-    display: inline-flex;
-    align-items: center;
-    min-height: 32px;
-    padding: 0 12px;
-    border: 1px solid var(--ewp-field-line);
-    border-radius: var(--ewp-radius);
-    background: var(--ewp-surface);
-    color: var(--ewp-ink);
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
-
-    &:hover {
-      border-color: var(--ewp-accent);
-      background: var(--ewp-accent-tint);
-      color: var(--ewp-accent);
-      opacity: 1;
-    }
-
-    &.awm-remove {
-      border-color: var(--ewp-error);
-      color: var(--ewp-error);
-
-      &:hover {
-        background: color-mix(in srgb, var(--ewp-error) 6%, #fff);
-        color: var(--ewp-error);
-      }
-    }
-  }
-
-  /* Clone: a copy icon button (the label stays in the DOM for assistive technology). */
-  .awm-repeater-clone .awm_action {
-    position: relative;
-    width: 32px;
-    padding: 0;
-    justify-content: center;
-    font-size: 0;
-
-    &::before {
-      content: "";
-      width: 16px;
-      height: 16px;
-      background: currentColor;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z'/%3E%3C/svg%3E") center / contain no-repeat;
-    }
+  /* Clone / Remove are core `.button`s holding a dashicon (label in .screen-reader-text): only the icon is aligned. */
+  .awm-actions .button .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    line-height: 1;
+    vertical-align: text-bottom;
   }
 
   /* The template row holds only the Add button: no card, right-aligned under the rows. */
@@ -719,12 +631,6 @@ body.ewp-admin-ui #wpbody-content .awm-settings-form .awm-meta-field.awm-section
       border: 0;
     }
 
-    .awm_action.awm-add {
-      min-height: 40px;
-      padding: 0 16px;
-      border-color: var(--ewp-accent);
-      color: var(--ewp-accent);
-    }
   }
 }
 
@@ -934,9 +840,6 @@ body.ewp-admin-ui-fields #poststuff .postbox .ewp-status-box {
       }
     }
 
-    #wpbody-content .awm-form-submit-area .button-primary {
-      width: 100%;
-    }
 
     /* awm-admin-style forces every admin form to two columns (one below 430px) with !important: the container queries decide. */
     #wpbody-content .awm-settings-form .awm-show-content {

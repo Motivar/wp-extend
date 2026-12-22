@@ -112,6 +112,7 @@ if (!empty($page)) {
                 <!-- Button to trigger the REST API call -->
                 <div><button
                         type="button"
+                        class="button button-secondary"
                         data-ewp-action="options-rest"
                         data-ewp-form="<?php echo esc_attr($form_id); ?>"
                         data-ewp-endpoint="<?php echo esc_attr($namespace . $awm_settings['rest']['endpoint']); ?>"

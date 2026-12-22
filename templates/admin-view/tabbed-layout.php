@@ -36,7 +36,7 @@ endif;
         <div class="ewp-layout__actions">
             <?php if (!empty($args['more_actions'])) : ?>
                 <div class="ewp-menu" data-ewp-menu="1">
-                    <button type="button" class="ewp-button ewp-button--secondary" aria-haspopup="true" aria-expanded="false" data-ewp-menu-toggle="1"><?php esc_html_e('More actions', 'extend-wp'); ?></button>
+                    <button type="button" class="button button-secondary" aria-haspopup="true" aria-expanded="false" data-ewp-menu-toggle="1"><?php esc_html_e('More actions', 'extend-wp'); ?></button>
                     <ul class="ewp-menu__list" role="menu" hidden>
                         <?php foreach ($args['more_actions'] as $item) : ?>
                             <li role="none"><a role="menuitem" class="ewp-menu__item<?php echo !empty($item['danger']) ? ' ewp-menu__item--danger' : ''; ?>" href="<?php echo esc_url(isset($item['url']) ? $item['url'] : '#'); ?>"><?php echo esc_html(isset($item['label']) ? $item['label'] : ''); ?></a></li>
@@ -46,9 +46,9 @@ endif;
             <?php endif; ?>
             <?php if (!empty($action['label'])) : ?>
                 <?php if (!empty($action['url'])) : ?>
-                    <a class="ewp-button ewp-button--primary" href="<?php echo esc_url($action['url']); ?>"><?php echo esc_html($action['label']); ?></a>
+                    <a class="button button-primary" href="<?php echo esc_url($action['url']); ?>"><?php echo esc_html($action['label']); ?></a>
                 <?php else : ?>
-                    <button type="button" class="ewp-button ewp-button--primary"<?php echo !empty($action['id']) ? ' id="' . esc_attr($action['id']) . '"' : ''; ?>><?php echo esc_html($action['label']); ?></button>
+                    <button type="button" class="button button-primary"<?php echo !empty($action['id']) ? ' id="' . esc_attr($action['id']) . '"' : ''; ?>><?php echo esc_html($action['label']); ?></button>
                 <?php endif; ?>
             <?php endif; ?>
         </div>

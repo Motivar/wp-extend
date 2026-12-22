@@ -248,14 +248,6 @@ body.wp-admin.ss-open-above,body.wp-admin.ss-open-below {
   text-align: left;
   display: inline-block;
 }
-.awm-repeater .awm-repeater-content .awm-actions>div .awm_action {
-  padding: 2px;
-  cursor: pointer;
-  width: auto;
-}
-.awm-repeater .awm-repeater-content .awm-actions>div .awm_action:hover {
-  opacity: .5;
-}
 .awm-repeater .awm-repeater-content .awm-actions>div:not(:last-of-type):after {
   content: "";
   margin: 0px 5px;
@@ -436,17 +428,4 @@ body.wp-admin.ss-open-above,body.wp-admin.ss-open-below {
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 10px;
-}
-.ewp-map-toolbar .button {
-  min-height: 40px;
-  line-height: 38px;
-  padding: 0 16px;
-}
-.ewp-map-toolbar .button-primary {
-  background: #3858e9;
-  border-color: #3858e9;
-}
-.ewp-map-toolbar .button-primary:hover,.ewp-map-toolbar .button-primary:focus {
-  background: #2145e6;
-  border-color: #2145e6;
 }

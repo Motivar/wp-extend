@@ -49,20 +49,6 @@ body.ewp-ai-modal-open {
   font-weight: 600;
   color: #1d2327;
 }
-.ewp-ai-modal-close {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 18px;
-  color: #787c82;
-  padding: 4px 6px;
-  line-height: 1;
-  border-radius: 3px;
-}
-.ewp-ai-modal-close:hover {
-  background: #f0f0f1;
-  color: #1d2327;
-}
 .ewp-ai-modal-body {
   padding: 20px;
   overflow-y: auto;

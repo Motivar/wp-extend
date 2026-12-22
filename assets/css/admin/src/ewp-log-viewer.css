@@ -226,18 +226,6 @@
   min-width: 70px;
   max-width: 90px;
 }
-.ewp-log-btn-danger {
-  color: #d63638 !important;
-  border-color: #d63638 !important;
-}
-.ewp-log-btn-danger:hover {
-  background: #d63638 !important;
-  color: #fff !important;
-}
-.ewp-log-btn-danger:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
 .ewp-log-pagination {
   margin-top: 12px;
 }

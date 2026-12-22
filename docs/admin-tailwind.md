@@ -51,7 +51,7 @@ field-line, surface, page, soft, track, error, ok, warning, font, radius, card-r
 older `--ewp-ui-*` variable first, so the overrides keep working (Filox_Admin_UI sets them from Filox > Settings > Design);
 the accent defaults to `var(--wp-admin-theme-color)` (user's profile colour scheme). Values are today's (52px fields, 10 / 20px radius, `#1f2340` ink).
 
-`components.css` ships `ewp-ui-btn` (`--primary|--secondary|--tertiary|--danger|--sm`), `ewp-ui-field`, `ewp-ui-label`,
+`components.css` ships `ewp-ui-field`, `ewp-ui-label`,
 `ewp-ui-help`, `ewp-ui-card`, `ewp-ui-tag` (`--success|--warning|--danger|--info|--neutral`), `ewp-ui-notice`, `ewp-ui-toggle`,
 `ewp-ui-repeater`, `ewp-ui-table`, `ewp-ui-filter-bar`, `ewp-ui-modal`. They are opt-in and used by no existing markup yet, which is why the handle is not enqueued.
 
@@ -78,3 +78,11 @@ and deletion of those files comes with the options-pages restyle; front-end CSS 
 `ewp-admin-ui` is now `assets/css/admin/src/ewp-admin-ui.css` (readable CSS with native nesting; the SCSS is gone) and uses the tokens only.
 `tokens.css` holds the WordPress 7.0 values (40px controls, 2px radius, 8px cards, `#1e1e1e` ink, `#949494` field border, `#f0f0f1` page);
 `ewp-admin-tailwind` is a dependency of `ewp-admin-ui`. Filox Design (`--ewp-ui-*`) still wins on its screens. Screenshots: [visual-check-wp-look/report.md](visual-check-wp-look/report.md).
+
+### Buttons are WordPress core (1.22.0, owner rule)
+
+EWP renders every admin button with core classes only: `.button`, `.button-primary`, `.button-secondary`, `.button-link`, `.button-link-delete`, `.button-small`.
+No stylesheet of ours styles `.button` (colour, padding, height, radius, hover): the `ewp-ui-btn*` components, the `.button` rules of `ewp-admin-ui.css`, the
+`.ewp-button*` rules of the tabbed layout, `.ewp-log-btn-danger`, the map toolbar overrides and the `.awm_action` rules are gone. Icon-only buttons (repeater clone / remove,
+modal close) are `.button` + a dashicon with the label in `.screen-reader-text`. The accent (`--ewp-accent`) follows the profile colour scheme; `--ewp-ui-*` is only
+honoured when a plugin prints it (Filox does so only on an opt-in hook, changed in Filox).

@@ -39,9 +39,13 @@ describe('build guard', () => {
     const css = fs.readFileSync(path.join(OUT_DIR, TAILWIND_ENTRY + '.css'), 'utf8');
     expect(css).toContain('--ewp-accent');
     expect(css).toContain('--ewp-ui-accent');
-    ['btn', 'field', 'label', 'help', 'card', 'tag', 'notice', 'toggle', 'repeater', 'table', 'filter-bar', 'modal'].forEach((component) => {
+    ['field', 'label', 'help', 'card', 'tag', 'notice', 'toggle', 'repeater', 'table', 'filter-bar', 'modal'].forEach((component) => {
       expect(css).toContain('.ewp-ui-' + component);
     });
+    // Buttons are WordPress core (owner rule, 1.22.0): no button component and no rule restyling core buttons.
+    expect(css).not.toContain('.ewp-ui-btn');
+    const ui = fs.readFileSync(path.join(OUT_DIR, 'ewp-admin-ui.css'), 'utf8').replace(/\.awm-actions \.button \.dashicons\{[^}]*\}/, '');
+    expect(ui).not.toMatch(/\.button|\bbutton[,{ ]/);
   });
 
   test('a rebuilt Tailwind bundle is never empty', () => {

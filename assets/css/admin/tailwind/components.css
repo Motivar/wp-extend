@@ -3,17 +3,7 @@
  * (1.22.0: 40px controls, 2px radius, 8px cards, #1e1e1e ink); ewp-admin-ui.css reuses the same tokens for Extend WP's own markup. Modifiers use BEM (`ewp-ui-btn--primary`). Utilities are `ewp-*` (no `ui`).
  */
 @layer components {
-  .ewp-ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-height: 40px; padding: 0 16px; border: 1px solid var(--ewp-field-line); border-radius: var(--ewp-radius); background: var(--ewp-surface); color: var(--ewp-ink); font: 500 13px/1 var(--ewp-font); cursor: pointer; text-decoration: none; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
-  .ewp-ui-btn--primary { border-color: var(--ewp-accent); background: var(--ewp-accent); color: var(--ewp-on-accent); }
-  .ewp-ui-btn--primary:hover, .ewp-ui-btn--primary:focus { border-color: var(--ewp-accent-hover); background: var(--ewp-accent-hover); color: var(--ewp-on-accent); }
-  .ewp-ui-btn--secondary { border-color: var(--ewp-accent); background: var(--ewp-surface); color: var(--ewp-accent); }
-  .ewp-ui-btn--secondary:hover, .ewp-ui-btn--secondary:focus { background: var(--ewp-accent-tint); color: var(--ewp-accent-hover); }
-  .ewp-ui-btn--tertiary { border-color: transparent; background: transparent; color: var(--ewp-accent); }
-  .ewp-ui-btn--tertiary:hover { color: var(--ewp-accent-hover); text-decoration: underline; }
-  .ewp-ui-btn--danger { border-color: var(--ewp-error); background: var(--ewp-surface); color: var(--ewp-error); }
-  .ewp-ui-btn--danger:hover { background: color-mix(in srgb, var(--ewp-error) 6%, #fff); }
-  .ewp-ui-btn--sm { min-height: 32px; padding: 0 12px; }
-  .ewp-ui-btn:focus-visible { outline: 2px solid var(--ewp-accent); outline-offset: 2px; }
+  /* Buttons are WordPress core (.button, .button-primary, .button-secondary, .button-link, .button-link-delete, .button-small): no ewp-ui-btn component. */
 
   .ewp-ui-field { box-sizing: border-box; width: 100%; min-height: var(--ewp-field-height); padding: 0 12px; border: 1px solid var(--ewp-field-line); border-radius: var(--ewp-radius); background: var(--ewp-surface); color: var(--ewp-ink); font: 13px/1.4 var(--ewp-font); box-shadow: none; transition: border-color .15s ease, box-shadow .15s ease; }
   .ewp-ui-field::placeholder { color: var(--ewp-placeholder); }

@@ -100,7 +100,7 @@ class Test_Tabbed_Layout extends WP_UnitTestCase
         $this->assertStringContainsString('data-ewp-section="one"', $html);
         $this->assertStringNotContainsString('data-ewp-section="x"', $html);
         $this->assertSame(1, substr_count($html, 'data-ewp-section-save'));
-        $this->assertSame(1, substr_count($html, 'ewp-button--primary"' . ' href'), 'one primary action');
+        $this->assertSame(1, substr_count($html, 'button button-primary"' . ' href'), 'one primary action');
         $this->assertStringContainsString('More actions', $html);
         $this->assertStringContainsString('Add-ons', $html);
     }

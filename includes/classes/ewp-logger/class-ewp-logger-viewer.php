@@ -338,7 +338,7 @@ class EWP_Logger_Viewer
                         <?php esc_html_e('Download Raw Data', 'extend-wp'); ?>
                     </button>
 
-                    <button type="button" id="ewp-log-delete-filtered" class="button ewp-log-btn-danger"
+                    <button type="button" id="ewp-log-delete-filtered" class="button button-link-delete"
                         title="<?php esc_attr_e('Delete all entries matching current filters', 'extend-wp'); ?>">
                         <?php esc_html_e('Delete Filtered', 'extend-wp'); ?>
                     </button>

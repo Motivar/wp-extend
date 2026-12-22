@@ -27,15 +27,15 @@ $heading   = 'ewp-card-title-' . sanitize_html_class($id);
     <div class="ewp-card__header">
         <h2 class="ewp-card__title" id="<?php echo esc_attr($heading); ?>"><?php echo esc_html(isset($box['title']) ? $box['title'] : ''); ?></h2>
         <?php if ($action && !empty($action['url'])) : ?>
-            <a class="ewp-button ewp-button--text" href="<?php echo esc_url($action['url']); ?>"><?php echo esc_html($action['label']); ?></a>
+            <a class="button-link" href="<?php echo esc_url($action['url']); ?>"><?php echo esc_html($action['label']); ?></a>
         <?php elseif ($action) : ?>
-            <button type="button" class="ewp-button ewp-button--text"<?php echo !empty($action['id']) ? ' id="' . esc_attr($action['id']) . '"' : ''; ?>><?php echo esc_html($action['label']); ?></button>
+            <button type="button" class="button-link"<?php echo !empty($action['id']) ? ' id="' . esc_attr($action['id']) . '"' : ''; ?>><?php echo esc_html($action['label']); ?></button>
         <?php endif; ?>
     </div>
     <div class="ewp-card__body"><?php echo isset($box['html']) ? $box['html'] : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- rendered by the field engine / the box callback. ?></div>
     <?php if ($saveable) : ?>
         <div class="ewp-card__footer" hidden>
-            <button type="button" class="ewp-button ewp-button--primary" data-ewp-section-save="1"><?php esc_html_e('Save changes', 'extend-wp'); ?></button>
+            <button type="button" class="button button-primary" data-ewp-section-save="1"><?php esc_html_e('Save changes', 'extend-wp'); ?></button>
         </div>
     <?php endif; ?>
 </section>
