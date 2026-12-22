@@ -1,0 +1,7 @@
+/*
+ * Entry of the Tailwind admin bundle (build/css/ewp-admin-tailwind.css). tools/admin-css/build.js prepends
+ * tokens.css; components.css and the utilities follow here. No `@tailwind base`: Preflight stays off and no
+ * rule may live outside `.ewp-admin`.
+ */
+@tailwind components;
+@tailwind utilities;

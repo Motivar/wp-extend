@@ -31,6 +31,7 @@ class Core_Assets
     {
         add_filter('ewp_register_dynamic_assets', array($this, 'declare_assets'));
         (new Frontend_Styles())->register();
+        (new Admin_Scope())->register();
     }
 
     /**
@@ -64,6 +65,17 @@ class Core_Assets
     }
 
     /**
+     * Whether any of the given screen identifiers is one of the admin asset screens.
+     *
+     * @param string[] $candidates Screen id, base and/or hook suffix.
+     * @return bool
+     */
+    public static function screens_match($candidates)
+    {
+        return \EWP\DynamicAssets\Asset_Screen_Matcher::matches(self::admin_screens(), array_values($candidates));
+    }
+
+    /**
      * The asset declarations.
      *
      * @param array $assets Assets registered so far.
@@ -81,7 +93,7 @@ class Core_Assets
     }
 
     /**
-     * Stylesheets: awm-global-style (both sides), awm-admin-style, jquery-ui-awm, ewp-admin-ui.
+     * Stylesheets: awm-global-style (both sides), awm-admin-style, ewp-admin-tailwind, jquery-ui-awm, ewp-admin-ui.
      *
      * @param string[] $screens Admin screen patterns.
      * @return array
@@ -91,9 +103,12 @@ class Core_Assets
         return array(
             // Enqueue order is the cascade order, kept as before 1.20.0: datepicker theme, admin style, then global style.
             $this->style('jquery-ui-awm', 'assets/css/global/jquery-ui.min.css', 'admin', $screens),
-            $this->style('awm-admin-style', 'assets/css/admin/awm-admin-style.min.css', 'admin', $screens),
+            $this->style('awm-admin-style', 'build/css/awm-admin-style.css', 'admin', $screens),
+            // Tailwind admin bundle: `--ewp-*` tokens, `ewp-ui-*` components, `ewp-` utilities (all under `.ewp-admin`).
+            // Registered only: no stylesheet uses it yet, so it costs no bytes until a screen depends on / enqueues it.
+            $this->style('ewp-admin-tailwind', 'build/css/ewp-admin-tailwind.css', 'admin', $screens, array(), array('load' => 'register')),
             $this->style('awm-global-style', 'assets/css/global/awm-global-style.min.css', 'both', $screens),
-            $this->style('ewp-admin-ui', 'assets/css/admin/ewp-admin-ui.min.css', 'admin', array(), array('awm-admin-style'), array('condition' => array(\EWP_Admin_UI::class, 'should_load'))),
+            $this->style('ewp-admin-ui', 'build/css/ewp-admin-ui.css', 'admin', array(), array('awm-admin-style'), array('condition' => array(\EWP_Admin_UI::class, 'should_load'))),
             // Halves of awm-global-style, see Frontend_Styles. Registered for direct use; the setting swaps the handle's source.
             $this->style('awm-global-functional', 'assets/css/global/awm-global-functional.min.css', 'both', array(), array(), array('load' => 'register')),
             $this->style('awm-global-look', 'assets/css/global/awm-global-look.min.css', 'both', array(), array(), array('load' => 'register')),

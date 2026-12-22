@@ -84,6 +84,6 @@ class Test_List_Table_Templates extends WP_UnitTestCase
         $asset = reset($found);
         $this->assertSame('.ewp-list-filters', $asset['selector']);
         $this->assertSame('style', $asset['type']);
-        $this->assertFileExists(awm_path . 'assets/css/admin/ewp-list-table.min.css');
+        $this->assertFileExists(awm_path . 'build/css/ewp-list-table.css');
     }
 }

@@ -889,7 +889,7 @@ class EWP_Options_Portability
 			'handle'   => 'ewp-options-portability-css',
 			'selector' => '.ewp-options-portability-wrap',
 			'type'     => 'style',
-			'src'      => EWP_PLUGIN_URL . 'assets/css/admin/ewp-options-portability.css',
+			'src'      => EWP_PLUGIN_URL . 'build/css/ewp-options-portability.css',
 			'version'  => self::$version,
 			'context'  => 'admin',
 		);

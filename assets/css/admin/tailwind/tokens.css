@@ -1,0 +1,34 @@
+/*
+ * Extend WP admin design tokens: the single source of `--ewp-*` custom properties.
+ *
+ * Defined on `.ewp-admin` (the class EWP adds to every admin <body>). Each token defaults to today's look and
+ * reads the older `--ewp-ui-*` variable first, so overrides keep working unchanged, e.g. Filox_Admin_UI
+ * setting `--ewp-ui-accent` from Filox > Settings > Design. The accent follows the user's profile colour
+ * scheme through `--wp-admin-theme-color`.
+ */
+.ewp-admin {
+  --ewp-accent: var(--ewp-ui-accent, var(--wp-admin-theme-color, #2271b1));
+  --ewp-on-accent: var(--ewp-ui-on-accent, #ffffff);
+  --ewp-accent-hover: var(--ewp-ui-accent-hover, color-mix(in srgb, var(--ewp-accent) 82%, #000));
+  --ewp-accent-tint: var(--ewp-ui-accent-tint, color-mix(in srgb, var(--ewp-accent) 6%, #fff));
+  --ewp-accent-line: var(--ewp-ui-accent-line, color-mix(in srgb, var(--ewp-accent) 28%, #fff));
+  --ewp-accent-ring: var(--ewp-ui-accent-ring, color-mix(in srgb, var(--ewp-accent) 18%, transparent));
+  --ewp-ink: var(--ewp-ui-ink, #1f2340);
+  --ewp-text: var(--ewp-ui-text, #4b5163);
+  --ewp-muted: var(--ewp-ui-muted, #6b7185);
+  --ewp-placeholder: var(--ewp-ui-placeholder, #9aa0b2);
+  --ewp-line: var(--ewp-ui-line, #e3e6ee);
+  --ewp-field-line: var(--ewp-ui-field-line, #d5d9e2);
+  --ewp-surface: var(--ewp-ui-surface, #ffffff);
+  --ewp-page: var(--ewp-ui-page, #f3f4f7);
+  --ewp-soft: var(--ewp-ui-soft, #f7f8fb);
+  --ewp-track: var(--ewp-ui-track, #eef0f4);
+  --ewp-error: var(--ewp-ui-error, #cc1f1f);
+  --ewp-ok: var(--ewp-ui-ok, #1f8a4c);
+  --ewp-warning: #b26200;
+  --ewp-info: var(--ewp-accent);
+  --ewp-font: var(--ewp-ui-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif);
+  --ewp-radius: var(--ewp-ui-radius, 10px);
+  --ewp-card-radius: var(--ewp-ui-card-radius, 20px);
+  --ewp-field-height: var(--ewp-ui-field-height, 52px);
+}

@@ -236,7 +236,7 @@ class AWM_Meta
             'handle'   => 'ewp-tabbed-layout-style',
             'selector' => '.ewp-layout',
             'type'     => 'style',
-            'src'      => EWP_PLUGIN_URL . 'assets/css/admin/ewp-tabbed-layout.min.css',
+            'src'      => EWP_PLUGIN_URL . 'build/css/ewp-tabbed-layout.css',
             'version'  => defined('AWM_ASSET_VERSION') ? AWM_ASSET_VERSION : '1.0.0',
             'context'  => 'admin',
         );
@@ -245,7 +245,7 @@ class AWM_Meta
             'handle'   => 'ewp-list-table',
             'selector' => '.ewp-list-filters',
             'type'     => 'style',
-            'src'      => EWP_PLUGIN_URL . 'assets/css/admin/ewp-list-table.min.css',
+            'src'      => EWP_PLUGIN_URL . 'build/css/ewp-list-table.css',
             'version'  => defined('AWM_ASSET_VERSION') ? AWM_ASSET_VERSION : '1.0.0',
             'context'  => 'admin',
         );
@@ -411,7 +411,7 @@ class AWM_Meta
             'handle'   => 'awm-modal-field-style',
             'selector' => '.awm-modal-trigger',
             'type'     => 'style',
-            'src'      => EWP_PLUGIN_URL . 'assets/css/admin/awm-modal-field.css',
+            'src'      => EWP_PLUGIN_URL . 'build/css/awm-modal-field.css',
             'version'  => $version,
             'context'  => 'admin',
         );
@@ -422,7 +422,7 @@ class AWM_Meta
             'handle'   => 'awm-object-id-filter-style',
             'selector' => '.awm-object-id-filter-wrap',
             'type'     => 'style',
-            'src'      => EWP_PLUGIN_URL . 'assets/css/admin/awm-object-id-filter.css',
+            'src'      => EWP_PLUGIN_URL . 'build/css/awm-object-id-filter.css',
             'version'  => defined('AWM_ASSET_VERSION') ? AWM_ASSET_VERSION : $version,
             'context'  => 'admin',
         );

@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Admin CSS conversion, phase 3 (supersedes MR !34)**
+  - **Prompt**: continue phase 3 of the Extend WP admin Tailwind work: scope only the new Tailwind output, make the CSS smaller than 1.20.0 at the same rendering, visual pass, tests.
+  - **Summary**: the `:where(.ewp-admin)` rewrite of the legacy stylesheets is gone (they are plain minified CSS again; `:root` stays `:root`). Body class `ewp-admin` is added only on the screens in `Core_Assets::admin_screens()`. `awm-admin-style`, tabs, list table, import/export, log viewer and modal are now readable sources in `assets/css/admin/src/` (frozen copies and SCSS deleted) with dead rules, duplicate declarations, vendor twins and IE hacks removed. `ewp-admin-tailwind` is registered (`load => register`) instead of enqueued, since nothing consumes it yet. Tokens were not substituted for literals: they read the Filox Design overrides, which would change colours under custom Design settings.
+  - **Affected files**: `includes/classes/ewp-assets/class-admin-scope.php`, `class-core-assets.php` (`Core_Assets::screens_match()`), `tools/admin-css/{build,entries,compare-with-ref,measure}.js`, new `tools/admin-css/{optimize,optimize-lib,audit-dead}.js`, `assets/css/admin/src/*.css`, `build/css/*`, `docs/admin-tailwind.md`, Jest + PHPUnit scope tests.
+  - **Removed selectors** (no markup anywhere in EWP, Filox, add-ons): `.ewp-log-filters`, `.ewp-log-filter-row*`, `#awm_maplocation_search_box`, `#awm-php-wrapper(>div)`, `.awm-modal-loading(.spinner)`.
+  - **Compatibility**: no new hooks/routes; handles, dependencies, screens and markup classes unchanged. `ewp-admin-tailwind` is no longer enqueued automatically: depend on it (or `wp_enqueue_style`) when markup uses `ewp-ui-*`.
+
+## [1.21.0] - 2026-12-21
+
+### Added
+
+- **Tailwind 3.4 admin build, scoped under `.ewp-admin`, with nothing visual changed (phases 2 + 3 of "Tailwind in Extend WP admin")**
+  - **Prompt**: phases 2+3 of the admin Tailwind plan on a new branch from 1.20.0: Tailwind 3.4 at build time (no CDN, Preflight off, `ewp-` prefix, `important: '.ewp-admin'`), `ewp-ui-*` components, `--ewp-*` tokens that keep the `--ewp-ui-*` overrides (Filox), a reusable preset, admin CSS through the build. HARD RULE: pixel-identical; the options-page restyle to the WP look is a later MR.
+  - **Summary**: `npm run build` now ends with `tools/build-admin-css.js`, which writes one stylesheet per handle into `build/css/` (committed): the Tailwind bundle (`ewp-admin-tailwind`: tokens, the `ewp-ui-btn|field|label|help|card|tag|notice|toggle|repeater|table|filter-bar|modal` components, `ewp-` utilities) and the existing admin stylesheets (awm-admin-style, ewp-admin-ui, tabbed layout, list table, import/export, modal, media, object-id filter, log viewer, options portability), each scoped under `.ewp-admin` by a PostCSS plugin that adds **no specificity** (`:where(.ewp-admin)`), so the cascade is unchanged. `EWP\Assets\Admin_Scope` adds the `ewp-admin` class to every admin body. `ewp-admin-ui.min.css` & co. are replaced by `build/css/*.css`; `awm-admin-style` and the log viewer are built from frozen copies of the 1.20.0 files (their SCSS had drifted from what shipped). Tokens (`--ewp-accent`, `--ewp-ink`, ... on `.ewp-admin`) read the older `--ewp-ui-*` variables first, so Filox_Admin_UI keeps working; the accent follows `--wp-admin-theme-color`. `tailwind.admin.preset.js` lets plugins reuse the names. Utilities are generated only from `templates/admin-ui/` so no legacy class (e.g. `ewp-block`) becomes a utility. Byte cost: the scope prefix adds about 16% raw / 1.5 KB gzip on screens that load the admin styles (table in the MR); the dashboard and other core screens are unaffected.
+  - **Affected Files**: `package.json`, `tailwind.admin.config.js`, `tailwind.admin.preset.js`, `tools/build-admin-css.js`, `tools/admin-css/*`, `assets/css/admin/tailwind/*`, `assets/css/admin/legacy/*`, `build/css/*`, `includes/classes/ewp-assets/class-admin-scope.php`, `includes/classes/ewp-assets/class-core-assets.php`, the files declaring the dynamic admin styles (`class-extend-wp.php`, gallery, logger viewer, import/export, options portability), `docs/admin-tailwind.md`, `docs/visual-check-phase3/report.md`, tests.
+  - **New hooks/routes/settings**: none (handle `ewp-admin-tailwind` added; body class `ewp-admin`; npm script `build:admin-css`).
+  - **Backwards compatibility**: all 1.20.0 handles, dependencies, screens and head rules unchanged; markup class names untouched; `assets/css/admin/*.min.css` of the built stylesheets were removed (add-ons must use the handles, not the files). `build:css` now only builds the front-end/global CSS. DataViews and Slim Select chunk CSS stay unscoped webpack output; front-end CSS untouched. Visual proof by screenshots was not produced in the unattended run, see `docs/visual-check-phase3/report.md`; CSS-level identity is checked with `node tools/admin-css/compare-with-ref.js`.
+
 ## [1.20.0] - 2026-12-21
 
 ### Added

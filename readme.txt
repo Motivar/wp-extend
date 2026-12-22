@@ -4,7 +4,7 @@ Tags: custom fields, meta boxes, options pages, custom tables, developer
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.20.1
+Stable tag: 1.21.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ No other data leaves your site.
 Field groups, post types and taxonomies can be built from the admin. Custom content tables and the REST / WP-CLI / Abilities surfaces are meant for developers.
 
 == Changelog ==
+
+= 1.21.0 =
+* Admin styles are built with Tailwind 3.4 into build/css and scoped under `.ewp-admin` (no visual change); `--ewp-*` design tokens and `ewp-ui-*` components.
 
 = 1.16.0 =
 * First release on WordPress.org (includes 1.15.0–1.15.2: datepicker and calendar load only on pages with date fields; WP Rocket inline exclusion).
